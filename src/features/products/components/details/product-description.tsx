@@ -3,7 +3,6 @@
 import DOMPurify from "dompurify"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table"
 
 interface ProductDescriptionProps {
   description: string | null
@@ -34,14 +33,19 @@ export function ProductDescription({
       }).format(new Date(createdAt))
     : "Not available"
 
+  const productInformation = [
+    { label: "Brand", value: brandName || "Not specified" },
+    { label: "Category", value: categoryName || "Not specified" },
+    { label: "Created", value: formattedCreatedAt },
+  ]
+
   return (
     <Card className="min-w-0">
       <CardHeader className="border-b">
         <CardTitle className="text-lg">Product Description</CardTitle>
       </CardHeader>
 
-      <CardContent className="space-y-4">
-        {/* Description */}
+      <CardContent className="space-y-6">
         <div className="min-h-20 min-w-0">
           {cleanDescription ? (
             <div
@@ -57,37 +61,23 @@ export function ProductDescription({
           )}
         </div>
 
-        {/* Product Information */}
-        <div className="space-y-3">
-          <h3 className="text-sm font-semibold">Product Information</h3>
+        <section className="space-y-3">
+          <h3 className="text-sm font-semibold">Additional Information</h3>
 
-          <div className="overflow-hidden rounded-md border">
-            <Table>
-              <TableBody>
-                <TableRow>
-                  <TableCell className="w-1/3 bg-muted/50 font-medium">
-                    Brand Name
-                  </TableCell>
-                  <TableCell>{brandName || "Not specified"}</TableCell>
-                </TableRow>
-
-                <TableRow>
-                  <TableCell className="bg-muted/50 font-medium">
-                    Category
-                  </TableCell>
-                  <TableCell>{categoryName || "Not specified"}</TableCell>
-                </TableRow>
-
-                <TableRow>
-                  <TableCell className="bg-muted/50 font-medium">
-                    Created At
-                  </TableCell>
-                  <TableCell>{formattedCreatedAt}</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </div>
-        </div>
+          <dl className="divide-y border-y">
+            {productInformation.map((item) => (
+              <div
+                key={item.label}
+                className="grid grid-cols-[110px_minmax(0,1fr)] gap-4 py-3 text-sm sm:grid-cols-[140px_minmax(0,1fr)]"
+              >
+                <dt className="text-muted-foreground">{item.label}</dt>
+                <dd className="min-w-0 font-medium break-words">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       </CardContent>
     </Card>
   )
