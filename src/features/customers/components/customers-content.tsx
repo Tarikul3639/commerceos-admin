@@ -107,7 +107,6 @@ export function CustomersContent() {
         error={error}
         columnVisibility
         initialColumnVisibility={{
-          address: false,
           phone: false,
         }}
 

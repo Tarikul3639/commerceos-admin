@@ -49,7 +49,6 @@ export function CreateCustomerDialog({
         phone: data.phone || undefined,
         avatarUrl: data.avatarUrl || undefined,
         publicId: data.publicId || undefined,
-        address: data.address || undefined,
       }).unwrap()
 
       toast.success("Customer created successfully!")

@@ -66,16 +66,6 @@ export const customerColumns = columnHelper.columns([
   },
 
   {
-    accessorKey: "address",
-    header: "Address",
-    size: 200,
-    minSize: 150,
-    cell: ({ row }) => (
-      <span className="block truncate">{row.original.address ?? "—"}</span>
-    ),
-  },
-
-  {
     accessorKey: "status",
     header: ({ column }) => (
       <DataTableColumnHeader

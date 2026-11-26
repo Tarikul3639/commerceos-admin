@@ -22,11 +22,6 @@ export const customerSchema = z.object({
     .optional()
     .or(z.literal("")),
 
-  address: z
-    .string()
-    .max(500, "Address must not exceed 500 characters")
-    .optional()
-    .or(z.literal("")),
 })
 
 export type CustomerFormValues = z.infer<typeof customerSchema>

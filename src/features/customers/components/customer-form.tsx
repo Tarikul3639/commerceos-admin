@@ -7,7 +7,6 @@ import { Camera, Loader2, Trash2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
 import { Progress } from "@/components/ui/progress"
 import {
   Field,
@@ -54,7 +53,6 @@ export function CustomerForm({
       phone: customer?.phone ?? "",
       avatarUrl: customer?.avatarUrl ?? "",
       publicId: customer?.publicId ?? "",
-      address: customer?.address ?? "",
     },
   })
 
@@ -69,7 +67,6 @@ export function CustomerForm({
       phone: customer.phone ?? "",
       avatarUrl: customer.avatarUrl ?? "",
       publicId: customer.publicId ?? "",
-      address: customer.address ?? "",
     })
   }, [customer, form])
 
@@ -281,31 +278,6 @@ export function CustomerForm({
           )}
         />
 
-        <Controller
-          control={form.control}
-          name="address"
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="customer-address">Address</FieldLabel>
-
-              <FieldContent>
-                <Textarea
-                  {...field}
-                  id="customer-address"
-                  placeholder="Dhanmondi, Dhaka"
-                  disabled={isSubmitting}
-                  rows={3}
-                  className="resize-none"
-                  aria-invalid={fieldState.invalid}
-                />
-
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
-              </FieldContent>
-            </Field>
-          )}
-        />
       </FieldGroup>
 
       {/* Actions */}

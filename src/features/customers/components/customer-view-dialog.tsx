@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Clock3,
   Mail,
-  MapPin,
   Phone,
   ShieldCheck,
   UserRound,
@@ -121,14 +120,6 @@ export function CustomerViewDialog({
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 sm:col-span-2">
-                <MapPin className="size-4 text-muted-foreground" />
-
-                <div className="min-w-0">
-                  <p className="text-xs text-muted-foreground">Address</p>
-                  <p className="text-sm">{customer.address ?? "—"}</p>
-                </div>
-              </div>
             </div>
           </div>
 

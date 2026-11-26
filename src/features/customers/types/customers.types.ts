@@ -14,7 +14,6 @@ export type Customer = {
   phone: string | null
   avatarUrl?: string | null
   publicId?: string | null
-  address: string | null
   status: CustomerStatus
   isVerified: boolean
   lastLoginAt: string | null
@@ -30,7 +29,6 @@ export type CreateCustomer = {
   phone?: string
   avatarUrl?: string
   publicId?: string
-  address?: string
 }
 
 export type UpdateCustomer = Partial<CreateCustomer>

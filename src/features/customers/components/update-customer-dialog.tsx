@@ -45,7 +45,6 @@ export function UpdateCustomerDialog({
           phone: data.phone || undefined,
           avatarUrl: data.avatarUrl || undefined,
           publicId: data.publicId || undefined,
-          address: data.address || undefined,
         },
       }).unwrap()
 
