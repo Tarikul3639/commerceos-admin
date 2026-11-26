@@ -8,7 +8,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { BannerPosition, BannerType } from "../../types/banners.types"
+import {
+  BannerPosition,
+  BannerType,
+  getBannerPositionLabel,
+} from "../../types/banners.types"
 import type { BannerFormValues } from "../../schemas/banner.schema"
 
 interface BannerBasicSectionProps {
@@ -71,7 +75,7 @@ export function BannerBasicSection({ control }: BannerBasicSectionProps) {
                 <SelectContent>
                   {Object.values(BannerPosition).map((position) => (
                     <SelectItem key={position} value={position}>
-                      {formatEnumLabel(position)}
+                      {getBannerPositionLabel(position)}
                     </SelectItem>
                   ))}
                 </SelectContent>

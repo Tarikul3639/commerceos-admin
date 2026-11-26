@@ -22,7 +22,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useDeleteBannerMutation } from "../../api/banners.api"
-import type { Banner } from "../../types/banners.types"
+import { getBannerPositionLabel, type Banner } from "../../types/banners.types"
 
 const helper = createColumnHelper<DataTableFeatures, Banner>()
 
@@ -54,7 +54,7 @@ export const columns = helper.columns([
   }),
   helper.accessor("position", {
     header: "Position",
-    cell: ({ getValue }) => formatEnumLabel(getValue()),
+    cell: ({ getValue }) => getBannerPositionLabel(getValue()),
   }),
   helper.accessor("isActive", {
     header: "Status",

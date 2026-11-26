@@ -18,7 +18,11 @@ import { Permission } from "@/config/permissions.config"
 import { UnauthorizedContent } from "@/features/permissions/components/unauthorized-content"
 import { usePermission } from "@/hooks/use-permission"
 import { useGetBannersQuery } from "../../api/banners.api"
-import { BannerPosition, BannerType } from "../../types/banners.types"
+import {
+  BannerPosition,
+  BannerType,
+  getBannerPositionLabel,
+} from "../../types/banners.types"
 import { columns } from "./banners-columns"
 
 export function BannersContent() {
@@ -119,7 +123,7 @@ export function BannersContent() {
                 <SelectItem value="all">All positions</SelectItem>
                 {Object.values(BannerPosition).map((item) => (
                   <SelectItem key={item} value={item}>
-                    {formatEnumLabel(item)}
+                    {getBannerPositionLabel(item)}
                   </SelectItem>
                 ))}
               </SelectContent>
