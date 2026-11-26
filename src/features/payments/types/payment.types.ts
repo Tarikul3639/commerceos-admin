@@ -5,7 +5,7 @@ export type PaymentType = "PAYMENT" | "REFUND"
 
 export interface PaymentOrder {
   id: string
-  invoiceNo: string
+  orderNumber: string
   total: string
   paymentStatus: PaymentStatus
 }

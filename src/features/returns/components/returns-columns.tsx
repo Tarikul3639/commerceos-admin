@@ -29,9 +29,9 @@ export const returnColumns = helper.columns([
     ),
     cell: ({ getValue }) => <span className="font-medium">{getValue()}</span>,
   }),
-  helper.accessor("order.invoiceNo", {
+  helper.accessor("order.orderNumber", {
     header: (info) => (
-      <DataTableColumnHeader column={info.column} title="Order" />
+      <DataTableColumnHeader column={info.column} title="Order ID" />
     ),
     cell: ({ getValue }) => <span>{getValue()}</span>,
   }),

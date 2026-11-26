@@ -36,15 +36,12 @@ const money = (value: string) =>
   `৳${Number(value).toLocaleString("en-BD", { maximumFractionDigits: 2 })}`
 
 export const paymentColumns = helper.columns([
-  helper.accessor("order.invoiceNo", {
+  helper.accessor("order.orderNumber", {
     header: (info) => (
-      <DataTableColumnHeader column={info.column} title="Invoice" />
+      <DataTableColumnHeader column={info.column} title="Order ID" />
     ),
-    cell: ({ row, getValue }) => (
-      <div>
-        <p className="font-medium">{getValue() || "—"}</p>
-        <p className="text-xs text-muted-foreground">{row.original.orderId}</p>
-      </div>
+    cell: ({ getValue }) => (
+      <span className="font-medium">{getValue() || "—"}</span>
     ),
   }),
   helper.accessor("type", {
@@ -145,8 +142,10 @@ function PaymentDetailsCell({ payment }: { payment: Payment }) {
             <div className="space-y-4">
               <div className="grid gap-3 rounded-lg border p-4 sm:grid-cols-2">
                 <div>
-                  <p className="text-xs text-muted-foreground">Invoice</p>
-                  <p className="font-medium">{data.order?.invoiceNo ?? "—"}</p>
+                  <p className="text-xs text-muted-foreground">Order ID</p>
+                  <p className="font-medium">
+                    {data.order?.orderNumber ?? "—"}
+                  </p>
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">

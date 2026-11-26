@@ -30,7 +30,7 @@ export interface OrderReturn {
   rejectionReason: string | null
   order: {
     id: string
-    invoiceNo: string
+    orderNumber: string
     customer: { id: string; name: string }
   }
   items: OrderReturnItem[]

@@ -49,9 +49,9 @@ const orderStatusVariant: Record<
 }
 
 export const orderColumns = helper.columns([
-  helper.accessor("invoiceNo", {
+  helper.accessor("orderNumber", {
     header: (info) => (
-      <DataTableColumnHeader column={info.column} title="Invoice" />
+      <DataTableColumnHeader column={info.column} title="Order ID" />
     ),
     cell: ({ getValue }) => <span className="font-medium">{getValue()}</span>,
   }),
@@ -220,93 +220,288 @@ function OrderActionsCell({ order }: { order: Order }) {
         )}
 
       <Dialog open={detailsOpen} onOpenChange={setDetailsOpen}>
-        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
-          <DialogHeader>
-            <DialogTitle>Order {order.invoiceNo}</DialogTitle>
-            <DialogDescription>Order details and line items</DialogDescription>
+        <DialogContent className="flex max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-3xl flex-col gap-0 overflow-hidden p-0 sm:max-h-[calc(100dvh-2rem)]">
+          <DialogHeader className="shrink-0 border-b px-4 py-4 pr-12 sm:px-6">
+            <DialogTitle className="text-base sm:text-lg">
+              Order {order.orderNumber}
+            </DialogTitle>
+            <DialogDescription>
+              Placed {new Date(order.createdAt).toLocaleString()}
+            </DialogDescription>
           </DialogHeader>
-          {isLoading ? (
-            <p className="py-8 text-center text-sm text-muted-foreground">
-              Loading order details...
-            </p>
-          ) : details ? (
-            <div className="space-y-5">
-              <div className="grid gap-3 rounded-lg border p-4 sm:grid-cols-2">
-                <div>
-                  <p className="text-xs text-muted-foreground">Customer</p>
-                  <p className="font-medium">
-                    {details.customer?.name ?? "Guest"}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">Order status</p>
-                  <Badge variant={orderStatusVariant[details.status]}>
-                    {details.status}
-                  </Badge>
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">
-                    Payment status
-                  </p>
-                  <p className="font-medium">{details.paymentStatus}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">Placed on</p>
-                  <p className="font-medium">
-                    {new Date(details.createdAt).toLocaleString()}
-                  </p>
-                </div>
-              </div>
-              <div className="space-y-3">
-                <h3 className="font-semibold">Items</h3>
-                {details.items.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex items-start justify-between gap-4 border-b pb-3 text-sm"
-                  >
-                    <div className="min-w-0">
-                      <p className="font-medium">{item.product.name}</p>
-                      <p className="text-muted-foreground">
-                        {[item.variantColor, item.variantSize, item.variantSku]
-                          .filter(Boolean)
-                          .join(" · ") || "Standard"}{" "}
-                        × {item.quantity}
-                      </p>
-                    </div>
-                    <p className="shrink-0 font-medium tabular-nums">
-                      ৳{Number(item.subtotal).toLocaleString("en-BD")}
+          <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5">
+            {isLoading ? (
+              <p className="py-10 text-center text-sm text-muted-foreground">
+                Loading order details...
+              </p>
+            ) : details ? (
+              <>
+                <section className="grid gap-3 rounded-lg border p-3 sm:grid-cols-2 lg:grid-cols-4">
+                  <div>
+                    <p className="text-xs text-muted-foreground">
+                      Order status
+                    </p>
+                    <Badge
+                      className="mt-1"
+                      variant={orderStatusVariant[details.status]}
+                    >
+                      {details.status.replaceAll("_", " ")}
+                    </Badge>
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Payment</p>
+                    <Badge
+                      className="mt-1"
+                      variant={
+                        details.paymentStatus === "PAID"
+                          ? "default"
+                          : details.paymentStatus === "FAILED"
+                            ? "destructive"
+                            : "outline"
+                      }
+                    >
+                      {details.paymentStatus.replaceAll("_", " ")}
+                    </Badge>
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">
+                      Last updated
+                    </p>
+                    <p className="mt-1 text-sm font-medium">
+                      {new Date(details.updatedAt).toLocaleString()}
                     </p>
                   </div>
-                ))}
-              </div>
-              <div className="ml-auto max-w-xs space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span>Subtotal</span>
-                  <span>
-                    ৳{Number(details.subtotal).toLocaleString("en-BD")}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Discount</span>
-                  <span>
-                    −৳{Number(details.discount).toLocaleString("en-BD")}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Tax</span>
-                  <span>৳{Number(details.tax).toLocaleString("en-BD")}</span>
-                </div>
-                <div className="flex justify-between border-t pt-2 text-base font-semibold">
-                  <span>Total</span>
-                  <span>৳{Number(details.total).toLocaleString("en-BD")}</span>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <p className="py-8 text-center text-sm text-muted-foreground">
-              Order details could not be loaded.
-            </p>
-          )}
+                  <div>
+                    <p className="text-xs text-muted-foreground">
+                      Total quantity
+                    </p>
+                    <p className="mt-1 text-sm font-medium">
+                      {details.items.reduce(
+                        (sum, item) => sum + item.quantity,
+                        0
+                      )}{" "}
+                      items
+                    </p>
+                  </div>
+                </section>
+
+                <section className="space-y-2">
+                  <h3 className="text-sm font-semibold">
+                    Customer information
+                  </h3>
+                  <div className="grid gap-x-6 gap-y-3 rounded-lg border p-3 sm:grid-cols-2">
+                    <div>
+                      <p className="text-xs text-muted-foreground">Name</p>
+                      <p className="mt-1 text-sm font-medium">
+                        {details.customer.name}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground">Email</p>
+                      <p className="mt-1 text-sm font-medium break-all">
+                        {details.customer.email}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground">Phone</p>
+                      <p className="mt-1 text-sm font-medium">
+                        {details.customer.phone || "Not provided"}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground">
+                        Created by
+                      </p>
+                      <p className="mt-1 text-sm font-medium">
+                        {details.user.name}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {details.user.email}
+                      </p>
+                    </div>
+                  </div>
+                  {details.customer.addresses?.length > 0 && (
+                    <div className="space-y-2">
+                      <p className="text-xs font-medium text-muted-foreground">
+                        Saved addresses
+                      </p>
+                      <div className="divide-y rounded-lg border px-3">
+                        {details.customer.addresses.map((address, index) => (
+                          <div
+                            key={index}
+                            className="py-3 first:pt-3 last:pb-3"
+                          >
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="text-sm font-medium">
+                                {address.recipientName} · {address.label}
+                              </span>
+                              {address.isDefault && (
+                                <Badge variant="secondary">Default</Badge>
+                              )}
+                            </div>
+                            <p className="mt-1 text-sm text-muted-foreground">
+                              {address.addressLine}
+                              {address.area ? ", " + address.area : ""},{" "}
+                              {address.districtCity}
+                              {address.postalCode
+                                ? " - " + address.postalCode
+                                : ""}
+                              , {address.country}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              {address.phone}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                      <p className="text-xs text-muted-foreground">
+                        Saved customer addresses only; a delivery-address
+                        snapshot is not stored on this order.
+                      </p>
+                    </div>
+                  )}
+                </section>
+
+                <section className="space-y-2">
+                  <h3 className="text-sm font-semibold">
+                    Order items ({details.items.length})
+                  </h3>
+                  <div className="divide-y rounded-lg border px-3">
+                    {details.items.map((item) => (
+                      <div
+                        key={item.id}
+                        className="flex min-w-0 flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium">
+                            {item.product.name}
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            {[item.variantColor, item.variantSize]
+                              .filter(Boolean)
+                              .join(" / ") || "Standard"}
+                            {item.variantSku
+                              ? " · SKU: " + item.variantSku
+                              : ""}
+                          </p>
+                        </div>
+                        <div className="flex shrink-0 items-center justify-between gap-4 text-sm sm:justify-end">
+                          <span className="text-muted-foreground">
+                            {item.quantity} × ৳
+                            {Number(item.unitPrice).toLocaleString("en-BD")}
+                          </span>
+                          <span className="font-medium tabular-nums">
+                            ৳{Number(item.subtotal).toLocaleString("en-BD")}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="space-y-2">
+                  <h3 className="text-sm font-semibold">Payment information</h3>
+                  {details.payments?.length ? (
+                    <div className="divide-y rounded-lg border px-3">
+                      {details.payments.map((payment) => (
+                        <div
+                          key={payment.id}
+                          className="space-y-2 py-3 first:pt-3 last:pb-3"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <p className="text-sm font-medium">
+                              {payment.method} · {payment.provider}
+                            </p>
+                            <Badge
+                              variant={
+                                payment.status === "PAID"
+                                  ? "default"
+                                  : payment.status === "FAILED"
+                                    ? "destructive"
+                                    : "outline"
+                              }
+                            >
+                              {payment.status}
+                            </Badge>
+                          </div>
+                          <div className="grid gap-2 text-sm sm:grid-cols-2">
+                            <p>
+                              <span className="text-muted-foreground">
+                                Amount:{" "}
+                              </span>
+                              {payment.currency}{" "}
+                              {Number(payment.amount).toLocaleString("en-BD")}
+                            </p>
+                            <p>
+                              <span className="text-muted-foreground">
+                                Type:{" "}
+                              </span>
+                              {payment.type}
+                            </p>
+                            <p className="break-all">
+                              <span className="text-muted-foreground">
+                                Transaction:{" "}
+                              </span>
+                              {payment.transactionId || "Not available"}
+                            </p>
+                            <p>
+                              <span className="text-muted-foreground">
+                                Date:{" "}
+                              </span>
+                              {new Date(payment.createdAt).toLocaleString()}
+                            </p>
+                          </div>
+                          {payment.notes && (
+                            <p className="text-xs text-muted-foreground">
+                              {payment.notes}
+                            </p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="rounded-lg border border-dashed p-3 text-sm text-muted-foreground">
+                      No payment transaction recorded.
+                    </p>
+                  )}
+                </section>
+
+                <section className="space-y-2 rounded-lg border p-3">
+                  <h3 className="text-sm font-semibold">Order summary</h3>
+                  <div className="grid gap-2 text-sm sm:grid-cols-2">
+                    <div className="flex justify-between gap-3">
+                      <span className="text-muted-foreground">Subtotal</span>
+                      <span>
+                        ৳{Number(details.subtotal).toLocaleString("en-BD")}
+                      </span>
+                    </div>
+                    <div className="flex justify-between gap-3">
+                      <span className="text-muted-foreground">Discount</span>
+                      <span>
+                        −৳{Number(details.discount).toLocaleString("en-BD")}
+                      </span>
+                    </div>
+                    <div className="flex justify-between gap-3">
+                      <span className="text-muted-foreground">Tax</span>
+                      <span>
+                        ৳{Number(details.tax).toLocaleString("en-BD")}
+                      </span>
+                    </div>
+                    <div className="flex justify-between gap-3 border-t pt-2 font-semibold sm:border-t-0 sm:pt-0">
+                      <span>Total</span>
+                      <span>
+                        ৳{Number(details.total).toLocaleString("en-BD")}
+                      </span>
+                    </div>
+                  </div>
+                </section>
+              </>
+            ) : (
+              <p className="py-10 text-center text-sm text-muted-foreground">
+                Order details could not be loaded.
+              </p>
+            )}
+          </div>
         </DialogContent>
       </Dialog>
 

@@ -183,8 +183,8 @@ export function ReturnDetailsDialog({ orderReturn }: ReturnDetailsDialogProps) {
                   <SectionHeading>Overview</SectionHeading>
                   <div className="grid grid-cols-1 gap-4 rounded-lg border p-4 sm:grid-cols-2 lg:grid-cols-3">
                     <DetailField
-                      label="Order invoice"
-                      value={data.order.invoiceNo}
+                      label="Order ID"
+                      value={data.order.orderNumber}
                     />
                     <DetailField
                       label="Customer"
