@@ -4,6 +4,10 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ChevronRight } from "lucide-react"
 
+import { Badge } from "@/components/ui/badge"
+import { Permission } from "@/config/permissions.config"
+import { useGetSidebarSummaryQuery } from "@/features/dashboard/sidebar-summary.api"
+
 import { navigation } from "@/config/navigation.config"
 import { cn } from "@/lib/utils"
 import { usePermission } from "@/hooks/use-permission"
@@ -30,6 +34,25 @@ import {
 export function SidebarNavigation() {
   const pathname = usePathname()
   const { has } = usePermission()
+  const { data: summary } = useGetSidebarSummaryQuery(undefined, {
+    skip: !has(Permission.DASHBOARD_READ),
+    pollingInterval: 30_000,
+    refetchOnMountOrArgChange: true,
+    refetchOnFocus: true,
+  })
+
+  // Badge values are intentionally capped to keep the sidebar layout stable.
+  const renderCount = (key?: string) => {
+    if (!key || !summary) return null
+    const count = summary[key as keyof typeof summary]
+    if (typeof count !== "number" || count <= 0) return null
+
+    return (
+      <Badge variant="secondary" className="ml-auto h-5 min-w-5 px-1.5 text-[10px] tabular-nums">
+        {count > 99 ? "99+" : count}
+      </Badge>
+    )
+  }
 
   return (
     <SidebarContent>
@@ -96,6 +119,7 @@ export function SidebarNavigation() {
                               )}
 
                               <span>{item.title}</span>
+                              {renderCount(item.badgeKey)}
 
                               <ChevronRight className="ml-auto size-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
                             </SidebarMenuButton>
@@ -129,6 +153,7 @@ export function SidebarNavigation() {
                                             />
                                           )}
                                           <span>{child.title}</span>
+                                          {renderCount(child.badgeKey)}
                                         </Link>
                                       ) : (
                                         <span>
@@ -168,6 +193,7 @@ export function SidebarNavigation() {
                               />
                             )}
                             <span>{item.title}</span>
+                            {renderCount(item.badgeKey)}
                           </Link>
                         </SidebarMenuButton>
                       ) : (

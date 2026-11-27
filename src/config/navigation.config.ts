@@ -28,6 +28,7 @@ export interface NavigationItem {
   href?: string
   icon?: LucideIcon
   permission?: Permission
+  badgeKey?: string
   children?: NavigationItem[]
 }
 
@@ -47,82 +48,82 @@ export const navigation: NavigationGroup[] = [
   {
     title: "Management",
     items: [
-      { title: "Users", href: "/dashboard/users", icon: Users, permission: Permission.USER_READ },
-      { title: "Employees", href: "/dashboard/employees", icon: UserCog, permission: Permission.USER_READ },
-      { title: "Permissions", href: "/dashboard/permissions", icon: UserCog, permission: Permission.PERMISSION_READ },
-      { title: "Customers", href: "/dashboard/customers", icon: Users, permission: Permission.CUSTOMER_READ },
+      { title: "Users", href: "/dashboard/users", icon: Users, permission: Permission.USER_READ, badgeKey: "users" },
+      { title: "Employees", href: "/dashboard/employees", icon: UserCog, permission: Permission.USER_READ, badgeKey: "employees" },
+      { title: "Permissions", href: "/dashboard/permissions", icon: UserCog, permission: Permission.PERMISSION_READ, badgeKey: "permissions" },
+      { title: "Customers", href: "/dashboard/customers", icon: Users, permission: Permission.CUSTOMER_READ, badgeKey: "customers" },
     ],
   },
   {
     title: "Catalog",
     items: [
       {
-        title: "Products", icon: Package, permission: Permission.PRODUCT_READ,
+        title: "Products", icon: Package, permission: Permission.PRODUCT_READ, badgeKey: "products",
         children: [
           { title: "List", href: "/dashboard/products", permission: Permission.PRODUCT_READ },
           { title: "Create", href: "/dashboard/products/create", permission: Permission.PRODUCT_CREATE },
         ],
       },
-      { title: "Categories", href: "/dashboard/categories", icon: Boxes, permission: Permission.CATEGORY_READ },
-      { title: "Brands", href: "/dashboard/brands", icon: Tags, permission: Permission.BRAND_READ },
-      { title: "Size Guides", href: "/dashboard/size-guides", icon: Ruler, permission: Permission.PRODUCT_READ },
+      { title: "Categories", href: "/dashboard/categories", icon: Boxes, permission: Permission.CATEGORY_READ, badgeKey: "categories" },
+      { title: "Brands", href: "/dashboard/brands", icon: Tags, permission: Permission.BRAND_READ, badgeKey: "brands" },
+      { title: "Size Guides", href: "/dashboard/size-guides", icon: Ruler, permission: Permission.PRODUCT_READ, badgeKey: "sizeGuides" },
     ],
   },
   {
     title: "Inventory",
     items: [
-      { title: "Stock", href: "/dashboard/stock", icon: Boxes, permission: Permission.STOCK_READ },
-      { title: "Stock Reservations", href: "/dashboard/stock-reservations", icon: Clock, permission: Permission.STOCK_READ },
+      { title: "Stock", href: "/dashboard/stock", icon: Boxes, permission: Permission.STOCK_READ, badgeKey: "stock" },
+      { title: "Stock Reservations", href: "/dashboard/stock-reservations", icon: Clock, permission: Permission.STOCK_READ, badgeKey: "stockReservations" },
     ],
   },
   {
     title: "Purchasing",
     items: [
       {
-        title: "Purchases", icon: ClipboardList, permission: Permission.PURCHASE_READ,
+        title: "Purchases", icon: ClipboardList, permission: Permission.PURCHASE_READ, badgeKey: "purchases",
         children: [
           { title: "Create Purchase", href: "/dashboard/purchases/create", permission: Permission.PURCHASE_CREATE },
-          { title: "All Purchases", href: "/dashboard/purchases", permission: Permission.PURCHASE_READ },
-          { title: "Returns", href: "/dashboard/purchase-returns", permission: Permission.PURCHASE_READ },
+          { title: "All Purchases", href: "/dashboard/purchases", permission: Permission.PURCHASE_READ, badgeKey: "purchases" },
+          { title: "Returns", href: "/dashboard/purchase-returns", permission: Permission.PURCHASE_READ, badgeKey: "purchaseReturns" },
         ],
       },
-      { title: "Suppliers", href: "/dashboard/suppliers", icon: Store, permission: Permission.SUPPLIER_READ },
+      { title: "Suppliers", href: "/dashboard/suppliers", icon: Store, permission: Permission.SUPPLIER_READ, badgeKey: "suppliers" },
     ],
   },
   {
     title: "Sales",
     items: [
       {
-        title: "Orders", icon: ShoppingCart, permission: Permission.ORDER_READ,
+        title: "Orders", icon: ShoppingCart, permission: Permission.ORDER_READ, badgeKey: "orders",
         children: [
-          { title: "All Orders", href: "/dashboard/orders", permission: Permission.ORDER_READ },
-          { title: "Returns", href: "/dashboard/returns", permission: Permission.ORDER_READ },
+          { title: "All Orders", href: "/dashboard/orders", permission: Permission.ORDER_READ, badgeKey: "orders" },
+          { title: "Returns", href: "/dashboard/returns", permission: Permission.ORDER_READ, badgeKey: "returns" },
         ],
       },
-      { title: "Payments", href: "/dashboard/payments", icon: CreditCard, permission: Permission.ORDER_READ },
-      { title: "Carts", href: "/dashboard/carts", icon: ShoppingCart, permission: Permission.CART_READ },
-      { title: "Wishlists", href: "/dashboard/wishlists", icon: Heart, permission: Permission.WISHLIST_READ },
+      { title: "Payments", href: "/dashboard/payments", icon: CreditCard, permission: Permission.ORDER_READ, badgeKey: "payments" },
+      { title: "Carts", href: "/dashboard/carts", icon: ShoppingCart, permission: Permission.CART_READ, badgeKey: "carts" },
+      { title: "Wishlists", href: "/dashboard/wishlists", icon: Heart, permission: Permission.WISHLIST_READ, badgeKey: "wishlists" },
     ],
   },
   {
     title: "Features",
     items: [
-      { title: "Banners", href: "/dashboard/banners", icon: LayoutDashboard, permission: Permission.BANNER_READ },
+      { title: "Banners", href: "/dashboard/banners", icon: LayoutDashboard, permission: Permission.BANNER_READ, badgeKey: "banners" },
       { title: "Announcement", href: "/dashboard/features/announcement", icon: Megaphone, permission: Permission.SETTING_READ },
     ],
   },
   {
     title: "Marketing",
     items: [
-      { title: "Discounts", href: "/dashboard/discounts", icon: Tags, permission: Permission.DISCOUNT_READ },
+      { title: "Discounts", href: "/dashboard/discounts", icon: Tags, permission: Permission.DISCOUNT_READ, badgeKey: "discounts" },
     ],
   },
   {
     title: "System",
     items: [
-      { title: "Activity Logs", href: "/dashboard/activity-logs", icon: ClipboardList, permission: Permission.ACTIVITY_LOG_READ },
-      { title: "Notifications", href: "/dashboard/notifications", icon: Bell, permission: Permission.NOTIFICATION_READ },
-      { title: "Emails", href: "/dashboard/emails", icon: Mail, permission: Permission.EMAIL_READ },
+      { title: "Activity Logs", href: "/dashboard/activity-logs", icon: ClipboardList, permission: Permission.ACTIVITY_LOG_READ, badgeKey: "activityLogs" },
+      { title: "Notifications", href: "/dashboard/notifications", icon: Bell, permission: Permission.NOTIFICATION_READ, badgeKey: "notifications" },
+      { title: "Emails", href: "/dashboard/emails", icon: Mail, permission: Permission.EMAIL_READ, badgeKey: "emails" },
       {
         title: "Settings", href: "/dashboard/settings", icon: Settings2, permission: Permission.SETTING_READ,
         children: [
