@@ -21,7 +21,6 @@ export const customerSchema = z.object({
     .max(255, "Public ID must not exceed 255 characters")
     .optional()
     .or(z.literal("")),
-
 })
 
 export type CustomerFormValues = z.infer<typeof customerSchema>

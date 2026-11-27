@@ -23,10 +23,7 @@ export type CreateBrand = {
   isActive?: boolean
 }
 
-export type UpdateBrand = Omit<
-  Partial<CreateBrand>,
-  "image" | "publicId"
-> & {
+export type UpdateBrand = Omit<Partial<CreateBrand>, "image" | "publicId"> & {
   image?: string | null
   publicId?: string | null
 }

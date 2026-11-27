@@ -119,7 +119,6 @@ export function CustomerViewDialog({
                   <p className="text-sm">{customer.phone ?? "—"}</p>
                 </div>
               </div>
-
             </div>
           </div>
 

@@ -18,7 +18,9 @@ export function ProductPrice({ product }: ProductPriceProps) {
     return () => window.clearTimeout(timeout)
   }, [])
 
-  const startsAt = discount?.startsAt ? new Date(discount.startsAt).getTime() : null
+  const startsAt = discount?.startsAt
+    ? new Date(discount.startsAt).getTime()
+    : null
   const endsAt = discount?.endsAt ? new Date(discount.endsAt).getTime() : null
   const isDiscountActive =
     !!discount?.isActive &&

@@ -80,12 +80,7 @@ export function BrandForm({
 
     if (!file) return
 
-    const allowedTypes = [
-      "image/jpeg",
-      "image/png",
-      "image/webp",
-      "image/avif",
-    ]
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/avif"]
 
     if (!allowedTypes.includes(file.type)) {
       form.setError("image", {
@@ -144,7 +139,7 @@ export function BrandForm({
               onClick={() => fileInputRef.current?.click()}
               disabled={isDisabled}
               aria-label={image ? "Replace brand image" : "Choose brand image"}
-              className="group relative size-28 overflow-hidden rounded-sm border border-dashed bg-muted/30 outline-none transition-colors hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
+              className="group relative size-28 overflow-hidden rounded-sm border border-dashed bg-muted/30 transition-colors outline-none hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
             >
               {image ? (
                 <AppImage
@@ -181,7 +176,7 @@ export function BrandForm({
                 aria-live="polite"
               >
                 <Progress value={progress} className="h-1.5" />
-                <span className="text-xs tabular-nums text-muted-foreground">
+                <span className="text-xs text-muted-foreground tabular-nums">
                   {progress}%
                 </span>
               </div>
@@ -224,9 +219,8 @@ export function BrandForm({
           </div>
         </section>
 
-
         <FieldGroup>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <Controller
               name="name"
               control={form.control}
@@ -242,10 +236,10 @@ export function BrandForm({
                     disabled={isDisabled}
                     aria-invalid={fieldState.invalid}
                   />
-                  <FieldDescription>
-                    Enter your brand name
-                  </FieldDescription>
-                  {fieldState.error && <FieldError errors={[fieldState.error]} />}
+                  <FieldDescription>Enter your brand name</FieldDescription>
+                  {fieldState.error && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
                 </Field>
               )}
             />
@@ -268,11 +262,12 @@ export function BrandForm({
                   <FieldDescription>
                     Use lowercase letters, numbers, and hyphens.
                   </FieldDescription>
-                  {fieldState.error && <FieldError errors={[fieldState.error]} />}
+                  {fieldState.error && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
                 </Field>
               )}
             />
-
           </div>
 
           <Controller

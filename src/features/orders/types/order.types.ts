@@ -48,18 +48,27 @@ export interface Order {
   orderNumber: string
   subtotal: string
   discount: string
+  promoDiscount: string
+  discountCode: string | null
   tax: string
   total: string
   paymentStatus: PaymentStatus
   status: OrderStatus
+  shippingRecipientName: string | null
+  shippingPhone: string | null
+  shippingAddressLine: string | null
+  shippingArea: string | null
+  shippingDistrictCity: string | null
+  shippingPostalCode: string | null
+  shippingCountry: string | null
   customer: {
     id: string
     name: string
     email: string
     phone: string | null
     addresses: OrderAddress[]
-  }
-  user: { id: string; name: string; email: string }
+  } | null
+  user: { id: string; name: string; email: string } | null
   payments: OrderPayment[]
   items: OrderItem[]
   createdAt: string

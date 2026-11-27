@@ -16,8 +16,8 @@ import { Permission } from "@/config/permissions.config"
 import { UnauthorizedContent } from "@/features/permissions/components/unauthorized-content"
 import { usePermission } from "@/hooks/use-permission"
 
-import { useGetOrdersQuery } from "../api/orders.api"
-import type { OrderStatus, PaymentStatus } from "../types/order.types"
+import { useGetOrdersQuery } from "../../api/orders.api"
+import type { OrderStatus, PaymentStatus } from "../../types/order.types"
 import { orderColumns } from "./orders-columns"
 
 export function OrdersContent() {
@@ -31,7 +31,7 @@ export function OrdersContent() {
     pageSize: 10,
   })
   const permission = usePermission()
-
+  const canRead = permission.has(Permission.ORDER_READ)
   const { data, isLoading, isFetching, isError, error } = useGetOrdersQuery(
     {
       page: pagination.pageIndex + 1,
@@ -40,7 +40,7 @@ export function OrdersContent() {
       status: status === "ALL" ? undefined : status,
       paymentStatus: paymentStatus === "ALL" ? undefined : paymentStatus,
     },
-    { skip: !permission.has(Permission.ORDER_READ) }
+    { skip: !canRead }
   )
 
   const resetPage = () =>
@@ -48,7 +48,7 @@ export function OrdersContent() {
 
   return (
     <PageContainer
-      access={permission.has(Permission.ORDER_READ)}
+      access={canRead}
       accessFallback={<UnauthorizedContent />}
       title="Orders"
       breadcrumbs={[

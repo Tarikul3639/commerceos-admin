@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { OrdersContent } from "@/features/orders/components/orders-content"
+import { OrdersContent } from "@/features/orders/components/list/orders-content"
 
 export const metadata: Metadata = {
   title: "Orders",

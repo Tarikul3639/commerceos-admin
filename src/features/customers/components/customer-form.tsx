@@ -277,7 +277,6 @@ export function CustomerForm({
             </Field>
           )}
         />
-
       </FieldGroup>
 
       {/* Actions */}

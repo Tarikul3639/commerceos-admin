@@ -62,7 +62,12 @@ export function UpdateProductContent() {
       pageHeaderAction={
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button asChild variant="outline" size="icon" aria-label="View product details">
+            <Button
+              asChild
+              variant="outline"
+              size="icon"
+              aria-label="View product details"
+            >
               <Link href={`/dashboard/products/${productId}`}>
                 <View className="size-4" />
               </Link>
