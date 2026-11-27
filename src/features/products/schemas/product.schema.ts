@@ -6,6 +6,7 @@ export const productSchema = z.object({
   description: z.string().optional(),
   purchasePrice: z.number().min(0, "Purchase price cannot be negative"),
   sellingPrice: z.number().min(0, "Selling price cannot be negative"),
+  stock: z.number().int().min(0, "Stock cannot be negative").optional(),
   categoryId: z.string().min(1, "Category is required"),
   brandId: z.string().optional(),
   sizeGuideId: z.string().optional(),

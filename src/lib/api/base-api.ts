@@ -54,8 +54,6 @@ const baseQueryWithReauth: BaseQueryFn<
         if (refreshResult.data) {
           result = await baseQuery(args, api, extraOptions)
         } else {
-          // Refresh failed.
-          // Clear auth state / redirect to login here.
           api.dispatch(logout())
           result = refreshResult
         }
@@ -64,7 +62,6 @@ const baseQueryWithReauth: BaseQueryFn<
       }
     } else {
       await mutex.waitForUnlock()
-
       result = await baseQuery(args, api, extraOptions)
     }
   }
@@ -73,9 +70,7 @@ const baseQueryWithReauth: BaseQueryFn<
 
 export const baseApi = createApi({
   reducerPath: "api",
-
   baseQuery: baseQueryWithReauth,
-
   tagTypes: [
     "Auth",
     "AuthSessions",
@@ -95,6 +90,7 @@ export const baseApi = createApi({
     "Order",
     "OrderReturn",
     "Stock",
+    "StockReservation",
     "Employee",
     "SizeGuide",
     "ActivityLog",
@@ -109,6 +105,5 @@ export const baseApi = createApi({
     "SecuritySettings",
     "Announcement",
   ],
-
   endpoints: () => ({}),
 })

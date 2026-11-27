@@ -47,6 +47,7 @@ interface ProductBasicInfoProps {
   defaultValues?: Partial<ProductFormValues>
   onSubmit: (values: ProductFormValues) => void | Promise<void>
   showPricing?: boolean
+  hasVariants?: boolean
   onCancel?: () => void
 }
 
@@ -88,6 +89,7 @@ export function ProductBasicInfo({
   defaultValues,
   onSubmit,
   showPricing = true,
+  hasVariants = false,
   onCancel,
 }: ProductBasicInfoProps) {
   const router = useRouter()
@@ -104,6 +106,7 @@ export function ProductBasicInfo({
       description: "",
       purchasePrice: 0,
       sellingPrice: 0,
+      stock: 0,
       categoryId: "",
       brandId: "",
       sizeGuideId: "",
@@ -217,6 +220,25 @@ export function ProductBasicInfo({
                     />
                     <FieldError message={errors.sellingPrice?.message} />
                   </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="stock">Standalone Product Stock</Label>
+                  <Input
+                    id="stock"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder="0"
+                    disabled={hasVariants}
+                    {...register("stock", { valueAsNumber: true })}
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    {hasVariants
+                      ? "This product has variants. Manage inventory separately for each variant."
+                      : "Used only when this product has no variants. Variant stock is managed separately."}
+                  </p>
+                  <FieldError message={errors.stock?.message} />
                 </div>
 
                 <div className="flex items-center justify-between rounded-lg border border-dashed px-4 py-3 text-sm">

@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { useSearchParams } from "next/navigation"
 import type { PaginationState } from "@tanstack/react-table"
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
@@ -18,13 +19,21 @@ import { useGetStocksQuery } from "../api/stock.api"
 import { columns } from "./stock-columns"
 
 export function StockContent() {
-  const [search, setSearch] = useState("")
+  const searchParams = useSearchParams()
+  const [search, setSearch] = useState(() => searchParams.get("search") ?? "")
   const [lowStock, setLowStock] = useState(false)
   const [pagination, setPagination] = useState<PaginationState>({
     pageIndex: 0,
     pageSize: 10,
   })
   const permission = usePermission()
+
+  useEffect(() => {
+    const nextSearch = searchParams.get("search") ?? ""
+    setSearch(nextSearch)
+    setPagination((current) => ({ ...current, pageIndex: 0 }))
+  }, [searchParams])
+
   const { data, isLoading, isFetching, isError, error } = useGetStocksQuery(
     {
       page: pagination.pageIndex + 1,

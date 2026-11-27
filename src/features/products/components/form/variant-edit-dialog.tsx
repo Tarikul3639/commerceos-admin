@@ -1,9 +1,10 @@
 "use client"
 
+import Link from "next/link"
 import { useCallback, useEffect, useMemo } from "react"
 import { Controller, useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Check, Loader2, RefreshCw } from "lucide-react"
+import { ArrowUpRight, Check, Loader2, RefreshCw } from "lucide-react"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
@@ -25,6 +26,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { Permission } from "@/config/permissions.config"
+import { usePermission } from "@/hooks/use-permission"
 
 import {
   useCreateProductVariantMutation,
@@ -62,6 +65,7 @@ export function VariantEditDialog({
   open,
   onOpenChange,
 }: Props) {
+  const canAdjustStock = usePermission().has(Permission.STOCK_UPDATE)
   const [createVariant, { isLoading: isCreating }] =
     useCreateProductVariantMutation()
   const [updateVariant, { isLoading: isUpdating }] =
@@ -232,6 +236,25 @@ export function VariantEditDialog({
           </DialogDescription>
         </DialogHeader>
 
+        {variant && canAdjustStock && (
+          <div className="flex flex-col gap-3 rounded-lg border bg-muted/20 p-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0 space-y-0.5">
+              <p className="text-sm font-medium">Need to update stock?</p>
+              <p className="text-xs text-muted-foreground">
+                Open inventory to adjust this variant's quantity and record the reason.
+              </p>
+            </div>
+            <Button asChild type="button" variant="outline" size="sm" className="shrink-0">
+              <Link
+                href={`/dashboard/stock?search=${encodeURIComponent(variant.sku)}`}
+              >
+                Manage stock
+                <ArrowUpRight className="size-3.5" />
+              </Link>
+            </Button>
+          </div>
+        )}
+
         <form onSubmit={handleSubmit(handleSave)} className="space-y-5">
           {productOptions.length > 0 ? (
             <div className="grid gap-4 sm:grid-cols-2">
@@ -289,6 +312,7 @@ export function VariantEditDialog({
               <Input
                 id="variant-sku"
                 {...register("sku")}
+                placeholder="e.g. TSHIRT-BLK-M"
                 disabled={busy}
                 className="font-mono"
               />
@@ -301,6 +325,7 @@ export function VariantEditDialog({
               <Input
                 id="variant-barcode"
                 {...register("barcode")}
+                placeholder="Enter or scan barcode"
                 disabled={busy}
                 className="font-mono"
               />

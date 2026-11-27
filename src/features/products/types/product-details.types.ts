@@ -40,6 +40,7 @@ export interface ProductDetails {
   description: string | null
   purchasePrice: string
   sellingPrice: string
+  stock: number
   productDiscount: ProductDiscount | null
   status: ProductStatus
   isFeatured: boolean

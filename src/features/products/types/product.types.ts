@@ -13,6 +13,7 @@ export interface Product {
   subDescription: string | null
   purchasePrice: string
   sellingPrice: string
+  stock: number
   status: ProductStatus
   isFeatured: boolean
   category: RelationSummary
@@ -45,6 +46,7 @@ export interface CreateProductRequest {
   description?: string
   purchasePrice: number
   sellingPrice: number
+  stock?: number
   categoryId: string
   brandId?: string
   sizeGuideId?: string

@@ -82,6 +82,7 @@ export function UpdateProductForm({
         categoryId: values.categoryId ?? undefined,
         purchasePrice: Number(values.purchasePrice),
         sellingPrice: Number(values.sellingPrice),
+        stock: Number(values.stock ?? 0),
         brandId: values.brandId || undefined,
         sizeGuideId: values.sizeGuideId || undefined,
         status: values.status,
@@ -153,12 +154,14 @@ export function UpdateProductForm({
           isLoadingSizeGuides={isLoadingSizeGuides}
           onSubmit={handleProductUpdate}
           isSubmitting={isUpdating}
+          hasVariants={product.variants.some((variant: { isActive: boolean; deletedAt: string | null }) => variant.isActive && !variant.deletedAt)}
           defaultValues={{
             name: product.name,
             subDescription: product.subDescription ?? "",
             description: product.description ?? "",
             purchasePrice: Number(product.purchasePrice),
             sellingPrice: Number(product.sellingPrice),
+            stock: product.stock ?? 0,
             categoryId: product.categoryId,
             brandId: product.brandId ?? "",
             sizeGuideId: product.sizeGuideId ?? "",
