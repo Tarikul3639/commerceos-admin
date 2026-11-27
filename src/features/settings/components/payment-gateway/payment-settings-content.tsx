@@ -27,6 +27,7 @@ import type {
 import { PaymentGatewayFormDialog } from "./payment-gateway-form-dialog"
 import { PaymentGatewayList } from "./payment-gateway-list"
 import { PaymentMethodsOverview } from "./payment-methods-overview"
+import { providerOptions } from "./payment-gateway-meta"
 
 const breadcrumbs = [
   { label: "Dashboard", href: "/dashboard" },
@@ -121,7 +122,7 @@ export function PaymentSettingsContent() {
             <span className="hidden sm:inline">Refresh</span>
           </Button>
 
-          {canUpdate && (
+          {canUpdate && configs.length < providerOptions.length && (
             <Button onClick={handleAdd} size="sm">
               <Plus />
               <span className="hidden sm:inline">Add gateway</span>

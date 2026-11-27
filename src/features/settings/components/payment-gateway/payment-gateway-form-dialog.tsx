@@ -96,7 +96,7 @@ export function PaymentGatewayFormDialog({
     }
   }
 
-  const showLiveWarning = mode === "LIVE" && isEnabled
+  const showLiveWarning = provider !== "MANUAL" && mode === "LIVE" && isEnabled
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -107,7 +107,7 @@ export function PaymentGatewayFormDialog({
               {config ? "Update payment gateway" : "Add payment gateway"}
             </DialogTitle>
             <DialogDescription className="text-xs">
-              Configure provider availability and environment mode.
+              Manage which payment options are available during checkout.
             </DialogDescription>
           </DialogHeader>
 
@@ -133,7 +133,14 @@ export function PaymentGatewayFormDialog({
                     return (
                       <SelectItem key={item.value} value={item.value}>
                         <span className="flex items-center gap-2">
-                          <Icon className="size-4 text-muted-foreground" />
+                          {item.logo ? (
+                            <item.logo
+                              className="size-4 shrink-0 object-contain"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <Icon className="size-4 text-muted-foreground" />
+                          )}
                           {item.label}
                         </span>
                       </SelectItem>
@@ -168,51 +175,55 @@ export function PaymentGatewayFormDialog({
             </div>
 
             {/* Mode */}
-            <div className="space-y-1.5">
-              <Label id="gateway-mode-label">Environment mode</Label>
-              <div
-                role="radiogroup"
-                aria-labelledby="gateway-mode-label"
-                className="grid grid-cols-2 gap-2"
-              >
-                {(["TEST", "LIVE"] as const).map((item) => {
-                  const active = mode === item
-                  return (
-                    <button
-                      key={item}
-                      type="button"
-                      role="radio"
-                      aria-checked={active}
-                      disabled={isSubmitting}
-                      onClick={() => setMode(item)}
-                      className={cn(
-                        "rounded-lg border p-3 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
-                        active
-                          ? "border-primary bg-primary/5"
-                          : "hover:bg-muted/50"
-                      )}
-                    >
-                      <span className="flex items-center justify-between">
-                        <span className="text-sm font-medium">
-                          {modeMeta[item].label}
+            {provider !== "MANUAL" && (
+              <div className="space-y-1.5">
+                <Label id="gateway-mode-label">Environment mode</Label>
+                <div
+                  role="radiogroup"
+                  aria-labelledby="gateway-mode-label"
+                  className="grid grid-cols-2 gap-2"
+                >
+                  {(["TEST", "LIVE"] as const).map((item) => {
+                    const active = mode === item
+                    return (
+                      <button
+                        key={item}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        disabled={isSubmitting}
+                        onClick={() => setMode(item)}
+                        className={cn(
+                          "rounded-lg border p-3 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
+                          active
+                            ? "border-primary bg-primary/5"
+                            : "hover:bg-muted/50"
+                        )}
+                      >
+                        <span className="flex items-center justify-between">
+                          <span className="text-sm font-medium">
+                            {modeMeta[item].label}
+                          </span>
+                          {active && <Check className="size-4 text-primary" />}
                         </span>
-                        {active && <Check className="size-4 text-primary" />}
-                      </span>
-                      <span className="mt-0.5 block text-xs text-muted-foreground">
-                        {modeMeta[item].description}
-                      </span>
-                    </button>
-                  )
-                })}
+                        <span className="mt-0.5 block text-xs text-muted-foreground">
+                          {modeMeta[item].description}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Enabled */}
             <div className="flex items-center justify-between gap-4 rounded-lg border p-3">
               <div className="min-w-0">
                 <Label htmlFor="gateway-enabled">Enable gateway</Label>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  Allow this provider to be used at checkout.
+                  {provider === "MANUAL"
+                    ? "Allow customers to pay cash when their order is delivered."
+                    : "Allow this provider to be used at checkout."}
                 </p>
               </div>
               <Switch

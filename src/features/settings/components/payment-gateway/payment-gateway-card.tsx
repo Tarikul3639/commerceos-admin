@@ -39,11 +39,20 @@ export function PaymentGatewayCard({
       <CardContent className="flex flex-row items-start gap-4 p-5">
         <span
           className={cn(
-            "flex size-12 shrink-0 items-center justify-center rounded-xl",
+            "flex size-12 shrink-0 items-center justify-center rounded-sm",
             meta.iconBgClass
           )}
         >
-          <Icon className={cn("size-6", meta.iconClass)} />
+          {meta.logo ? (
+            <span className="flex size-full items-center justify-center gap-0.5">
+              <meta.logo
+                className="size-full"
+                aria-label={`${meta.label} logo`}
+              />
+            </span>
+          ) : (
+            <Icon className={cn("size-6", meta.iconClass)} />
+          )}
         </span>
 
         <div className="min-w-0 flex-1 pt-0.5">
@@ -51,9 +60,14 @@ export function PaymentGatewayCard({
             {config.displayName}
           </h3>
 
-          <p className="mt-0.5 truncate text-sm text-muted-foreground">
+          <p className="truncate text-sm text-muted-foreground">
             {meta.label}
           </p>
+          {!meta.isImplemented && (
+            <Badge variant="outline" className="mt-2 text-[10px]">
+              Checkout integration coming soon
+            </Badge>
+          )}
         </div>
 
         <Badge
@@ -65,19 +79,30 @@ export function PaymentGatewayCard({
       </CardContent>
 
       <div className="flex flex-wrap items-center gap-2 px-5 pb-5">
-        <Badge variant="outline" className="gap-1.5">
-          <span
-            className={cn(
-              "size-1.5 rounded-full",
-              isLive ? "bg-emerald-500" : "bg-amber-500"
-            )}
-          />
-          {modeMeta[config.mode].label}
-        </Badge>
+        {config.provider === "MANUAL" ? (
+          <>
+            <Badge variant="outline">Offline payment</Badge>
+            <span className="text-sm text-muted-foreground">
+              Collect cash on delivery
+            </span>
+          </>
+        ) : (
+          <>
+            <Badge variant="outline" className="gap-1.5">
+              <span
+                className={cn(
+                  "size-1.5 rounded-full",
+                  isLive ? "bg-emerald-500" : "bg-amber-500"
+                )}
+              />
+              {modeMeta[config.mode].label}
+            </Badge>
 
-        <span className="text-sm text-muted-foreground">
-          {modeMeta[config.mode].description}
-        </span>
+            <span className="text-sm text-muted-foreground">
+              {modeMeta[config.mode].description}
+            </span>
+          </>
+        )}
       </div>
 
       {canUpdate && (
