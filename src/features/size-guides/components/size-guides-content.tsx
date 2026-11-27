@@ -26,7 +26,7 @@ export function SizeGuidesContent() {
     pageIndex: 0,
     pageSize: 10,
   })
-  const { data, isLoading, isError, error } = useGetSizeGuidesQuery(
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetSizeGuidesQuery(
     {
       page: pagination.pageIndex + 1,
       limit: pagination.pageSize,
@@ -61,6 +61,8 @@ export function SizeGuidesContent() {
         data={(data?.data ?? []) as SizeGuide[]}
         columns={columns}
         isLoading={isLoading}
+        isFetching={isFetching}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         pagination={pagination}

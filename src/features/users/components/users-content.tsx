@@ -57,7 +57,7 @@ export function UsersContent() {
     }),
   }
 
-  const { data, isLoading, isFetching, isError, error } = useGetUsersQuery(
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetUsersQuery(
     params,
     {
       skip: !canRead,
@@ -102,6 +102,7 @@ export function UsersContent() {
         description="List of all users"
         isLoading={isLoading}
         isFetching={isFetching && !isLoading}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         columnVisibility

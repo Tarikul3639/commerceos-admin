@@ -34,7 +34,7 @@ export function ProductsContent() {
     pageSize: 10,
   })
 
-  const { data, isLoading, isError, error } = useGetProductsQuery(
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetProductsQuery(
     {
       page: pagination.pageIndex + 1,
       limit: pagination.pageSize,
@@ -76,6 +76,8 @@ export function ProductsContent() {
         data={data?.data ?? []}
         columns={columns}
         isLoading={isLoading}
+        isFetching={isFetching}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         search={{

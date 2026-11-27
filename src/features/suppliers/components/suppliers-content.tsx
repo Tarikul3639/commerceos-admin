@@ -31,7 +31,7 @@ export function SuppliersContent() {
   const permission = usePermission()
   const canRead = permission.has(Permission.SUPPLIER_READ)
   const canCreate = permission.has(Permission.SUPPLIER_CREATE)
-  const { data, isLoading, isFetching, isError, error } = useGetSuppliersQuery(
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetSuppliersQuery(
     {
       page: pagination.pageIndex + 1,
       limit: pagination.pageSize,
@@ -68,6 +68,7 @@ export function SuppliersContent() {
         columns={columns}
         isLoading={isLoading}
         isFetching={isFetching}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         pagination={pagination}

@@ -32,7 +32,7 @@ export function OrdersContent() {
   })
   const permission = usePermission()
   const canRead = permission.has(Permission.ORDER_READ)
-  const { data, isLoading, isFetching, isError, error } = useGetOrdersQuery(
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetOrdersQuery(
     {
       page: pagination.pageIndex + 1,
       limit: pagination.pageSize,
@@ -69,6 +69,7 @@ export function OrdersContent() {
         data={data?.data ?? []}
         isLoading={isLoading}
         isFetching={isFetching}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         search={{

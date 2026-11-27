@@ -29,7 +29,7 @@ export function EmailsContent() {
     pageSize: 10,
   })
 
-  const { data, isLoading, isFetching, isError, error } = useGetEmailLogsQuery(
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetEmailLogsQuery(
     {
       page: pagination.pageIndex + 1,
       limit: pagination.pageSize,
@@ -66,6 +66,7 @@ export function EmailsContent() {
         data={data?.data ?? []}
         isLoading={isLoading}
         isFetching={isFetching && !isLoading}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         emptyText="No email logs match the selected filters."

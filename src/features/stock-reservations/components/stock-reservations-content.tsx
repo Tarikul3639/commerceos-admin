@@ -2,10 +2,8 @@
 
 import { useState } from "react"
 import type { PaginationState } from "@tanstack/react-table"
-import { RefreshCw } from "lucide-react"
 
 import { DataTable } from "@/components/data-table"
-import { Button } from "@/components/ui/button"
 import { PageContainer } from "@/components/layout/page-container"
 import {
   Select,
@@ -76,17 +74,7 @@ export function StockReservationsContent() {
           onChange: (value) => updateFilter(() => setSearch(value)),
           placeholder: "Search product, reservation, customer, or SKU...",
         }}
-        toolbarActions={
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => void refetch()}
-            disabled={isFetching}
-          >
-            <RefreshCw className={`size-4 ${isFetching ? "animate-spin" : ""}`} />
-            {isFetching ? "Refreshing..." : "Refresh"}
-          </Button>
-        }
+        onRefresh={() => void refetch()}
         toolbarFilters={
           <Select
             value={status ?? "all"}

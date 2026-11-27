@@ -27,7 +27,7 @@ export function BrandsContent() {
 
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false)
 
-  const { data, isLoading, isError, error } = useGetBrandsQuery(
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetBrandsQuery(
     {
       page: paginationState.pageIndex + 1,
       limit: paginationState.pageSize,
@@ -62,6 +62,8 @@ export function BrandsContent() {
         data={brands}
         columns={columns}
         isLoading={isLoading}
+        isFetching={isFetching}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         pagination={paginationState}

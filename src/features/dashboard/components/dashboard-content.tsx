@@ -50,7 +50,12 @@ export function DashboardContent() {
   return (
     <div className="grid min-w-0 gap-3">
       {/* Dashboard Header */}
-      <DashboardHeader query={query} onQueryChange={setQuery} />
+      <DashboardHeader
+        query={query}
+        onQueryChange={setQuery}
+        onRefresh={() => void refetch()}
+        isRefreshing={isFetching}
+      />
 
       {/* Key Business Metrics */}
       <DashboardStats data={overview} isLoading={loading} isError={isError} />

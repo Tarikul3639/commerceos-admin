@@ -29,7 +29,7 @@ export function ReturnsContent() {
   })
   const permission = usePermission()
 
-  const { data, isLoading, isFetching, isError, error } =
+  const { data, isLoading, isFetching, isError, error, refetch } =
     useGetOrderReturnsQuery(
       {
         page: pagination.pageIndex + 1,
@@ -67,6 +67,7 @@ export function ReturnsContent() {
         data={data?.data ?? []}
         isLoading={isLoading}
         isFetching={isFetching}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         search={{

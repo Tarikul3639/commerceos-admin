@@ -42,7 +42,7 @@ export function EmployeesContent() {
     ...(query.sortOrder ? { sortOrder: query.sortOrder as SortOrder } : {}),
   }
 
-  const { data, isLoading, isFetching, isError, error } = useGetUsersQuery(
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetUsersQuery(
     params,
     {
       skip: !canRead,
@@ -80,6 +80,7 @@ export function EmployeesContent() {
         description="Managers and employees with access to the CommerceOS workspace"
         isLoading={isLoading}
         isFetching={isFetching && !isLoading}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         columnVisibility

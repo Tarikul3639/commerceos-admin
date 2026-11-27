@@ -16,6 +16,7 @@ export function PermissionsContent() {
     isFetching,
     isError,
     error,
+    refetch,
   } = useGetRolesPermissionsQuery(undefined, { skip: !canRead })
 
   if (!canRead) return <PermissionDenied />
@@ -35,6 +36,8 @@ export function PermissionsContent() {
         data={rolesPermissions || []}
         isLoading={isLoading || isFetching}
         isError={isError}
+        isFetching={isFetching}
+        onRefresh={() => void refetch()}
         error={error}
         showPagination={false}
       />

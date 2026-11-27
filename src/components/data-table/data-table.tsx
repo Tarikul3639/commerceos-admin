@@ -1,5 +1,6 @@
 import { useState } from "react"
-import type { LucideIcon } from "lucide-react"
+import { RefreshCw, type LucideIcon } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 import {
@@ -45,6 +46,9 @@ interface DataTableProps<TData extends RowData> {
 
   /** Shows or hides the column visibility button. */
   columnVisibility?: boolean
+
+  /** Refetches the current table query without resetting filters or pagination. */
+  onRefresh?: () => void
 
   /** Custom toolbar actions. */
   toolbarActions?: React.ReactNode
@@ -106,6 +110,7 @@ export function DataTable<TData extends RowData>({
 
   toolbarFilters,
   toolbarActions,
+  onRefresh,
   toolbarClassName,
 
   pagination: controlledPagination,
@@ -180,7 +185,27 @@ export function DataTable<TData extends RowData>({
         search={search}
         className={toolbarClassName}
         columnVisibility={columnVisibility}
-        actions={toolbarActions}
+        actions={
+          onRefresh ? (
+            <>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={onRefresh}
+                disabled={isFetching}
+              >
+                <RefreshCw
+                  className={`size-4 ${isFetching ? "animate-spin" : ""}`}
+                />
+                {isFetching ? "Refreshing..." : "Refresh"}
+              </Button>
+              {toolbarActions}
+            </>
+          ) : (
+            toolbarActions
+          )
+        }
         filters={toolbarFilters}
       />
 

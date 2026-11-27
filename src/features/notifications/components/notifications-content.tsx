@@ -77,6 +77,7 @@ export function NotificationsContent() {
         data={query.data?.data ?? []}
         isLoading={query.isLoading}
         isFetching={query.isFetching}
+        onRefresh={() => void query.refetch()}
         isError={query.isError}
         error={query.error}
         toolbarFilters={

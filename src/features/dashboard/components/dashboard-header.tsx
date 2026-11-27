@@ -1,6 +1,9 @@
 "use client"
 
 import type { DateRange } from "react-day-picker"
+import { RefreshCw } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
 
 import { DatePickerWithRange } from "@/components/date-picker/date-picker-with-range"
 import {
@@ -22,12 +25,16 @@ interface DashboardHeaderProps {
   query: DashboardQuery
   onQueryChange: (query: DashboardQuery) => void
   className?: string
+  onRefresh: () => void
+  isRefreshing: boolean
 }
 
 export function DashboardHeader({
   query,
   onQueryChange,
   className,
+  onRefresh,
+  isRefreshing,
 }: DashboardHeaderProps) {
   const dateRange: DateRange | undefined =
     query.startDate || query.endDate
@@ -68,7 +75,11 @@ export function DashboardHeader({
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center justify-end gap-0.5">
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        <Button variant="outline" size="sm" onClick={onRefresh} disabled={isRefreshing}>
+          <RefreshCw className={`size-4 ${isRefreshing ? "animate-spin" : ""}`} />
+          {isRefreshing ? "Refreshing..." : "Refresh"}
+        </Button>
         <Select
           value={query.period}
           onValueChange={(value) =>

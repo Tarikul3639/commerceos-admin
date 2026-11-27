@@ -34,11 +34,11 @@ export function PurchasesContent() {
   const canRead = permission.has(Permission.PURCHASE_READ)
   const canReadSuppliers = permission.has(Permission.SUPPLIER_READ)
   const canCreate = permission.has(Permission.PURCHASE_CREATE)
-  const { data: suppliers } = useGetSuppliersQuery(
+  const { data: suppliers, refetch: refetchSuppliers } = useGetSuppliersQuery(
     { limit: 100 },
     { skip: !canReadSuppliers }
   )
-  const { data, isLoading, isFetching, isError, error } = useGetPurchasesQuery(
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetPurchasesQuery(
     {
       page: pagination.pageIndex + 1,
       limit: pagination.pageSize,
@@ -76,6 +76,7 @@ export function PurchasesContent() {
         columns={columns}
         isLoading={isLoading}
         isFetching={isFetching}
+        onRefresh={() => void Promise.all([refetch(), refetchSuppliers()])}
         isError={isError}
         error={error}
         pagination={pagination}

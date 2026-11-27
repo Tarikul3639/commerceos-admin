@@ -35,7 +35,7 @@ export function BannersContent() {
     pageSize: 10,
   })
   const permission = usePermission()
-  const { data, isLoading, isFetching, isError, error } = useGetBannersQuery(
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetBannersQuery(
     {
       page: pagination.pageIndex + 1,
       limit: pagination.pageSize,
@@ -77,6 +77,7 @@ export function BannersContent() {
         columns={columns}
         isLoading={isLoading}
         isFetching={isFetching}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         search={{

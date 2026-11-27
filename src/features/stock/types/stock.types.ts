@@ -1,9 +1,9 @@
 export interface Stock {
   id: string
   productId: string
-  variantId: string
+  variantId: string | null
   quantity: number
-  sku: string
+  sku: string | null
   productName: string
   productImage: string | null
   updatedAt: string
@@ -29,7 +29,8 @@ export interface StockResponse {
 }
 
 export interface AdjustStockRequest {
-  variantId: string
+  variantId?: string
+  productId?: string
   quantity: number
   reason?: string
 }

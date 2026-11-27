@@ -48,7 +48,7 @@ export function CustomersContent() {
   })
 
   // Fetch customers using the current URL query parameters.
-  const { data, isLoading, isFetching, isError, error } = useGetCustomersQuery(
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetCustomersQuery(
     {
       page: params.page,
       limit: params.limit,
@@ -103,6 +103,7 @@ export function CustomersContent() {
         data={customers}
         isLoading={isLoading}
         isFetching={isFetching && !isLoading}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         columnVisibility

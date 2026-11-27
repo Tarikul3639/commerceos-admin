@@ -18,7 +18,7 @@ export function WishlistsContent() {
     pageSize: 10,
   })
   const permission = usePermission()
-  const { data, isLoading, isFetching, isError, error } = useGetWishlistsQuery(
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetWishlistsQuery(
     {
       page: pagination.pageIndex + 1,
       limit: pagination.pageSize,
@@ -50,6 +50,7 @@ export function WishlistsContent() {
         data={data?.data ?? []}
         isLoading={isLoading}
         isFetching={isFetching}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         search={{

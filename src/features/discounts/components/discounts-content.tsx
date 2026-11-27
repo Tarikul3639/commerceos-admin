@@ -39,7 +39,7 @@ export function DiscountsContent() {
   const [selected, setSelected] = useState<Discount | null>(null)
   const [deleteTarget, setDeleteTarget] = useState<Discount | null>(null)
   const [deleteDiscount, deleteState] = useDeleteDiscountMutation()
-  const { data, isLoading, isFetching, isError, error } = useGetDiscountsQuery(
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetDiscountsQuery(
     {
       page: pagination.pageIndex + 1,
       limit: pagination.pageSize,
@@ -99,6 +99,7 @@ export function DiscountsContent() {
         )}
         isLoading={isLoading}
         isFetching={isFetching}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         search={{

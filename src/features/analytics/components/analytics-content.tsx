@@ -33,6 +33,7 @@ export function AnalyticsContent() {
   const {
     data: revenue,
     isLoading: isRevenueLoading,
+    isFetching: isRevenueFetching,
     isError: isRevenueError,
     refetch: refetchRevenue,
   } = useGetRevenueChartQuery(query, { skip: !canRead })
@@ -40,6 +41,7 @@ export function AnalyticsContent() {
   const {
     data: purchaseSummary,
     isLoading: isPurchaseLoading,
+    isFetching: isPurchaseFetching,
     isError: isPurchaseError,
     refetch: refetchPurchaseSummary,
   } = useGetPurchaseSummaryQuery(query, { skip: !canRead })
@@ -104,7 +106,26 @@ export function AnalyticsContent() {
 
   return (
     <div className="space-y-6">
-      <AnalyticsHeader query={query} onQueryChange={setQuery} />
+      <AnalyticsHeader
+        query={query}
+        onQueryChange={setQuery}
+        onRefresh={() =>
+          void Promise.all([
+            refetchRevenue(),
+            refetchPurchaseSummary(),
+            refetchSalesPurchase(),
+            refetchTopProducts(),
+            refetchTopCustomers(),
+          ])
+        }
+        isRefreshing={
+          isRevenueFetching ||
+          isPurchaseFetching ||
+          isSalesPurchaseFetching ||
+          isTopProductsFetching ||
+          isTopCustomersFetching
+        }
+      />
 
       <div className="grid min-w-0 gap-3">
         <AnalyticsSalesVsPurchaseChart

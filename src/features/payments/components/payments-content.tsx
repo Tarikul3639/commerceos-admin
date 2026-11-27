@@ -35,7 +35,7 @@ export function PaymentsContent() {
   })
   const permission = usePermission()
 
-  const { data, isLoading, isFetching, isError, error } = useGetPaymentsQuery(
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetPaymentsQuery(
     {
       page: pagination.pageIndex + 1,
       limit: pagination.pageSize,
@@ -74,6 +74,7 @@ export function PaymentsContent() {
         data={data?.data ?? []}
         isLoading={isLoading}
         isFetching={isFetching}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         search={{

@@ -20,7 +20,7 @@ export function CartsContent() {
   })
   const permission = usePermission()
 
-  const { data, isLoading, isFetching, isError, error } = useGetCartsQuery(
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetCartsQuery(
     {
       page: pagination.pageIndex + 1,
       limit: pagination.pageSize,
@@ -58,6 +58,7 @@ export function CartsContent() {
         data={data?.data ?? []}
         isLoading={isLoading}
         isFetching={isFetching}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         search={{

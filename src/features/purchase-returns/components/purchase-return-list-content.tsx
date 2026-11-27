@@ -29,7 +29,7 @@ export function PurchaseReturnListContent() {
     pageIndex: 0,
     pageSize: 10,
   })
-  const { data, isLoading, isFetching, isError, error } =
+  const { data, isLoading, isFetching, isError, error, refetch } =
     useGetPurchaseReturnsQuery(
       {
         page: pagination.pageIndex + 1,
@@ -65,6 +65,7 @@ export function PurchaseReturnListContent() {
         columns={purchaseReturnColumns}
         isLoading={isLoading}
         isFetching={isFetching}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         pagination={pagination}

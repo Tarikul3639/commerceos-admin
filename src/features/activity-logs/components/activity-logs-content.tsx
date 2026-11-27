@@ -36,7 +36,7 @@ export function ActivityLogsContent() {
     pageSize: 20,
   })
 
-  const { data, isLoading, isFetching, isError, error } =
+  const { data, isLoading, isFetching, isError, error, refetch } =
     useGetActivityLogsQuery(
       {
         page: pagination.pageIndex + 1,
@@ -73,6 +73,7 @@ export function ActivityLogsContent() {
         data={data?.data ?? []}
         isLoading={isLoading}
         isFetching={isFetching && !isLoading}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         emptyText="No activity logs found."

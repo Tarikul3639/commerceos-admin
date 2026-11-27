@@ -34,7 +34,7 @@ export function StockContent() {
     setPagination((current) => ({ ...current, pageIndex: 0 }))
   }, [searchParams])
 
-  const { data, isLoading, isFetching, isError, error } = useGetStocksQuery(
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetStocksQuery(
     {
       page: pagination.pageIndex + 1,
       limit: pagination.pageSize,
@@ -64,6 +64,7 @@ export function StockContent() {
         columns={columns}
         isLoading={isLoading}
         isFetching={isFetching}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         search={{

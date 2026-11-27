@@ -30,7 +30,7 @@ export function CategoriesContent() {
     pageSize: params.limit,
   }
 
-  const { data, isLoading, isFetching, isError, error } = useGetCategoriesQuery(
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetCategoriesQuery(
     params,
     {
       skip: !canRead,
@@ -64,6 +64,7 @@ export function CategoriesContent() {
         data={categoriesData}
         isLoading={isLoading}
         isFetching={isFetching}
+        onRefresh={() => void refetch()}
         isError={isError}
         error={error}
         columnVisibility={true}
