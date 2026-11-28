@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Eye } from "lucide-react"
+import { Info } from "lucide-react"
 import { createColumnHelper } from "@tanstack/react-table"
 
 import type { DataTableFeatures } from "@/components/data-table"
@@ -85,9 +85,10 @@ export const returnColumns = helper.columns([
           variant="ghost"
           size="icon-sm"
           aria-label={`View return ${row.original.returnNo}`}
+          title="View return details"
         >
           <Link href={`/dashboard/returns/${row.original.id}`}>
-            <Eye className="size-4" />
+            <Info className="size-4" />
           </Link>
         </Button>
       </div>

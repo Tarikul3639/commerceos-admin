@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { createColumnHelper } from "@tanstack/react-table"
-import { Eye } from "lucide-react"
+import { Info } from "lucide-react"
 
 import type { DataTableFeatures } from "@/components/data-table"
 import { DataTableColumnHeader } from "@/components/data-table"
@@ -114,8 +114,9 @@ export const orderColumns = helper.columns([
             <Link
               href={`/dashboard/orders/${order.id}`}
               aria-label={`View order ${order.orderNumber}`}
+              title="View order details"
             >
-              <Eye className="size-4" />
+              <Info className="size-4" />
             </Link>
           </Button>
           <OrderStatusActions

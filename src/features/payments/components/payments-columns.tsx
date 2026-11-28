@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { createColumnHelper } from "@tanstack/react-table"
-import { Eye } from "lucide-react"
+import { Info } from "lucide-react"
 
 import type { DataTableFeatures } from "@/components/data-table"
 import { DataTableColumnHeader } from "@/components/data-table"
@@ -115,9 +115,10 @@ function PaymentDetailsCell({ payment }: { payment: Payment }) {
           variant="ghost"
           size="icon-sm"
           aria-label="View payment details"
+          title="View payment details"
           onClick={() => setOpen(true)}
         >
-          <Eye className="size-4" />
+          <Info className="size-4" />
         </Button>
       </div>
       <Dialog open={open} onOpenChange={setOpen}>

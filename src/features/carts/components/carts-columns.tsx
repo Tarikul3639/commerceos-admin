@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { createColumnHelper } from "@tanstack/react-table"
-import { Eye } from "lucide-react"
+import { Info } from "lucide-react"
 
 import type { DataTableFeatures } from "@/components/data-table"
 import { DataTableColumnHeader } from "@/components/data-table"
@@ -75,9 +75,10 @@ function CartDetailsCell({ cart }: { cart: CustomerCart }) {
           variant="ghost"
           size="icon-sm"
           aria-label={`View cart for ${cart.customer.name}`}
+          title="View cart details"
           onClick={() => setOpen(true)}
         >
-          <Eye className="size-4" />
+          <Info className="size-4" />
         </Button>
       </div>
       <CartDetailsDialog cart={cart} open={open} onOpenChange={setOpen} />

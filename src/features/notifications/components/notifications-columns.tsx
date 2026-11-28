@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { createColumnHelper } from "@tanstack/react-table"
-import { Eye, MailCheck, Trash2 } from "lucide-react"
+import { Info, MailCheck, Trash2 } from "lucide-react"
 
 import type { DataTableFeatures } from "@/components/data-table"
 import { DataTableColumnHeader } from "@/components/data-table"
@@ -116,15 +116,17 @@ function NotificationActions({ notification }: { notification: Notification }) {
           variant="ghost"
           size="icon-sm"
           aria-label="View notification details"
+          title="View notification details"
           onClick={() => setDetailsOpen(true)}
         >
-          <Eye className="size-4" />
+          <Info className="size-4" />
         </Button>
         {canUpdate && !notification.isRead && (
           <Button
             variant="ghost"
             size="icon-sm"
             aria-label="Mark notification as read"
+            title="Mark as read"
             disabled={isMarkingRead}
             onClick={() => {
               if (canUpdate) void markRead(notification.id)
@@ -138,6 +140,7 @@ function NotificationActions({ notification }: { notification: Notification }) {
             variant="ghost"
             size="icon-sm"
             aria-label="Delete notification"
+            title="Delete notification"
             className="text-destructive hover:text-destructive"
             onClick={() => setDeleteOpen(true)}
           >
