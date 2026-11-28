@@ -90,6 +90,13 @@ export const customersApi = baseApi.injectEndpoints({
         { type: "Customer", id: "LIST" },
       ],
     }),
+    getCustomersSummary: builder.query<Record<string, number | string>, void>({
+      query: () => ({ url: "/customers/summary", method: "GET" }),
+      providesTags: [
+        { type: "CustomerSummary" as const },
+        { type: "Customer" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
@@ -100,4 +107,5 @@ export const {
   useUpdateCustomerMutation,
   useDeleteCustomerMutation,
   useRestoreCustomerMutation,
+  useGetCustomersSummaryQuery,
 } = customersApi

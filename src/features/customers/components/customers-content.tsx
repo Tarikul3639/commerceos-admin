@@ -1,5 +1,7 @@
 "use client"
 
+import { useGetCustomersSummaryQuery } from "@/features/customers/api/customers.api"
+
 import { useState } from "react"
 import {
   parseAsInteger,
@@ -11,6 +13,8 @@ import {
 import type { PaginationState } from "@tanstack/react-table"
 
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import { DataTable } from "@/components/data-table"
 import { PermissionDenied } from "@/components/shared/permission-denied"
 import { usePermission } from "@/hooks/use-permission"
@@ -26,6 +30,8 @@ import type {
 } from "../types/customers.types"
 
 export function CustomersContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetCustomersSummaryQuery()
   const { has } = usePermission()
   const canRead = has(Permission.CUSTOMER_READ)
   const canCreate = has(Permission.CUSTOMER_CREATE)
@@ -48,16 +54,17 @@ export function CustomersContent() {
   })
 
   // Fetch customers using the current URL query parameters.
-  const { data, isLoading, isFetching, isError, error, refetch } = useGetCustomersQuery(
-    {
-      page: params.page,
-      limit: params.limit,
-      search: params.search || undefined,
-      sortBy: params.sortBy ?? undefined,
-      sortOrder: params.sortOrder ?? undefined,
-    },
-    { skip: !canRead }
-  )
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetCustomersQuery(
+      {
+        page: params.page,
+        limit: params.limit,
+        search: params.search || undefined,
+        sortBy: params.sortBy ?? undefined,
+        sortOrder: params.sortOrder ?? undefined,
+      },
+      { skip: !canRead }
+    )
 
   const customers = data?.data ?? []
   const meta = data?.meta
@@ -96,6 +103,11 @@ export function CustomersContent() {
         ) : null
       }
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
       <DataTable
         title="Customers"
         description="List of all customers in the system."

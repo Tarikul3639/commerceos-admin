@@ -34,10 +34,21 @@ export const stockReservationsApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["StockReservation", "Stock", "Dashboard"],
     }),
+    getStockReservationsSummary: builder.query<
+      Record<string, number | string>,
+      void
+    >({
+      query: () => ({ url: "/stock-reservations/summary", method: "GET" }),
+      providesTags: [
+        { type: "StockReservationSummary" as const },
+        { type: "StockReservation" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
 export const {
   useGetStockReservationsQuery,
   useReleaseStockReservationMutation,
+  useGetStockReservationsSummaryQuery,
 } = stockReservationsApi

@@ -140,7 +140,7 @@ export function VariantList({
                         {getVariantLabel(variant, productOptions)}
                       </p>
                       <Badge
-                        variant={variant.isActive ? "secondary" : "outline"}
+                        variant={variant.isActive ? "secondary" : "destructive"}
                       >
                         {variant.isActive ? "Active" : "Inactive"}
                       </Badge>

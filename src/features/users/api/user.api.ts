@@ -114,6 +114,20 @@ export const userApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["User"],
     }),
+    getUsersSummary: builder.query<Record<string, number | string>, void>({
+      query: () => ({ url: "/users/summary", method: "GET" }),
+      providesTags: [
+        { type: "UserSummary" as const },
+        { type: "User" as const, id: "LIST" },
+      ],
+    }),
+    getEmployeesSummary: builder.query<Record<string, number | string>, void>({
+      query: () => ({ url: "/users/employees/summary", method: "GET" }),
+      providesTags: [
+        { type: "EmployeeSummary" as const },
+        { type: "User" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
@@ -126,4 +140,6 @@ export const {
   useUpdateUserStatusMutation,
   useRestoreUserMutation,
   useDeleteUserMutation,
+  useGetUsersSummaryQuery,
+  useGetEmployeesSummaryQuery,
 } = userApi

@@ -1,10 +1,14 @@
 "use client"
 
+import { useGetOrdersSummaryQuery } from "@/features/orders/api/orders.api"
+
 import { useState } from "react"
 import type { PaginationState } from "@tanstack/react-table"
 
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../../constants/list-summary.constants"
 import {
   Select,
   SelectContent,
@@ -21,6 +25,8 @@ import type { OrderStatus, PaymentStatus } from "../../types/order.types"
 import { orderColumns } from "./orders-columns"
 
 export function OrdersContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetOrdersSummaryQuery()
   const [search, setSearch] = useState("")
   const [status, setStatus] = useState<OrderStatus | "ALL">("ALL")
   const [paymentStatus, setPaymentStatus] = useState<PaymentStatus | "ALL">(
@@ -32,16 +38,17 @@ export function OrdersContent() {
   })
   const permission = usePermission()
   const canRead = permission.has(Permission.ORDER_READ)
-  const { data, isLoading, isFetching, isError, error, refetch } = useGetOrdersQuery(
-    {
-      page: pagination.pageIndex + 1,
-      limit: pagination.pageSize,
-      search: search || undefined,
-      status: status === "ALL" ? undefined : status,
-      paymentStatus: paymentStatus === "ALL" ? undefined : paymentStatus,
-    },
-    { skip: !canRead }
-  )
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetOrdersQuery(
+      {
+        page: pagination.pageIndex + 1,
+        limit: pagination.pageSize,
+        search: search || undefined,
+        status: status === "ALL" ? undefined : status,
+        paymentStatus: paymentStatus === "ALL" ? undefined : paymentStatus,
+      },
+      { skip: !canRead }
+    )
 
   const resetPage = () =>
     setPagination((current) => ({ ...current, pageIndex: 0 }))
@@ -62,6 +69,11 @@ export function OrdersContent() {
         </p>
       }
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
       <DataTable
         title="Customer orders"
         description="Orders are sorted by newest first."

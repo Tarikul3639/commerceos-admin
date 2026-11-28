@@ -1,11 +1,15 @@
 "use client"
 
+import { useGetProductsSummaryQuery } from "@/features/products/api/product.api"
+
 import { useState } from "react"
 import Link from "next/link"
 import { Plus } from "lucide-react"
 import type { PaginationState } from "@tanstack/react-table"
 
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../../constants/list-summary.constants"
 import { PermissionDenied } from "@/components/shared/permission-denied"
 import { usePermission } from "@/hooks/use-permission"
 import { Permission } from "@/config/permissions.config"
@@ -24,6 +28,8 @@ import type { ProductStatus } from "../../types/product.types"
 import { columns } from "./products-columns"
 
 export function ProductsContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetProductsSummaryQuery()
   const { has } = usePermission()
   const canRead = has(Permission.PRODUCT_READ)
   const canCreate = has(Permission.PRODUCT_CREATE)
@@ -34,15 +40,16 @@ export function ProductsContent() {
     pageSize: 10,
   })
 
-  const { data, isLoading, isFetching, isError, error, refetch } = useGetProductsQuery(
-    {
-      page: pagination.pageIndex + 1,
-      limit: pagination.pageSize,
-      search,
-      status,
-    },
-    { skip: !canRead }
-  )
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetProductsQuery(
+      {
+        page: pagination.pageIndex + 1,
+        limit: pagination.pageSize,
+        search,
+        status,
+      },
+      { skip: !canRead }
+    )
 
   if (!canRead) return <PermissionDenied />
 
@@ -72,6 +79,11 @@ export function ProductsContent() {
         ) : null
       }
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
       <DataTable
         data={data?.data ?? []}
         columns={columns}

@@ -1,10 +1,14 @@
 "use client"
 
+import { useGetActivityLogsSummaryQuery } from "@/features/activity-logs/api/activity-logs.api"
+
 import { useState } from "react"
 import type { PaginationState } from "@tanstack/react-table"
 
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -26,6 +30,8 @@ import {
 import { activityLogColumns } from "./activity-logs-columns"
 
 export function ActivityLogsContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetActivityLogsSummaryQuery()
   const permission = usePermission()
   const [search, setSearch] = useState("")
   const [action, setAction] = useState("")
@@ -64,6 +70,11 @@ export function ActivityLogsContent() {
         { label: "Activity Logs" },
       ]}
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
       <DataTable
         className="mt-0 w-full max-w-full min-w-0"
         toolbarClassName="min-w-0 items-stretch sm:items-center"

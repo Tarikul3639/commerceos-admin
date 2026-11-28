@@ -54,6 +54,16 @@ export const notificationsApi = baseApi.injectEndpoints({
         { type: "Notification", id: "LIST" },
       ],
     }),
+    getNotificationsSummary: builder.query<
+      Record<string, number | string>,
+      void
+    >({
+      query: () => ({ url: "/notifications/summary", method: "GET" }),
+      providesTags: [
+        { type: "NotificationSummary" as const },
+        { type: "Notification" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
@@ -63,4 +73,5 @@ export const {
   useMarkNotificationReadMutation,
   useMarkAllNotificationsReadMutation,
   useDeleteNotificationMutation,
+  useGetNotificationsSummaryQuery,
 } = notificationsApi

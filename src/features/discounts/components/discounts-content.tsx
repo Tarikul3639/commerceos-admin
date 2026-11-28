@@ -1,11 +1,15 @@
 "use client"
 
+import { useGetDiscountsSummaryQuery } from "@/features/discounts/api/discounts.api"
+
 import { useState } from "react"
 import type { PaginationState } from "@tanstack/react-table"
 import { Plus } from "lucide-react"
 import { toast } from "sonner"
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import { ConfirmDialog } from "@/components/dialogs/confirm-dialog"
 import { Button } from "@/components/ui/button"
 import {
@@ -28,6 +32,8 @@ import { DiscountFormDialog } from "./discount-form-dialog"
 import { getDiscountColumns } from "./discounts-columns"
 
 export function DiscountsContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetDiscountsSummaryQuery()
   const permission = usePermission()
   const [search, setSearch] = useState("")
   const [status, setStatus] = useState("all")
@@ -39,15 +45,16 @@ export function DiscountsContent() {
   const [selected, setSelected] = useState<Discount | null>(null)
   const [deleteTarget, setDeleteTarget] = useState<Discount | null>(null)
   const [deleteDiscount, deleteState] = useDeleteDiscountMutation()
-  const { data, isLoading, isFetching, isError, error, refetch } = useGetDiscountsQuery(
-    {
-      page: pagination.pageIndex + 1,
-      limit: pagination.pageSize,
-      search: search || undefined,
-      isActive: status === "all" ? undefined : status === "active",
-    },
-    { skip: !permission.has(Permission.DISCOUNT_READ) }
-  )
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetDiscountsQuery(
+      {
+        page: pagination.pageIndex + 1,
+        limit: pagination.pageSize,
+        search: search || undefined,
+        isActive: status === "all" ? undefined : status === "active",
+      },
+      { skip: !permission.has(Permission.DISCOUNT_READ) }
+    )
 
   const openCreate = () => {
     if (!permission.has(Permission.DISCOUNT_CREATE)) return
@@ -87,6 +94,12 @@ export function DiscountsContent() {
         )
       }
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
+
       <DataTable
         title="Coupon codes"
         description="Manage percentage and fixed-amount coupon codes, validity dates and order thresholds."

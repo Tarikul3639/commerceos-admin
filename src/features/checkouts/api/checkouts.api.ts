@@ -4,10 +4,15 @@ import type {
   CheckoutDetail,
   CheckoutListResponse,
   CheckoutQuery,
+  CheckoutSummary,
 } from "../types/checkout.types"
 
 export const checkoutsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
+    getAbandonedCheckoutSummary: builder.query<CheckoutSummary, void>({
+      query: () => ({ url: "/checkouts/summary", method: "GET" }),
+      providesTags: [{ type: "Checkout", id: "SUMMARY" }],
+    }),
     getAbandonedCheckouts: builder.query<
       CheckoutListResponse,
       CheckoutQuery | void
@@ -43,12 +48,14 @@ export const checkoutsApi = baseApi.injectEndpoints({
       invalidatesTags: (_result, _error, id) => [
         { type: "Checkout", id },
         { type: "Checkout", id: "LIST" },
+        { type: "Checkout", id: "SUMMARY" },
       ],
     }),
   }),
 })
 
 export const {
+  useGetAbandonedCheckoutSummaryQuery,
   useGetAbandonedCheckoutsQuery,
   useGetAbandonedCheckoutQuery,
   useSendCheckoutRecoveryEmailMutation,

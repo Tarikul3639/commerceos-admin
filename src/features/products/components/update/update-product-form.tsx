@@ -154,7 +154,10 @@ export function UpdateProductForm({
           isLoadingSizeGuides={isLoadingSizeGuides}
           onSubmit={handleProductUpdate}
           isSubmitting={isUpdating}
-          hasVariants={product.variants.some((variant: { isActive: boolean; deletedAt: string | null }) => variant.isActive && !variant.deletedAt)}
+          hasVariants={product.variants.some(
+            (variant: { isActive: boolean; deletedAt: string | null }) =>
+              variant.isActive && !variant.deletedAt
+          )}
           defaultValues={{
             name: product.name,
             subDescription: product.subDescription ?? "",

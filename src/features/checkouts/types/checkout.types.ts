@@ -2,6 +2,16 @@ export type CheckoutStatus =
   "PAYMENT_PENDING" | "COMPLETED" | "EXPIRED" | "CANCELLED"
 export type CheckoutPaymentMethod = "CASH" | "CARD"
 
+export interface CheckoutSummary {
+  total: number
+  expired: number
+  cancelled: number
+  recoverySent: number
+  recoveryPending: number
+  abandonedValue: string
+  currency: string
+}
+
 export interface AbandonedCheckout {
   id: string
   status: CheckoutStatus

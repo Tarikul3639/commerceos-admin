@@ -34,6 +34,15 @@ export const permissionsApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Permissions"],
     }),
+    getPermissionsSummary: builder.query<Record<string, number | string>, void>(
+      {
+        query: () => ({ url: "/permissions/summary", method: "GET" }),
+        providesTags: [
+          { type: "PermissionSummary" as const },
+          { type: "Permissions" as const, id: "LIST" },
+        ],
+      }
+    ),
   }),
 })
 
@@ -41,4 +50,5 @@ export const {
   useGetRolesPermissionsQuery,
   useGetRolePermissionsQuery,
   useUpdateRolePermissionsMutation,
+  useGetPermissionsSummaryQuery,
 } = permissionsApi

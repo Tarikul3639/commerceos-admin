@@ -1,11 +1,15 @@
 "use client"
 
+import { useGetBannersSummaryQuery } from "@/features/banners/api/banners.api"
+
 import { useState } from "react"
 import type { PaginationState } from "@tanstack/react-table"
 import Link from "next/link"
 import { Plus } from "lucide-react"
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../../constants/list-summary.constants"
 import { Button } from "@/components/ui/button"
 import {
   Select,
@@ -26,6 +30,8 @@ import {
 import { columns } from "./banners-columns"
 
 export function BannersContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetBannersSummaryQuery()
   const [search, setSearch] = useState("")
   const [type, setType] = useState("all")
   const [position, setPosition] = useState("all")
@@ -35,17 +41,18 @@ export function BannersContent() {
     pageSize: 10,
   })
   const permission = usePermission()
-  const { data, isLoading, isFetching, isError, error, refetch } = useGetBannersQuery(
-    {
-      page: pagination.pageIndex + 1,
-      limit: pagination.pageSize,
-      search: search || undefined,
-      type: type === "all" ? undefined : (type as BannerType),
-      position: position === "all" ? undefined : (position as BannerPosition),
-      isActive: status === "all" ? undefined : status === "active",
-    },
-    { skip: !permission.has(Permission.BANNER_READ) }
-  )
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetBannersQuery(
+      {
+        page: pagination.pageIndex + 1,
+        limit: pagination.pageSize,
+        search: search || undefined,
+        type: type === "all" ? undefined : (type as BannerType),
+        position: position === "all" ? undefined : (position as BannerPosition),
+        isActive: status === "all" ? undefined : status === "active",
+      },
+      { skip: !permission.has(Permission.BANNER_READ) }
+    )
 
   const resetPage = () =>
     setPagination((current) => ({ ...current, pageIndex: 0 }))
@@ -70,6 +77,11 @@ export function BannersContent() {
         )
       }
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
       <DataTable
         title="Banners"
         description="Manage storefront banner images and placement."

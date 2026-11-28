@@ -1,9 +1,13 @@
 "use client"
 
+import { useGetPurchasesSummaryQuery } from "@/features/purchases/api/purchase.api"
+
 import { useState } from "react"
 import type { PaginationState } from "@tanstack/react-table"
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../../constants/list-summary.constants"
 import { Button } from "@/components/ui/button"
 import {
   Select,
@@ -23,6 +27,8 @@ import { Plus } from "lucide-react"
 import Link from "next/link"
 
 export function PurchasesContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetPurchasesSummaryQuery()
   const [search, setSearch] = useState("")
   const [status, setStatus] = useState("all")
   const [supplierId, setSupplierId] = useState("all")
@@ -38,16 +44,17 @@ export function PurchasesContent() {
     { limit: 100 },
     { skip: !canReadSuppliers }
   )
-  const { data, isLoading, isFetching, isError, error, refetch } = useGetPurchasesQuery(
-    {
-      page: pagination.pageIndex + 1,
-      limit: pagination.pageSize,
-      search: search || undefined,
-      status: status === "all" ? undefined : (status as PurchaseStatus),
-      supplierId: supplierId === "all" ? undefined : supplierId,
-    },
-    { skip: !canRead }
-  )
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetPurchasesQuery(
+      {
+        page: pagination.pageIndex + 1,
+        limit: pagination.pageSize,
+        search: search || undefined,
+        status: status === "all" ? undefined : (status as PurchaseStatus),
+        supplierId: supplierId === "all" ? undefined : supplierId,
+      },
+      { skip: !canRead }
+    )
   const resetPage = () => setPagination((value) => ({ ...value, pageIndex: 0 }))
   return (
     <PageContainer
@@ -69,6 +76,11 @@ export function PurchasesContent() {
         )
       }
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
       <DataTable
         title="Purchases"
         description="Track supplier purchases and received stock."

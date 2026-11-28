@@ -1,9 +1,11 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { Loader2, Plus, Sparkles } from "lucide-react"
 import { toast } from "sonner"
+
+import { getErrorMessage } from "@/lib/utils/error"
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -13,26 +15,28 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
-import {
-  useDeleteProductVariantMutation,
-  useGetProductVariantsQuery,
-} from "../../api/product-variant-api"
+import { useGetProductVariantsQuery } from "../../api/product-variant-api"
 import {
   useGenerateProductVariantsMutation,
   useGetProductOptionsQuery,
 } from "../../api/product-option-api"
 
-import { getErrorMessage } from "@/lib/utils/error"
-import type { ProductOption } from "../../types/product-option.types"
 import type {
   GeneratedVariantRequest,
   ProductVariant,
   VariantOptions,
 } from "../../types/product-variant.types"
 import {
+  getCombinations,
+  sameCombination,
+} from "../../utils/product-variant-combinations"
+import {
   generateInternalBarcode,
   generateSku,
 } from "../../utils/variant-identifiers"
+import { ProductVariantDeleteDialog } from "./product-variant-delete-dialog"
+import { useFocusProductVariant } from "../../hooks/use-focus-product-variant"
+import { useProductVariantDeletion } from "../../hooks/use-product-variant-deletion"
 import { VariantEditDialog } from "./variant-edit-dialog"
 import { VariantList } from "./variant-list"
 
@@ -41,27 +45,7 @@ type Props = {
   productName: string
 }
 
-const sameCombination = (
-  first: VariantOptions,
-  second: VariantOptions,
-  optionIds: string[]
-) => optionIds.every((id) => first[id] === second[id])
-
-const getCombinations = (options: ProductOption[]): VariantOptions[] => {
-  if (options.length === 0) return [{}]
-
-  return options.reduce<VariantOptions[]>(
-    (combinations, option) =>
-      combinations.flatMap((combination) =>
-        option.values.map((value) => ({
-          ...combination,
-          [option.id]: value.id,
-        }))
-      ),
-    [{}]
-  )
-}
-
+/** Coordinates product option/variant data, generation, editing, and focused deletion UI. */
 export function ProductVariants({ productId, productName }: Props) {
   const searchParams = useSearchParams()
   const targetSku = searchParams.get("sku")
@@ -81,14 +65,15 @@ export function ProductVariants({ productId, productName }: Props) {
 
   const [generateVariants, { isLoading: isGenerating }] =
     useGenerateProductVariantsMutation()
-  const [deleteVariant] = useDeleteProductVariantMutation()
 
   const [isCreateOpen, setIsCreateOpen] = useState(false)
   const [editingVariant, setEditingVariant] = useState<ProductVariant | null>(
     null
   )
-  const [deletingId, setDeletingId] = useState<string | null>(null)
   const [search, setSearch] = useState("")
+  const deletion = useProductVariantDeletion(productId)
+
+  useFocusProductVariant(targetSku, isLoadingVariants, variants)
 
   const optionIds = useMemo(
     () => productOptions.map((option) => option.id),
@@ -112,30 +97,6 @@ export function ProductVariants({ productId, productName }: Props) {
     )
   }, [productOptions, variants, optionIds])
 
-  useEffect(() => {
-    if (!targetSku || isLoadingVariants) return
-
-    let timeout: number | undefined
-    const frame = requestAnimationFrame(() => {
-      const row = document.getElementById(`variant-${targetSku}`)
-      if (!row) return
-
-      row.scrollIntoView({ behavior: "smooth", block: "center" })
-      row.classList.add("bg-primary/10", "outline", "outline-primary/40")
-      timeout = window.setTimeout(() => {
-        row.classList.remove("bg-primary/10", "outline", "outline-primary/40")
-        const url = new URL(window.location.href)
-        url.searchParams.delete("sku")
-        window.history.replaceState({}, "", url.toString())
-      }, 2500)
-    })
-
-    return () => {
-      cancelAnimationFrame(frame)
-      if (timeout !== undefined) window.clearTimeout(timeout)
-    }
-  }, [targetSku, isLoadingVariants, variants])
-
   const createIdentifierPreview = (selection: VariantOptions) => {
     const labels = productOptions.flatMap((option) => {
       const selected = option.values.find(
@@ -146,20 +107,6 @@ export function ProductVariants({ productId, productName }: Props) {
     return {
       sku: generateSku(productName, labels),
       barcode: generateInternalBarcode(),
-    }
-  }
-
-  const handleDelete = async (variant: ProductVariant) => {
-    setDeletingId(variant.id)
-    try {
-      await deleteVariant({ productId, variantId: variant.id }).unwrap()
-      toast.success("Variant deleted")
-    } catch (error) {
-      toast.error("Unable to delete variant", {
-        description: getErrorMessage(error),
-      })
-    } finally {
-      setDeletingId(null)
     }
   }
 
@@ -268,12 +215,12 @@ export function ProductVariants({ productId, productName }: Props) {
         isLoading={isLoadingVariants}
         isError={isVariantsError}
         search={search}
-        deletingId={deletingId}
+        deletingId={deletion.deletingId}
         editingId={editingVariant?.id ?? null}
         onSearchChange={setSearch}
         onRetry={() => void refetchVariants()}
         onEdit={setEditingVariant}
-        onDelete={(variant) => void handleDelete(variant)}
+        onDelete={deletion.openDelete}
       />
 
       <VariantEditDialog
@@ -290,6 +237,8 @@ export function ProductVariants({ productId, productName }: Props) {
           }
         }}
       />
+
+      <ProductVariantDeleteDialog {...deletion.dialogProps} />
     </div>
   )
 }

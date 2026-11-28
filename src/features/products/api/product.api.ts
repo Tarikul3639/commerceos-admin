@@ -81,6 +81,13 @@ export const productApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Product"],
     }),
+    getProductsSummary: builder.query<Record<string, number | string>, void>({
+      query: () => ({ url: "/admin/products/summary", method: "GET" }),
+      providesTags: [
+        { type: "ProductSummary" as const },
+        { type: "Product" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
@@ -92,4 +99,5 @@ export const {
   useSaveProductGeneralMutation,
   useDeleteProductMutation,
   useRestoreProductMutation,
+  useGetProductsSummaryQuery,
 } = productApi

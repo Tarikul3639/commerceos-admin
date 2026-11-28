@@ -1,10 +1,14 @@
 "use client"
 
+import { useGetStockSummaryQuery } from "@/features/stock/api/stock.api"
+
 import { useEffect, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import type { PaginationState } from "@tanstack/react-table"
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import {
   Select,
   SelectContent,
@@ -19,6 +23,8 @@ import { useGetStocksQuery } from "../api/stock.api"
 import { columns } from "./stock-columns"
 
 export function StockContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetStockSummaryQuery()
   const searchParams = useSearchParams()
   const [search, setSearch] = useState(() => searchParams.get("search") ?? "")
   const [lowStock, setLowStock] = useState(false)
@@ -34,15 +40,16 @@ export function StockContent() {
     setPagination((current) => ({ ...current, pageIndex: 0 }))
   }, [searchParams])
 
-  const { data, isLoading, isFetching, isError, error, refetch } = useGetStocksQuery(
-    {
-      page: pagination.pageIndex + 1,
-      limit: pagination.pageSize,
-      search: search || undefined,
-      lowStock: lowStock || undefined,
-    },
-    { skip: !permission.has(Permission.STOCK_READ) }
-  )
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetStocksQuery(
+      {
+        page: pagination.pageIndex + 1,
+        limit: pagination.pageSize,
+        search: search || undefined,
+        lowStock: lowStock || undefined,
+      },
+      { skip: !permission.has(Permission.STOCK_READ) }
+    )
 
   const resetPage = () =>
     setPagination((current) => ({ ...current, pageIndex: 0 }))
@@ -57,6 +64,12 @@ export function StockContent() {
         { label: "Stock" },
       ]}
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
+
       <DataTable
         title="Stock levels"
         description="Review current product quantities and record stock adjustments."

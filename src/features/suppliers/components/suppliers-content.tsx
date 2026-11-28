@@ -1,10 +1,14 @@
 "use client"
 
+import { useGetSuppliersSummaryQuery } from "@/features/suppliers/api/supplier.api"
+
 import { useState } from "react"
 import { Plus } from "lucide-react"
 import type { PaginationState } from "@tanstack/react-table"
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import { Button } from "@/components/ui/button"
 import {
   Select,
@@ -21,6 +25,8 @@ import { columns } from "./suppliers-columns"
 import { SupplierDialog } from "./supplier-dialog"
 
 export function SuppliersContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetSuppliersSummaryQuery()
   const [search, setSearch] = useState("")
   const [active, setActive] = useState("all")
   const [pagination, setPagination] = useState<PaginationState>({
@@ -31,15 +37,16 @@ export function SuppliersContent() {
   const permission = usePermission()
   const canRead = permission.has(Permission.SUPPLIER_READ)
   const canCreate = permission.has(Permission.SUPPLIER_CREATE)
-  const { data, isLoading, isFetching, isError, error, refetch } = useGetSuppliersQuery(
-    {
-      page: pagination.pageIndex + 1,
-      limit: pagination.pageSize,
-      search: search || undefined,
-      isActive: active === "all" ? undefined : active === "active",
-    },
-    { skip: !canRead }
-  )
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetSuppliersQuery(
+      {
+        page: pagination.pageIndex + 1,
+        limit: pagination.pageSize,
+        search: search || undefined,
+        isActive: active === "all" ? undefined : active === "active",
+      },
+      { skip: !canRead }
+    )
   return (
     <PageContainer
       access={canRead}
@@ -61,6 +68,12 @@ export function SuppliersContent() {
         )
       }
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
+
       <DataTable
         title="Suppliers"
         description="Manage supplier contact information."

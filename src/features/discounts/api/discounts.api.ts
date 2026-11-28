@@ -54,6 +54,13 @@ export const discountsApi = baseApi.injectEndpoints({
         { type: "Discount", id: "LIST" },
       ],
     }),
+    getDiscountsSummary: builder.query<Record<string, number | string>, void>({
+      query: () => ({ url: "/discounts/summary", method: "GET" }),
+      providesTags: [
+        { type: "DiscountSummary" as const },
+        { type: "Discount" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
@@ -63,4 +70,5 @@ export const {
   useCreateDiscountMutation,
   useUpdateDiscountMutation,
   useDeleteDiscountMutation,
+  useGetDiscountsSummaryQuery,
 } = discountsApi

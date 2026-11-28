@@ -38,7 +38,10 @@ export const stockReservationColumns = helper.columns([
     header: "Reservation",
     cell: ({ row }) => (
       <div className="min-w-0">
-        <p className="max-w-40 truncate font-mono text-xs" title={row.original.id}>
+        <p
+          className="max-w-40 truncate font-mono text-xs"
+          title={row.original.id}
+        >
           {row.original.id}
         </p>
         <p className="mt-1 text-xs text-muted-foreground">
@@ -50,7 +53,9 @@ export const stockReservationColumns = helper.columns([
   helper.accessor("customer.name", {
     id: "customer",
     header: "Customer",
-    cell: ({ row }) => <ReservationCustomerCell customer={row.original.customer} />
+    cell: ({ row }) => (
+      <ReservationCustomerCell customer={row.original.customer} />
+    ),
   }),
   helper.display({
     id: "items",
@@ -58,16 +63,20 @@ export const stockReservationColumns = helper.columns([
     cell: ({ row }) => (
       <div className="min-w-0 space-y-1">
         {row.original.items.slice(0, 2).map((item) => (
-          <div key={item.id} className="flex min-w-0 flex-col items-start gap-0.5 text-sm">
+          <div
+            key={item.id}
+            className="flex min-w-0 flex-col items-start gap-0.5 text-sm"
+          >
             <Link
               href={`/dashboard/products/${item.productId}`}
-              className="max-w-full wrap-break-word font-medium text-primary hover:underline"
+              className="max-w-full font-medium wrap-break-word text-primary hover:underline"
               title={item.productName}
             >
               {item.productName}
             </Link>
-            <span className="max-w-full break-all text-xs text-muted-foreground">
-              {item.variantSku ? `${item.variantSku} · ` : ""}Qty: {item.quantity}
+            <span className="max-w-full text-xs break-all text-muted-foreground">
+              {item.variantSku ? `${item.variantSku} · ` : ""}Qty:{" "}
+              {item.quantity}
             </span>
           </div>
         ))}
@@ -96,7 +105,9 @@ export const stockReservationColumns = helper.columns([
       ),
   }),
   helper.accessor("status", {
-    header: ({ column }) => <DataTableColumnHeader column={column} title="Status" />,
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="Status" />
+    ),
     cell: ({ getValue }) => {
       const status = getValue()
       return <Badge variant={statusVariant[status]}>{status}</Badge>
@@ -105,8 +116,10 @@ export const stockReservationColumns = helper.columns([
   helper.accessor("expiresAt", {
     header: "Expires",
     cell: ({ row }) => (
-      <span className="whitespace-nowrap text-sm text-muted-foreground">
-        {row.original.status === "ACTIVE" ? formatDate(row.original.expiresAt) : "—"}
+      <span className="text-sm whitespace-nowrap text-muted-foreground">
+        {row.original.status === "ACTIVE"
+          ? formatDate(row.original.expiresAt)
+          : "—"}
       </span>
     ),
   }),
@@ -117,7 +130,11 @@ export const stockReservationColumns = helper.columns([
   }),
 ])
 
-function ReservationCustomerCell({ customer }: { customer: StockReservation["customer"] }) {
+function ReservationCustomerCell({
+  customer,
+}: {
+  customer: StockReservation["customer"]
+}) {
   const [isOpen, setIsOpen] = useState(false)
   const customerDetails = {
     ...customer,
@@ -146,14 +163,23 @@ function ReservationCustomerCell({ customer }: { customer: StockReservation["cus
           {customer.email}
         </span>
       </button>
-      <CustomerViewDialog customer={customerDetails} open={isOpen} onOpenChange={setIsOpen} />
+      <CustomerViewDialog
+        customer={customerDetails}
+        open={isOpen}
+        onOpenChange={setIsOpen}
+      />
     </>
   )
 }
 
-function ReservationActions({ reservation }: { reservation: StockReservation }) {
+function ReservationActions({
+  reservation,
+}: {
+  reservation: StockReservation
+}) {
   const canUpdate = usePermission().has(Permission.STOCK_UPDATE)
-  const [releaseReservation, { isLoading }] = useReleaseStockReservationMutation()
+  const [releaseReservation, { isLoading }] =
+    useReleaseStockReservationMutation()
   if (!canUpdate || reservation.status !== "ACTIVE") return null
 
   const release = async () => {
@@ -167,7 +193,12 @@ function ReservationActions({ reservation }: { reservation: StockReservation }) 
 
   return (
     <div className="flex justify-end">
-      <Button variant="outline" size="sm" onClick={release} disabled={isLoading}>
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={release}
+        disabled={isLoading}
+      >
         <RotateCcw className="size-4" />
         Release
       </Button>

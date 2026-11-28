@@ -1,11 +1,15 @@
 "use client"
 
+import { useGetNotificationsSummaryQuery } from "@/features/notifications/api/notifications.api"
+
 import { useState } from "react"
 import type { PaginationState } from "@tanstack/react-table"
 import { Bell, CheckCheck } from "lucide-react"
 
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import { Button } from "@/components/ui/button"
 import {
   Select,
@@ -26,6 +30,8 @@ import type { NotificationType } from "../types/notification.types"
 import { notificationColumns } from "./notifications-columns"
 
 export function NotificationsContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetNotificationsSummaryQuery()
   const [type, setType] = useState<NotificationType | "ALL">("ALL")
   const [readStatus, setReadStatus] = useState<"ALL" | "READ" | "UNREAD">("ALL")
   const [pagination, setPagination] = useState<PaginationState>({
@@ -70,6 +76,11 @@ export function NotificationsContent() {
         </p>
       }
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
       <DataTable
         title="Your notifications"
         description={`${query.data?.meta.unreadCount ?? "—"} unread notifications · Newest notifications appear first.`}

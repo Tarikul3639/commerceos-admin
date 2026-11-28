@@ -65,6 +65,13 @@ export const sizeGuidesApi = baseApi.injectEndpoints({
         { type: "SizeGuide", id: "LIST" },
       ],
     }),
+    getSizeGuidesSummary: builder.query<Record<string, number | string>, void>({
+      query: () => ({ url: "/admin/size-guides/summary", method: "GET" }),
+      providesTags: [
+        { type: "SizeGuideSummary" as const },
+        { type: "SizeGuide" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
@@ -74,4 +81,5 @@ export const {
   useGetSizeGuideQuery,
   useUpdateSizeGuideMutation,
   useDeleteSizeGuideMutation,
+  useGetSizeGuidesSummaryQuery,
 } = sizeGuidesApi

@@ -60,9 +60,7 @@ export function PaymentGatewayCard({
             {config.displayName}
           </h3>
 
-          <p className="truncate text-sm text-muted-foreground">
-            {meta.label}
-          </p>
+          <p className="truncate text-sm text-muted-foreground">{meta.label}</p>
           {!meta.isImplemented && (
             <Badge variant="outline" className="mt-2 text-[10px]">
               Checkout integration coming soon

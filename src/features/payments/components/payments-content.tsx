@@ -1,10 +1,14 @@
 "use client"
 
+import { useGetPaymentsSummaryQuery } from "@/features/payments/api/payments.api"
+
 import { useState } from "react"
 import type { PaginationState } from "@tanstack/react-table"
 
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import {
   Select,
   SelectContent,
@@ -25,6 +29,8 @@ import type {
 import { paymentColumns } from "./payments-columns"
 
 export function PaymentsContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetPaymentsSummaryQuery()
   const [search, setSearch] = useState("")
   const [method, setMethod] = useState<PaymentMethod | "ALL">("ALL")
   const [status, setStatus] = useState<PaymentStatus | "ALL">("ALL")
@@ -35,17 +41,18 @@ export function PaymentsContent() {
   })
   const permission = usePermission()
 
-  const { data, isLoading, isFetching, isError, error, refetch } = useGetPaymentsQuery(
-    {
-      page: pagination.pageIndex + 1,
-      limit: pagination.pageSize,
-      search: search || undefined,
-      method: method === "ALL" ? undefined : method,
-      status: status === "ALL" ? undefined : status,
-      type: type === "ALL" ? undefined : type,
-    },
-    { skip: !permission.has(Permission.ORDER_READ) }
-  )
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetPaymentsQuery(
+      {
+        page: pagination.pageIndex + 1,
+        limit: pagination.pageSize,
+        search: search || undefined,
+        method: method === "ALL" ? undefined : method,
+        status: status === "ALL" ? undefined : status,
+        type: type === "ALL" ? undefined : type,
+      },
+      { skip: !permission.has(Permission.ORDER_READ) }
+    )
 
   const resetPage = () =>
     setPagination((current) => ({ ...current, pageIndex: 0 }))
@@ -67,6 +74,11 @@ export function PaymentsContent() {
         </p>
       }
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
       <DataTable
         title="Payment transactions"
         description="Newest transactions first. Search by invoice, order ID or transaction reference."

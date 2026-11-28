@@ -106,6 +106,13 @@ export const categoriesApi = baseApi.injectEndpoints({
         },
       ],
     }),
+    getCategoriesSummary: builder.query<Record<string, number | string>, void>({
+      query: () => ({ url: "/categories/summary", method: "GET" }),
+      providesTags: [
+        { type: "CategorySummary" as const },
+        { type: "Category" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
@@ -115,4 +122,5 @@ export const {
   useGetCategoryQuery,
   useUpdateCategoryMutation,
   useDeleteCategoryMutation,
+  useGetCategoriesSummaryQuery,
 } = categoriesApi

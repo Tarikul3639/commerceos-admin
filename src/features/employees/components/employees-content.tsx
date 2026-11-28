@@ -1,10 +1,14 @@
 "use client"
 
+import { useGetEmployeesSummaryQuery } from "@/features/users/api/user.api"
+
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 import type { PaginationState } from "@tanstack/react-table"
 
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import { PermissionDenied } from "@/components/shared/permission-denied"
 import { usePermission } from "@/hooks/use-permission"
 import { Permission } from "@/config/permissions.config"
@@ -20,6 +24,8 @@ import { CreateEmployeeDialog } from "./create-employee-dialog"
 import { columns } from "@/features/users/components/user-columns"
 
 export function EmployeesContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetEmployeesSummaryQuery()
   const { has } = usePermission()
   const canRead = has(Permission.USER_READ)
   const canCreate = has(Permission.USER_CREATE)
@@ -42,12 +48,10 @@ export function EmployeesContent() {
     ...(query.sortOrder ? { sortOrder: query.sortOrder as SortOrder } : {}),
   }
 
-  const { data, isLoading, isFetching, isError, error, refetch } = useGetUsersQuery(
-    params,
-    {
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetUsersQuery(params, {
       skip: !canRead,
-    }
-  )
+    })
   const employees = data?.data ?? []
   const meta = data?.meta
   const pagination: PaginationState = {
@@ -73,6 +77,12 @@ export function EmployeesContent() {
       ]}
       pageHeaderAction={canCreate ? <CreateEmployeeDialog /> : null}
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
+
       <DataTable
         columns={columns}
         data={employees}

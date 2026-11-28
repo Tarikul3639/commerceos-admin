@@ -25,7 +25,18 @@ export const emailsApi = baseApi.injectEndpoints({
       query: (id) => "/emails/" + id,
       providesTags: (_result, _error, id) => [{ type: "Email", id }],
     }),
+    getEmailsSummary: builder.query<Record<string, number | string>, void>({
+      query: () => ({ url: "/emails/summary", method: "GET" }),
+      providesTags: [
+        { type: "EmailSummary" as const },
+        { type: "Email" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
-export const { useGetEmailLogsQuery, useGetEmailLogQuery } = emailsApi
+export const {
+  useGetEmailLogsQuery,
+  useGetEmailLogQuery,
+  useGetEmailsSummaryQuery,
+} = emailsApi

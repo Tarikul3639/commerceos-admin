@@ -13,7 +13,15 @@ export const wishlistsApi = baseApi.injectEndpoints({
         ...(params && { params }),
       }),
     }),
+    getWishlistsSummary: builder.query<Record<string, number | string>, void>({
+      query: () => ({ url: "/admin/wishlists/summary", method: "GET" }),
+      providesTags: [
+        { type: "WishlistSummary" as const },
+        { type: "Wishlist" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
-export const { useGetWishlistsQuery } = wishlistsApi
+export const { useGetWishlistsQuery, useGetWishlistsSummaryQuery } =
+  wishlistsApi

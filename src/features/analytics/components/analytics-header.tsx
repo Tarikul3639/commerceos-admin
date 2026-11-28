@@ -76,8 +76,15 @@ export function AnalyticsHeader({
       </div>
 
       <div className="flex flex-wrap items-center justify-end gap-2">
-        <Button variant="outline" size="sm" onClick={onRefresh} disabled={isRefreshing}>
-          <RefreshCw className={`size-4 ${isRefreshing ? "animate-spin" : ""}`} />
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={onRefresh}
+          disabled={isRefreshing}
+        >
+          <RefreshCw
+            className={`size-4 ${isRefreshing ? "animate-spin" : ""}`}
+          />
           {isRefreshing ? "Refreshing..." : "Refresh"}
         </Button>
         <Select

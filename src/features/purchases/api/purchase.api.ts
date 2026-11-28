@@ -79,6 +79,13 @@ export const purchaseApi = baseApi.injectEndpoints({
         { type: "Purchase", id: "LIST" },
       ],
     }),
+    getPurchasesSummary: builder.query<Record<string, number | string>, void>({
+      query: () => ({ url: "/purchases/summary", method: "GET" }),
+      providesTags: [
+        { type: "PurchaseSummary" as const },
+        { type: "Purchase" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 export const {
@@ -89,4 +96,5 @@ export const {
   useReceivePurchaseMutation,
   useCancelPurchaseMutation,
   useDeletePurchaseMutation,
+  useGetPurchasesSummaryQuery,
 } = purchaseApi

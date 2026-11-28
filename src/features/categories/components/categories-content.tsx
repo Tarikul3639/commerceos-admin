@@ -1,9 +1,13 @@
 "use client"
 
+import { useGetCategoriesSummaryQuery } from "@/features/categories/api/categories.api"
+
 import { useState } from "react"
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import { PermissionDenied } from "@/components/shared/permission-denied"
 import { usePermission } from "@/hooks/use-permission"
 import { Permission } from "@/config/permissions.config"
@@ -14,6 +18,8 @@ import { columns } from "./categories-columns"
 import { useGetCategoriesQuery } from "../api/categories.api"
 
 export function CategoriesContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetCategoriesSummaryQuery()
   const { has } = usePermission()
   const canRead = has(Permission.CATEGORY_READ)
   const canCreate = has(Permission.CATEGORY_CREATE)
@@ -30,12 +36,10 @@ export function CategoriesContent() {
     pageSize: params.limit,
   }
 
-  const { data, isLoading, isFetching, isError, error, refetch } = useGetCategoriesQuery(
-    params,
-    {
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetCategoriesQuery(params, {
       skip: !canRead,
-    }
-  )
+    })
   const categoriesData = data?.data ?? []
   const paginatedMeta = data?.meta ?? { total: 0, page: 1, limit: 10 }
 
@@ -57,6 +61,12 @@ export function CategoriesContent() {
         ) : null
       }
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
+
       <DataTable
         title="Categories"
         description="Manage your product categories."

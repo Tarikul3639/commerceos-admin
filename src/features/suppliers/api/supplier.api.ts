@@ -69,6 +69,13 @@ export const supplierApi = baseApi.injectEndpoints({
         { type: "Supplier", id: "LIST" },
       ],
     }),
+    getSuppliersSummary: builder.query<Record<string, number | string>, void>({
+      query: () => ({ url: "/suppliers/summary", method: "GET" }),
+      providesTags: [
+        { type: "SupplierSummary" as const },
+        { type: "Supplier" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
@@ -78,4 +85,5 @@ export const {
   useCreateSupplierMutation,
   useUpdateSupplierMutation,
   useDeleteSupplierMutation,
+  useGetSuppliersSummaryQuery,
 } = supplierApi

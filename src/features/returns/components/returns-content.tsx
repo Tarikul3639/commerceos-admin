@@ -1,10 +1,14 @@
 "use client"
 
+import { useGetReturnsSummaryQuery } from "@/features/returns/api/returns.api"
+
 import { useState } from "react"
 import type { PaginationState } from "@tanstack/react-table"
 
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import {
   Select,
   SelectContent,
@@ -21,6 +25,8 @@ import type { OrderReturnStatus } from "../types/return.types"
 import { returnColumns } from "./returns-columns"
 
 export function ReturnsContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetReturnsSummaryQuery()
   const [search, setSearch] = useState("")
   const [status, setStatus] = useState<OrderReturnStatus | "ALL">("ALL")
   const [pagination, setPagination] = useState<PaginationState>({
@@ -60,6 +66,11 @@ export function ReturnsContent() {
         </p>
       }
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
       <DataTable
         title="Return requests"
         description="Newest return requests first."

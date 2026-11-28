@@ -29,7 +29,18 @@ export const paymentsApi = baseApi.injectEndpoints({
       query: (id) => ({ url: `/payments/${id}`, method: "GET" }),
       providesTags: (_result, _error, id) => [{ type: "Payment", id }],
     }),
+    getPaymentsSummary: builder.query<Record<string, number | string>, void>({
+      query: () => ({ url: "/payments/summary", method: "GET" }),
+      providesTags: [
+        { type: "PaymentSummary" as const },
+        { type: "Payment" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
-export const { useGetPaymentsQuery, useGetPaymentQuery } = paymentsApi
+export const {
+  useGetPaymentsQuery,
+  useGetPaymentQuery,
+  useGetPaymentsSummaryQuery,
+} = paymentsApi

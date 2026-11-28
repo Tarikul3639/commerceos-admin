@@ -66,6 +66,13 @@ export const ordersApi = baseApi.injectEndpoints({
         "Stock",
       ],
     }),
+    getOrdersSummary: builder.query<Record<string, number | string>, void>({
+      query: () => ({ url: "/orders/summary", method: "GET" }),
+      providesTags: [
+        { type: "OrderSummary" as const },
+        { type: "Order" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
@@ -74,4 +81,5 @@ export const {
   useGetOrderQuery,
   useUpdateOrderStatusMutation,
   useCancelOrderMutation,
+  useGetOrdersSummaryQuery,
 } = ordersApi

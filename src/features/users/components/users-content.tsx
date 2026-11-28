@@ -1,11 +1,15 @@
 "use client"
 
+import { useGetUsersSummaryQuery } from "@/features/users/api/user.api"
+
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 
 import type { PaginationState } from "@tanstack/react-table"
 
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import { PermissionDenied } from "@/components/shared/permission-denied"
 import { usePermission } from "@/hooks/use-permission"
 import { Permission } from "@/config/permissions.config"
@@ -22,6 +26,8 @@ import { CreateUserDialog } from "./create-user-dialog"
 import { columns } from "./user-columns"
 
 export function UsersContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetUsersSummaryQuery()
   const { has } = usePermission()
   const canRead = has(Permission.USER_READ)
   const canCreate = has(Permission.USER_CREATE)
@@ -57,12 +63,10 @@ export function UsersContent() {
     }),
   }
 
-  const { data, isLoading, isFetching, isError, error, refetch } = useGetUsersQuery(
-    params,
-    {
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetUsersQuery(params, {
       skip: !canRead,
-    }
-  )
+    })
 
   const users = data?.data ?? []
   const meta = data?.meta
@@ -95,6 +99,11 @@ export function UsersContent() {
       ]}
       pageHeaderAction={canCreate ? <CreateUserDialog /> : null}
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
       <DataTable
         columns={columns}
         data={users}

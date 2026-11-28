@@ -32,8 +32,21 @@ export const activityLogsApi = baseApi.injectEndpoints({
       query: (id) => `/activity-logs/${id}`,
       providesTags: (_result, _error, id) => [{ type: "ActivityLog", id }],
     }),
+    getActivityLogsSummary: builder.query<
+      Record<string, number | string>,
+      void
+    >({
+      query: () => ({ url: "/activity-logs/summary", method: "GET" }),
+      providesTags: [
+        { type: "ActivityLogSummary" as const },
+        { type: "ActivityLog" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
-export const { useGetActivityLogsQuery, useGetActivityLogQuery } =
-  activityLogsApi
+export const {
+  useGetActivityLogsQuery,
+  useGetActivityLogQuery,
+  useGetActivityLogsSummaryQuery,
+} = activityLogsApi

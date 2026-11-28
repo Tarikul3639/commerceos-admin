@@ -1,10 +1,14 @@
 "use client"
 
+import { useGetEmailsSummaryQuery } from "@/features/emails/api/emails.api"
+
 import { useState } from "react"
 import type { PaginationState } from "@tanstack/react-table"
 
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import {
   Select,
   SelectContent,
@@ -21,6 +25,8 @@ import type { EmailStatus } from "../types/email.types"
 import { emailColumns } from "./emails-columns"
 
 export function EmailsContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetEmailsSummaryQuery()
   const permission = usePermission()
   const [search, setSearch] = useState("")
   const [status, setStatus] = useState<EmailStatus | "ALL">("ALL")
@@ -29,15 +35,16 @@ export function EmailsContent() {
     pageSize: 10,
   })
 
-  const { data, isLoading, isFetching, isError, error, refetch } = useGetEmailLogsQuery(
-    {
-      page: pagination.pageIndex + 1,
-      limit: pagination.pageSize,
-      search: search || undefined,
-      status: status === "ALL" ? undefined : status,
-    },
-    { skip: !permission.has(Permission.EMAIL_READ) }
-  )
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetEmailLogsQuery(
+      {
+        page: pagination.pageIndex + 1,
+        limit: pagination.pageSize,
+        search: search || undefined,
+        status: status === "ALL" ? undefined : status,
+      },
+      { skip: !permission.has(Permission.EMAIL_READ) }
+    )
 
   const resetPage = () =>
     setPagination((current) => ({ ...current, pageIndex: 0 }))
@@ -59,6 +66,11 @@ export function EmailsContent() {
         </p>
       }
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
       <DataTable
         title="Email delivery logs"
         description="Newest emails first. Search by recipient, subject or related entity."

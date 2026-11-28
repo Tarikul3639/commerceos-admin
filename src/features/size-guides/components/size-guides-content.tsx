@@ -1,11 +1,15 @@
 "use client"
 
+import { useGetSizeGuidesSummaryQuery } from "@/features/size-guides/api/size-guides.api"
+
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import type { PaginationState } from "@tanstack/react-table"
 
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import { PermissionDenied } from "@/components/shared/permission-denied"
 import { Button } from "@/components/ui/button"
 import { usePermission } from "@/hooks/use-permission"
@@ -16,7 +20,10 @@ import type { SizeGuide } from "../types/size-guide.types"
 import { columns } from "./size-guides-columns"
 
 /** Displays and manages the size guide collection. */
+
 export function SizeGuidesContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetSizeGuidesSummaryQuery()
   const router = useRouter()
   const { has } = usePermission()
   const canRead = has(Permission.PRODUCT_READ)
@@ -26,14 +33,15 @@ export function SizeGuidesContent() {
     pageIndex: 0,
     pageSize: 10,
   })
-  const { data, isLoading, isFetching, isError, error, refetch } = useGetSizeGuidesQuery(
-    {
-      page: pagination.pageIndex + 1,
-      limit: pagination.pageSize,
-      search: search || undefined,
-    },
-    { skip: !canRead }
-  )
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetSizeGuidesQuery(
+      {
+        page: pagination.pageIndex + 1,
+        limit: pagination.pageSize,
+        search: search || undefined,
+      },
+      { skip: !canRead }
+    )
 
   if (!canRead) return <PermissionDenied />
 
@@ -55,6 +63,12 @@ export function SizeGuidesContent() {
         ) : null
       }
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
+
       <DataTable
         title="Size Guides"
         description="Manage measurement tables used by your products."

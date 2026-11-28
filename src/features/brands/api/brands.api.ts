@@ -107,6 +107,13 @@ export const brandsApi = baseApi.injectEndpoints({
         },
       ],
     }),
+    getBrandsSummary: builder.query<Record<string, number | string>, void>({
+      query: () => ({ url: "/brands/summary", method: "GET" }),
+      providesTags: [
+        { type: "BrandSummary" as const },
+        { type: "Brand" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
@@ -116,4 +123,5 @@ export const {
   useGetBrandQuery,
   useUpdateBrandMutation,
   useDeleteBrandMutation,
+  useGetBrandsSummaryQuery,
 } = brandsApi

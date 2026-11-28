@@ -89,6 +89,16 @@ export const purchaseReturnApi = baseApi.injectEndpoints({
         "Purchase",
       ],
     }),
+    getPurchaseReturnsSummary: builder.query<
+      Record<string, number | string>,
+      void
+    >({
+      query: () => ({ url: "/purchase-returns/summary", method: "GET" }),
+      providesTags: [
+        { type: "PurchaseReturnSummary" as const },
+        { type: "PurchaseReturn" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
@@ -100,4 +110,5 @@ export const {
   useRejectPurchaseReturnMutation,
   useCompletePurchaseReturnMutation,
   useDeletePurchaseReturnMutation,
+  useGetPurchaseReturnsSummaryQuery,
 } = purchaseReturnApi

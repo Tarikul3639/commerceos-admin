@@ -1,10 +1,14 @@
 "use client"
 
+import { useGetCartsSummaryQuery } from "@/features/carts/api/carts.api"
+
 import { useState } from "react"
 import type { PaginationState } from "@tanstack/react-table"
 
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import { Permission } from "@/config/permissions.config"
 import { UnauthorizedContent } from "@/features/permissions/components/unauthorized-content"
 import { usePermission } from "@/hooks/use-permission"
@@ -13,6 +17,8 @@ import { useGetCartsQuery } from "../api/carts.api"
 import { cartColumns } from "./carts-columns"
 
 export function CartsContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetCartsSummaryQuery()
   const [search, setSearch] = useState("")
   const [pagination, setPagination] = useState<PaginationState>({
     pageIndex: 0,
@@ -20,14 +26,15 @@ export function CartsContent() {
   })
   const permission = usePermission()
 
-  const { data, isLoading, isFetching, isError, error, refetch } = useGetCartsQuery(
-    {
-      page: pagination.pageIndex + 1,
-      limit: pagination.pageSize,
-      search: search || undefined,
-    },
-    { skip: !permission.has(Permission.CART_READ) }
-  )
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetCartsQuery(
+      {
+        page: pagination.pageIndex + 1,
+        limit: pagination.pageSize,
+        search: search || undefined,
+      },
+      { skip: !permission.has(Permission.CART_READ) }
+    )
 
   const handleSearch = (value: string) => {
     setSearch(value)
@@ -51,6 +58,12 @@ export function CartsContent() {
         </p>
       }
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
+
       <DataTable
         title="Active customer carts"
         description={`${data?.meta.total ?? 0} active carts · Newest activity first`}

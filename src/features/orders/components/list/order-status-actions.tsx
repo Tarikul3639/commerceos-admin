@@ -77,8 +77,7 @@ export function OrderStatusActions({
   const canUpdate = usePermission().has(Permission.ORDER_UPDATE)
   const [updateOrderStatus, { isLoading: isUpdating }] =
     useUpdateOrderStatusMutation()
-  const [cancelOrder, { isLoading: isCancelling }] =
-    useCancelOrderMutation()
+  const [cancelOrder, { isLoading: isCancelling }] = useCancelOrderMutation()
 
   const nextStatus = NEXT_STATUS[currentStatus]
   const manualStatusOptions = STATUS_OPTIONS.filter(

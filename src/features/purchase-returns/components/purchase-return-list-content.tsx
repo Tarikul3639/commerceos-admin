@@ -1,5 +1,7 @@
 "use client"
 
+import { useGetPurchaseReturnsSummaryQuery } from "@/features/purchase-returns/api/purchase-return.api"
+
 import { useState } from "react"
 import Link from "next/link"
 import { Plus } from "lucide-react"
@@ -7,6 +9,8 @@ import type { PaginationState } from "@tanstack/react-table"
 
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import { UnauthorizedContent } from "@/features/permissions/components/unauthorized-content"
 import { Button } from "@/components/ui/button"
 import {
@@ -23,6 +27,8 @@ import type { PurchaseReturnStatus } from "../types/purchase-return.types"
 import { purchaseReturnColumns } from "./purchase-return-columns"
 
 export function PurchaseReturnListContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetPurchaseReturnsSummaryQuery()
   const permission = usePermission()
   const [status, setStatus] = useState("all")
   const [pagination, setPagination] = useState<PaginationState>({
@@ -58,6 +64,11 @@ export function PurchaseReturnListContent() {
         )
       }
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
       <DataTable
         title="Purchase returns"
         description="Review returns created against received purchases."

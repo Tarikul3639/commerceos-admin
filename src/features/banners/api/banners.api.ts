@@ -102,6 +102,13 @@ export const bannersApi = baseApi.injectEndpoints({
         },
       ],
     }),
+    getBannersSummary: builder.query<Record<string, number | string>, void>({
+      query: () => ({ url: "/banners/summary", method: "GET" }),
+      providesTags: [
+        { type: "BannerSummary" as const },
+        { type: "Banner" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
@@ -111,4 +118,5 @@ export const {
   useGetBannerQuery,
   useUpdateBannerMutation,
   useDeleteBannerMutation,
+  useGetBannersSummaryQuery,
 } = bannersApi

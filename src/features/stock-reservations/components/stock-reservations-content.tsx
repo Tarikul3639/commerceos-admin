@@ -1,10 +1,14 @@
 "use client"
 
+import { useGetStockReservationsSummaryQuery } from "@/features/stock-reservations/api/stock-reservations.api"
+
 import { useState } from "react"
 import type { PaginationState } from "@tanstack/react-table"
 
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import {
   Select,
   SelectContent,
@@ -23,6 +27,8 @@ import {
 import { stockReservationColumns } from "./stock-reservations-columns"
 
 export function StockReservationsContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetStockReservationsSummaryQuery()
   const permission = usePermission()
   const [search, setSearch] = useState("")
   const [status, setStatus] = useState<StockReservationStatus | undefined>()
@@ -58,6 +64,11 @@ export function StockReservationsContent() {
         { label: "Stock Reservations" },
       ]}
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
       <DataTable
         className="mt-0 w-full max-w-full min-w-0"
         title="Reserved inventory"
@@ -80,11 +91,19 @@ export function StockReservationsContent() {
             value={status ?? "all"}
             onValueChange={(value) =>
               updateFilter(() =>
-                setStatus(value === "all" ? undefined : (value as StockReservationStatus))
+                setStatus(
+                  value === "all"
+                    ? undefined
+                    : (value as StockReservationStatus)
+                )
               )
             }
           >
-            <SelectTrigger size="sm" className="w-full sm:w-40" aria-label="Filter reservation status">
+            <SelectTrigger
+              size="sm"
+              className="w-full sm:w-40"
+              aria-label="Filter reservation status"
+            >
               <SelectValue placeholder="All statuses" />
             </SelectTrigger>
             <SelectContent>

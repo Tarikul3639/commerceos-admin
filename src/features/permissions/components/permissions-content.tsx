@@ -1,6 +1,10 @@
 "use client"
 
+import { useGetPermissionsSummaryQuery } from "@/features/permissions/api/permissions.api"
+
 import { PageContainer } from "@/components/layout/page-container"
+import { ListSummary } from "@/components/shared/list-summary"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import { PermissionDenied } from "@/components/shared/permission-denied"
 import { Permission } from "@/config/permissions.config"
 import { usePermission } from "@/hooks/use-permission"
@@ -9,6 +13,8 @@ import { useGetRolesPermissionsQuery } from "../api/permissions.api"
 import { columns } from "./permissions-columns"
 
 export function PermissionsContent() {
+  const { data: summaryData, isLoading: summaryLoading } =
+    useGetPermissionsSummaryQuery()
   const canRead = usePermission().has(Permission.PERMISSION_READ)
   const {
     data: rolesPermissions,
@@ -29,6 +35,12 @@ export function PermissionsContent() {
         { label: "Permissions" },
       ]}
     >
+      <ListSummary
+        metrics={summaryMetrics}
+        data={summaryData}
+        isLoading={summaryLoading}
+      />
+
       <DataTable
         title="Roles Permissions"
         description="Manage permissions for different roles."

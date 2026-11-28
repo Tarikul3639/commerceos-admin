@@ -24,7 +24,18 @@ export const stockApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Stock", "Product", "Dashboard"],
     }),
+    getStockSummary: builder.query<Record<string, number | string>, void>({
+      query: () => ({ url: "/stocks/summary", method: "GET" }),
+      providesTags: [
+        { type: "StockSummary" as const },
+        { type: "Stock" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
-export const { useGetStocksQuery, useAdjustStockMutation } = stockApi
+export const {
+  useGetStocksQuery,
+  useAdjustStockMutation,
+  useGetStockSummaryQuery,
+} = stockApi

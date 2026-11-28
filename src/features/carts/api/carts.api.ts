@@ -20,7 +20,14 @@ export const cartsApi = baseApi.injectEndpoints({
             ]
           : [{ type: "Cart" as const, id: "LIST" }],
     }),
+    getCartsSummary: builder.query<Record<string, number | string>, void>({
+      query: () => ({ url: "/admin/carts/summary", method: "GET" }),
+      providesTags: [
+        { type: "CartSummary" as const },
+        { type: "Cart" as const, id: "LIST" },
+      ],
+    }),
   }),
 })
 
-export const { useGetCartsQuery } = cartsApi
+export const { useGetCartsQuery, useGetCartsSummaryQuery } = cartsApi

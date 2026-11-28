@@ -48,7 +48,10 @@ export function SidebarNavigation() {
     if (typeof count !== "number" || count <= 0) return null
 
     return (
-      <Badge variant="secondary" className="ml-auto h-5 min-w-5 px-1.5 text-[10px] tabular-nums">
+      <Badge
+        variant="secondary"
+        className="ml-auto h-5 min-w-5 px-1.5 text-[10px] tabular-nums"
+      >
         {count > 99 ? "99+" : count}
       </Badge>
     )
