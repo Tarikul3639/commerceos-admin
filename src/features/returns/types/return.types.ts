@@ -9,7 +9,13 @@ export interface OrderReturnItem {
   orderItem: {
     id: string
     quantity: number
+    unitPrice: string
+    subtotal: string
+    productName: string
     variantId: string | null
+    variantSku: string | null
+    variantColor: string | null
+    variantSize: string | null
     product: { id: string; name: string }
   }
   createdAt: string
@@ -22,17 +28,64 @@ export interface OrderReturnUser {
   email: string
 }
 
+export interface OrderReturnPayment {
+  id: string
+  amount: string
+  currency: string
+  method: string
+  provider: string
+  status: string
+  type: string
+  transactionId: string | null
+  notes: string | null
+  originalPaymentId: string | null
+  createdAt: string
+}
+
+export interface OrderReturnOrderItem {
+  id: string
+  quantity: number
+  unitPrice: string
+  subtotal: string
+  productName: string
+  variantSku: string | null
+  variantColor: string | null
+  variantSize: string | null
+}
+
+export interface OrderReturnOrder {
+  id: string
+  orderNumber: string
+  status: string
+  paymentStatus: string
+  subtotal: string
+  discount: string
+  promoDiscount: string
+  shippingFee: string
+  discountCode: string | null
+  tax: string
+  total: string
+  shippingRecipientName: string | null
+  shippingPhone: string | null
+  shippingAddressLine: string | null
+  shippingArea: string | null
+  shippingDistrictCity: string | null
+  shippingPostalCode: string | null
+  shippingCountry: string | null
+  customer: { id: string; name: string; email: string; phone: string | null }
+  payments: OrderReturnPayment[]
+  items: OrderReturnOrderItem[]
+  createdAt: string
+  updatedAt: string
+}
+
 export interface OrderReturn {
   id: string
   returnNo: string
   status: OrderReturnStatus
   reason: string | null
   rejectionReason: string | null
-  order: {
-    id: string
-    orderNumber: string
-    customer: { id: string; name: string }
-  }
+  order: OrderReturnOrder
   items: OrderReturnItem[]
   createdBy: OrderReturnUser
   approvedBy: OrderReturnUser | null

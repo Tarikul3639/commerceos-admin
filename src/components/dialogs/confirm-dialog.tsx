@@ -18,10 +18,12 @@ interface ConfirmDialogProps {
   onOpenChange: (open: boolean) => void
   title: string
   description?: ReactNode
+  descriptionAsChild?: boolean
   confirmLabel?: string
   cancelLabel?: string
   onConfirm: () => void
   isLoading?: boolean
+  confirmDisabled?: boolean
 }
 
 export function ConfirmDialog({
@@ -29,10 +31,12 @@ export function ConfirmDialog({
   onOpenChange,
   title,
   description,
+  descriptionAsChild = false,
   confirmLabel = "Confirm",
   cancelLabel = "Cancel",
   onConfirm,
   isLoading = false,
+  confirmDisabled = false,
 }: ConfirmDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
@@ -40,15 +44,23 @@ export function ConfirmDialog({
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
 
-          {description && (
-            <AlertDialogDescription>{description}</AlertDialogDescription>
-          )}
+          {description &&
+            (descriptionAsChild ? (
+              <AlertDialogDescription asChild>
+                {description}
+              </AlertDialogDescription>
+            ) : (
+              <AlertDialogDescription>{description}</AlertDialogDescription>
+            ))}
         </AlertDialogHeader>
 
         <AlertDialogFooter>
           <AlertDialogCancel>{cancelLabel}</AlertDialogCancel>
 
-          <AlertDialogAction disabled={isLoading} onClick={onConfirm}>
+          <AlertDialogAction
+            disabled={isLoading || confirmDisabled}
+            onClick={onConfirm}
+          >
             {confirmLabel}
           </AlertDialogAction>
         </AlertDialogFooter>

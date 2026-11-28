@@ -53,11 +53,11 @@ export const ordersApi = baseApi.injectEndpoints({
       ],
     }),
 
-    cancelOrder: builder.mutation<Order, { id: string; reason?: string }>({
+    cancelOrder: builder.mutation<Order, { id: string; reason: string }>({
       query: ({ id, reason }) => ({
         url: `/orders/${id}/cancel`,
         method: "PATCH",
-        body: reason ? { reason } : {},
+        body: { reason },
       }),
       invalidatesTags: (_result, _error, { id }) => [
         { type: "Order", id },

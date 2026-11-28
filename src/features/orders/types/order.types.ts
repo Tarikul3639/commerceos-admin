@@ -40,6 +40,7 @@ export interface OrderPayment {
   type: string
   transactionId: string | null
   notes: string | null
+  originalPaymentId: string | null
   createdAt: string
 }
 
@@ -54,6 +55,7 @@ export interface Order {
   total: string
   paymentStatus: PaymentStatus
   status: OrderStatus
+  cancellationReason: string | null
   shippingRecipientName: string | null
   shippingPhone: string | null
   shippingAddressLine: string | null

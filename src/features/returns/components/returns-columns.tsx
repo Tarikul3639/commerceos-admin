@@ -1,13 +1,15 @@
 "use client"
 
+import Link from "next/link"
+import { Eye } from "lucide-react"
 import { createColumnHelper } from "@tanstack/react-table"
 
 import type { DataTableFeatures } from "@/components/data-table"
 import { DataTableColumnHeader } from "@/components/data-table"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 
 import type { OrderReturn, OrderReturnStatus } from "../types/return.types"
-import { ReturnDetailsDialog } from "./return-details-dialog"
 
 const helper = createColumnHelper<DataTableFeatures, OrderReturn>()
 
@@ -78,7 +80,16 @@ export const returnColumns = helper.columns([
     maxSize: 90,
     cell: ({ row }) => (
       <div className="flex justify-center">
-        <ReturnDetailsDialog orderReturn={row.original} />
+        <Button
+          asChild
+          variant="ghost"
+          size="icon-sm"
+          aria-label={`View return ${row.original.returnNo}`}
+        >
+          <Link href={`/dashboard/returns/${row.original.id}`}>
+            <Eye className="size-4" />
+          </Link>
+        </Button>
       </div>
     ),
   }),

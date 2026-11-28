@@ -71,6 +71,7 @@ function OrderHeader({ order }: { order: Order }) {
 export function OrderDetailsContent() {
   const params = useParams<{ id: string }>()
   const canRead = usePermission().has(Permission.ORDER_READ)
+  const canUpdate = usePermission().has(Permission.ORDER_UPDATE)
   const {
     currentData: order,
     isLoading,
@@ -118,12 +119,20 @@ export function OrderDetailsContent() {
       ) : (
         <div className="space-y-6">
           <OrderHeader order={order} />
+          {order.status === "CANCELLED" && order.cancellationReason && (
+            <section className="space-y-1 rounded-md bg-muted/50 px-4 py-3">
+              <h2 className="text-sm font-semibold">Cancellation reason</h2>
+              <p className="text-sm whitespace-pre-wrap text-muted-foreground">
+                {order.cancellationReason}
+              </p>
+            </section>
+          )}
           <OrderProgress status={order.status} />
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
             <div className="min-w-0 space-y-6">
               <OrderItems items={order.items} />
               <OrderDelivery order={order} />
-              <OrderPayments payments={order.payments} />
+              <OrderPayments payments={order.payments} canUpdate={canUpdate} />
               <OrderActivity orderId={order.id} />
             </div>
             <OrderSidebar order={order} />

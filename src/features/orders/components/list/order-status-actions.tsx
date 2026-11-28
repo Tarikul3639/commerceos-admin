@@ -111,25 +111,38 @@ export function OrderStatusActions({
   }
 
   const confirmCancellation = async () => {
-    if (!canUpdate) return
+    const cancellationReason = reason.trim()
+    if (!canUpdate || !cancellationReason) return
 
     try {
       await cancelOrder({
         id: orderId,
-        reason: reason.trim() || undefined,
+        reason: cancellationReason,
       }).unwrap()
 
       toast.success("Order cancelled and reserved stock restored.")
       setReason("")
       setCancelOpen(false)
-    } catch {
-      toast.error("Unable to cancel order.")
+    } catch (error) {
+      const responseMessage = (
+        error as { data?: { message?: string | string[] } }
+      )?.data?.message
+      const message = Array.isArray(responseMessage)
+        ? responseMessage.join(" ")
+        : responseMessage
+
+      toast.error(message || "Unable to cancel order. Please try again.")
     }
   }
 
   const handleStatusDialogChange = (open: boolean) => {
     setStatusOpen(open)
     if (!open) setPendingStatus(null)
+  }
+
+  const handleCancelDialogChange = (open: boolean) => {
+    setCancelOpen(open)
+    if (!open) setReason("")
   }
 
   if (!canUpdate || currentStatus === "CANCELLED") return null
@@ -223,7 +236,7 @@ export function OrderStatusActions({
         statusOpen={statusOpen}
         cancelOpen={cancelOpen}
         onStatusOpenChange={handleStatusDialogChange}
-        onCancelOpenChange={setCancelOpen}
+        onCancelOpenChange={handleCancelDialogChange}
         onConfirmStatus={confirmStatusChange}
         onConfirmCancel={confirmCancellation}
         isUpdating={isUpdating}

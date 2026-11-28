@@ -29,6 +29,22 @@ export const paymentsApi = baseApi.injectEndpoints({
       query: (id) => ({ url: `/payments/${id}`, method: "GET" }),
       providesTags: (_result, _error, id) => [{ type: "Payment", id }],
     }),
+    createRefund: builder.mutation<
+      Payment,
+      {
+        paymentId: string
+        amount: string
+        cancellationReason: string
+        notes?: string
+      }
+    >({
+      query: ({ paymentId, amount, cancellationReason, notes }) => ({
+        url: `/payments/${paymentId}/refunds`,
+        method: "POST",
+        body: { amount, cancellationReason, notes },
+      }),
+      invalidatesTags: ["Payment", "Order", "Dashboard", "Analytics"],
+    }),
     getPaymentsSummary: builder.query<Record<string, number | string>, void>({
       query: () => ({ url: "/payments/summary", method: "GET" }),
       providesTags: [
@@ -43,4 +59,5 @@ export const {
   useGetPaymentsQuery,
   useGetPaymentQuery,
   useGetPaymentsSummaryQuery,
+  useCreateRefundMutation,
 } = paymentsApi
