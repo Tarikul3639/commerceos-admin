@@ -21,7 +21,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { formatCurrency } from "@/lib/utils/format-currency"
 import { useIsMobile } from "@/hooks/use-mobile"
 
-import type { RevenueChartData } from "../analytics.types"
+import type { RevenueChartData } from "../types/analytics.types"
 
 const chartConfig = {
   revenue: {

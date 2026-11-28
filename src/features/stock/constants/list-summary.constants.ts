@@ -1,11 +1,4 @@
-import {
-  ShoppingBag,
-  Clock3,
-  PackageCheck,
-  Truck,
-  CheckCircle2,
-  XCircle,
-} from "lucide-react"
+import { Warehouse, Package, Boxes, Layers, PackageMinus, PackageX } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 interface SummaryMetric {
@@ -21,42 +14,42 @@ export const summaryMetrics: SummaryMetric[] = [
     key: "totalRecords",
     label: "Stock Records",
     description: "Inventory records across products and variants.",
-    icon: ShoppingBag,
+    icon: Warehouse,
     className: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
   },
   {
     key: "productRecords",
     label: "Product Stock Records",
     description: "Inventory records tracked at the product level.",
-    icon: Clock3,
+    icon: Package,
     className: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
   },
   {
     key: "variantRecords",
     label: "Variant Stock Records",
     description: "Inventory records tracked for individual variants.",
-    icon: PackageCheck,
+    icon: Boxes,
     className: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
   },
   {
     key: "totalStockUnits",
     label: "Total Stock Units",
     description: "Combined quantity of units currently held in inventory.",
-    icon: Truck,
+    icon: Layers,
     className: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400",
   },
   {
     key: "lowStock",
     label: "Low Stock",
     description: "Quantity is at or below the configured low-stock threshold.",
-    icon: CheckCircle2,
+    icon: PackageMinus,
     className: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
   },
   {
     key: "outOfStock",
     label: "Out of Stock",
     description: "No inventory is currently available.",
-    icon: XCircle,
+    icon: PackageX,
     className: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
   },
 ]

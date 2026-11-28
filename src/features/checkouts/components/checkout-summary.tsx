@@ -1,8 +1,8 @@
 "use client"
 
 import {
-  AlertCircle,
-  CheckCircle2,
+  Ban,
+  MailClock,
   Clock3,
   MailCheck,
   ShoppingCart,
@@ -49,7 +49,7 @@ export function CheckoutSummary({ data, isLoading }: CheckoutSummaryProps) {
       label: "Cancelled",
       value: data?.cancelled,
       description: "Customer-cancelled attempts",
-      icon: AlertCircle,
+      icon: Ban,
       tone: "bg-muted text-muted-foreground",
     },
     {
@@ -63,7 +63,7 @@ export function CheckoutSummary({ data, isLoading }: CheckoutSummaryProps) {
       label: "Awaiting recovery",
       value: data?.recoveryPending,
       description: "No recovery email sent yet",
-      icon: CheckCircle2,
+      icon: MailClock,
       tone: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
     },
   ]

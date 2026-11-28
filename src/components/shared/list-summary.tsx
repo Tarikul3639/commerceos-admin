@@ -12,6 +12,8 @@ interface SummaryMetric {
   description: string
   icon: LucideIcon
   className: string
+  valuePrefix?: string
+  maximumFractionDigits?: number
 }
 
 interface ListSummaryProps {
@@ -25,6 +27,14 @@ export function ListSummary({ metrics, data, isLoading }: ListSummaryProps) {
     <dl className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
       {metrics.map((metric) => {
         const Icon = metric.icon
+        const rawValue = data?.[metric.key] ?? 0
+        const numericValue =
+          typeof rawValue === "number" ? rawValue : Number(rawValue)
+        const value = Number.isFinite(numericValue)
+          ? numericValue.toLocaleString("en-BD", {
+              maximumFractionDigits: metric.maximumFractionDigits,
+            })
+          : String(rawValue)
 
         return (
           <Card key={metric.key} className="min-w-0 gap-0 p-1! shadow-sm">
@@ -43,11 +53,18 @@ export function ListSummary({ metrics, data, isLoading }: ListSummaryProps) {
                 </dt>
               </div>
 
-              <dd className="mt-3 text-xl font-semibold tracking-tight tabular-nums sm:text-2xl">
+              <dd className="mt-3 flex min-w-0 items-center gap-1 text-xl font-semibold tracking-tight tabular-nums sm:text-2xl">
                 {isLoading ? (
                   <Skeleton className="h-7 w-20" />
                 ) : (
-                  (data?.[metric.key] ?? 0).toLocaleString()
+                  <>
+                    {metric.valuePrefix && (
+                      <span className="shrink-0 text-muted-foreground">
+                        {metric.valuePrefix}
+                      </span>
+                    )}
+                    <span className="truncate">{value}</span>
+                  </>
                 )}
               </dd>
               <p className="mt-1 text-[11px] leading-4 text-muted-foreground">

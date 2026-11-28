@@ -18,8 +18,8 @@ import {
 } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
 
-import type { AnalyticsQuery } from "../analytics.types"
-import { ANALYTICS_PERIOD_OPTIONS } from "../analytics.constants"
+import type { AnalyticsQuery } from "../types/analytics.types"
+import { ANALYTICS_PERIOD_OPTIONS } from "../constants/analytics.constants"
 
 interface AnalyticsHeaderProps {
   query: AnalyticsQuery
@@ -39,9 +39,9 @@ export function AnalyticsHeader({
   const dateRange: DateRange | undefined =
     query.startDate || query.endDate
       ? {
-          from: query.startDate ? new Date(query.startDate) : undefined,
-          to: query.endDate ? new Date(query.endDate) : undefined,
-        }
+        from: query.startDate ? new Date(query.startDate) : undefined,
+        to: query.endDate ? new Date(query.endDate) : undefined,
+      }
       : undefined
 
   const handlePeriodChange = (period: AnalyticsQuery["period"]) => {

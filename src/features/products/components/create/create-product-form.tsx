@@ -39,7 +39,7 @@ export function CreateProductForm() {
 
       toast.success("Product created successfully")
 
-      router.push(`/admin/products/${productId}/edit`)
+      router.push(`/admin/products/${productId}/update?tab=discount`)
     } catch (error) {
       toast.error("Failed to create product", {
         description: getErrorMessage(error),

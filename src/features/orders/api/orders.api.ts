@@ -2,6 +2,7 @@ import { baseApi } from "@/lib/api/base-api"
 
 import type {
   Order,
+  OrdersSummary,
   OrderQueryParams,
   OrdersResponse,
   UpdateOrderStatusRequest,
@@ -66,7 +67,7 @@ export const ordersApi = baseApi.injectEndpoints({
         "Stock",
       ],
     }),
-    getOrdersSummary: builder.query<Record<string, number | string>, void>({
+    getOrdersSummary: builder.query<OrdersSummary, void>({
       query: () => ({ url: "/orders/summary", method: "GET" }),
       providesTags: [
         { type: "OrderSummary" as const },

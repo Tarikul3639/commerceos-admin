@@ -41,3 +41,11 @@ export interface TopCustomer {
   totalOrders: number
   totalSpent: string
 }
+export interface OrderSummary {
+  totalOrders: number
+  totalOrderValue: string
+  averageOrderValue: string
+  deliveredOrders: number
+  cancelledOrders: number
+  orderGrowth: number
+}

@@ -1,7 +1,7 @@
 import { DataTable } from "@/components/data-table"
 import { columns } from "./analytics-top-products-columns"
 
-import type { TopProduct } from "../analytics.types"
+import type { TopProduct } from "../types/analytics.types"
 
 interface AnalyticsTopProductsProps {
   products?: TopProduct[]

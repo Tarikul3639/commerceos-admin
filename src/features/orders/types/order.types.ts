@@ -99,3 +99,18 @@ export interface UpdateOrderStatusRequest {
   status: Exclude<OrderStatus, "CANCELLED">
   reason?: string
 }
+export interface OrdersSummary {
+  [key: string]: number | string
+  total: number
+  pending: number
+  confirmed: number
+  processing: number
+  shipped: number
+  delivered: number
+  cancelled: number
+  totalOrderValue: string
+  todayOrders: number
+  todayOrderValue: string
+  monthOrders: number
+  monthOrderValue: string
+}

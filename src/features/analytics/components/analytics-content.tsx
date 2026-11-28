@@ -9,16 +9,18 @@ import { PageLoader } from "@/components/shared/page-loader"
 import { usePermission } from "@/hooks/use-permission"
 
 import {
+  useGetOrderSummaryQuery,
   useGetRevenueChartQuery,
   useGetSalesPurchaseChartQuery,
   useGetPurchaseSummaryQuery,
   useGetTopCustomersQuery,
   useGetTopProductsQuery,
-} from "../analytics.api"
-import type { AnalyticsQuery } from "../analytics.types"
+} from "../api/analytics.api"
+import type { AnalyticsQuery } from "../types/analytics.types"
 
 import { AnalyticsHeader } from "./analytics-header"
 import { AnalyticsRevenue } from "./analytics-revenue"
+import { AnalyticsOrderSummary } from "./analytics-order-summary"
 import { AnalyticsSalesVsPurchaseChart } from "./analytics-sales-purchase-chart"
 import { AnalyticsTopCustomers } from "./analytics-top-customers"
 import { AnalyticsTopProducts } from "./analytics-top-products"
@@ -37,6 +39,14 @@ export function AnalyticsContent() {
     isError: isRevenueError,
     refetch: refetchRevenue,
   } = useGetRevenueChartQuery(query, { skip: !canRead })
+
+  const {
+    data: orderSummary,
+    isLoading: isOrderSummaryLoading,
+    isFetching: isOrderSummaryFetching,
+    isError: isOrderSummaryError,
+    refetch: refetchOrderSummary,
+  } = useGetOrderSummaryQuery(query, { skip: !canRead })
 
   const {
     data: purchaseSummary,
@@ -73,6 +83,7 @@ export function AnalyticsContent() {
 
   const hasError =
     isRevenueError ||
+    isOrderSummaryError ||
     isPurchaseError ||
     isSalesPurchaseError ||
     isTopProductsError ||
@@ -84,6 +95,7 @@ export function AnalyticsContent() {
         onRetry={() => {
           void Promise.all([
             refetchRevenue(),
+            refetchOrderSummary(),
             refetchPurchaseSummary(),
             refetchSalesPurchase(),
             refetchTopProducts(),
@@ -96,6 +108,7 @@ export function AnalyticsContent() {
 
   if (
     isRevenueLoading &&
+    isOrderSummaryLoading &&
     isPurchaseLoading &&
     isSalesPurchaseLoading &&
     isTopProductsLoading &&
@@ -112,6 +125,7 @@ export function AnalyticsContent() {
         onRefresh={() =>
           void Promise.all([
             refetchRevenue(),
+            refetchOrderSummary(),
             refetchPurchaseSummary(),
             refetchSalesPurchase(),
             refetchTopProducts(),
@@ -120,11 +134,17 @@ export function AnalyticsContent() {
         }
         isRefreshing={
           isRevenueFetching ||
+          isOrderSummaryFetching ||
           isPurchaseFetching ||
           isSalesPurchaseFetching ||
           isTopProductsFetching ||
           isTopCustomersFetching
         }
+      />
+
+      <AnalyticsOrderSummary
+        orders={orderSummary}
+        isLoading={isOrderSummaryLoading}
       />
 
       <div className="grid min-w-0 gap-3">

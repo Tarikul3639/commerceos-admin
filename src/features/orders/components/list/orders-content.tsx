@@ -8,7 +8,7 @@ import type { PaginationState } from "@tanstack/react-table"
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
 import { ListSummary } from "@/components/shared/list-summary"
-import { summaryMetrics } from "../../constants/list-summary.constants"
+import { periodSummaryMetrics, summaryMetrics } from "../../constants/list-summary.constants"
 import {
   Select,
   SelectContent,
@@ -23,6 +23,7 @@ import { usePermission } from "@/hooks/use-permission"
 import { useGetOrdersQuery } from "../../api/orders.api"
 import type { OrderStatus, PaymentStatus } from "../../types/order.types"
 import { orderColumns } from "./orders-columns"
+import { OrdersSummaryCollapsible } from "./orders-summary-collapsible"
 
 export function OrdersContent() {
   const { data: summaryData, isLoading: summaryLoading } =
@@ -69,7 +70,22 @@ export function OrdersContent() {
         </p>
       }
     >
-      <ListSummary
+      <section className="space-y-3">
+        <div>
+          <h2 className="text-sm font-semibold sm:text-base">
+            Today & This Month
+          </h2>
+          <p className="text-xs text-muted-foreground sm:text-sm">
+            Quick view of recent order activity
+          </p>
+        </div>
+        <ListSummary
+          metrics={periodSummaryMetrics}
+          data={summaryData}
+          isLoading={summaryLoading}
+        />
+      </section>
+      <OrdersSummaryCollapsible
         metrics={summaryMetrics}
         data={summaryData}
         isLoading={summaryLoading}

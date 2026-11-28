@@ -3,11 +3,12 @@ import { baseApi } from "@/lib/api/base-api"
 import type {
   AnalyticsQuery,
   PurchaseSummary,
+  OrderSummary,
   RevenueChartData,
   SalesPurchaseChartData,
   TopCustomer,
   TopProduct,
-} from "./analytics.types"
+} from "../types/analytics.types"
 
 export const analyticsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -46,6 +47,14 @@ export const analyticsApi = baseApi.injectEndpoints({
       providesTags: ["Analytics"],
     }),
 
+    getOrderSummary: builder.query<OrderSummary, AnalyticsQuery | void>({
+      query: (params) => ({
+        url: "/analytics/order-summary",
+        params: params ?? undefined,
+      }),
+      providesTags: ["Analytics"],
+    }),
+
     getPurchaseSummary: builder.query<PurchaseSummary, AnalyticsQuery | void>({
       query: (params) => ({
         url: "/analytics/purchase-summary",
@@ -62,4 +71,5 @@ export const {
   useGetTopProductsQuery,
   useGetTopCustomersQuery,
   useGetPurchaseSummaryQuery,
+  useGetOrderSummaryQuery,
 } = analyticsApi

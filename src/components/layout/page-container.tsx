@@ -54,7 +54,7 @@ export function PageContainer({
     >
       {/* Page Header */}
       {(title || breadcrumbs || infoContent || pageHeaderAction) && (
-        <div className="flex flex-col gap-3 sm:gap-4">
+        <div className="flex flex-col gap-1.5">
           <div className="flex flex-wrap justify-between gap-3">
             <div className="flex min-w-0 flex-col sm:gap-2">
               {title && (
