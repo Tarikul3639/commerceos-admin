@@ -22,7 +22,7 @@ import Link from "next/link"
 import { toast } from "sonner"
 
 import { useLoginMutation } from "@/features/auth/auth.api"
-import { getErrorMessage } from "@/lib/utils/error"
+import { getLoginErrorMessage } from "@/lib/utils/error"
 
 export function LoginContent() {
   const router = useRouter()
@@ -107,13 +107,13 @@ export function LoginContent() {
               </p>
             </div>
 
-            {/* Show error */}
+            {/* Present API errors in a readable form, including localized lockout deadlines. */}
             {isError && (
               <div
                 role="alert"
                 className="mt-6 rounded-md border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
               >
-                {getErrorMessage(error)}
+                {getLoginErrorMessage(error)}
               </div>
             )}
 
