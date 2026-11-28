@@ -34,7 +34,9 @@ export function SearchCommand({
   onSelect,
 }: SearchCommandProps) {
   const showEmptyState =
-    query.trim().length < 2 || isFetching || isError || results.length === 0
+    query.trim().length < 2 ||
+    (results.length === 0 &&
+      (isFetching || isError || query.trim().length >= 2))
 
   return (
     <CommandDialog
@@ -50,7 +52,7 @@ export function SearchCommand({
           <CommandInput
             value={query}
             onValueChange={onQueryChange}
-            placeholder="Search products, orders, customers..."
+            placeholder="Search pages, products, orders, customers..."
             className="h-12"
           />
         </div>

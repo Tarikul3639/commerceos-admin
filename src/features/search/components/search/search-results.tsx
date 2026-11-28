@@ -7,6 +7,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
   ArrowRight,
   Folder,
+  FileText,
   Package,
   Search,
   ShoppingCart,
@@ -19,6 +20,7 @@ import {
 import type { SearchResult } from "@/features/search/types/search.types"
 
 const CATEGORY_ORDER = [
+  "Pages",
   "Products",
   "Orders",
   "Customers",
@@ -36,6 +38,7 @@ const CATEGORY_ICONS = {
   Suppliers: Truck,
   Brands: Tag,
   Categories: Folder,
+  Pages: FileText,
 } as const
 
 interface SearchResultsProps {
@@ -52,9 +55,12 @@ export function SearchResults({ results, onSelect }: SearchResultsProps) {
     groups.set(result.category, items)
   }
 
-  const orderedGroups = CATEGORY_ORDER.filter((category) =>
-    groups.has(category)
-  )
+  const orderedGroups = [
+    ...CATEGORY_ORDER.filter((category) => groups.has(category)),
+    ...Array.from(groups.keys()).filter(
+      (category) => !CATEGORY_ORDER.includes(category)
+    ),
+  ]
 
   return (
     <>
@@ -83,9 +89,11 @@ export function SearchResults({ results, onSelect }: SearchResultsProps) {
                   <AvatarFallback className="rounded-md">
                     {(() => {
                       const Icon =
+                        result.icon ??
                         CATEGORY_ICONS[
                           result.category as keyof typeof CATEGORY_ICONS
-                        ] ?? Search
+                        ] ??
+                        Search
                       return <Icon className="size-4 text-muted-foreground" />
                     })()}
                   </AvatarFallback>
