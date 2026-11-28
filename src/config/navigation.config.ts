@@ -53,6 +53,12 @@ export const navigation: NavigationGroup[] = [
         icon: ChartNoAxesCombined,
         permission: Permission.ANALYTICS_READ,
       },
+      {
+        title: "Product Performance",
+        href: "/dashboard/analytics/products",
+        icon: Package,
+        permission: Permission.ANALYTICS_READ,
+      },
     ],
   },
   {

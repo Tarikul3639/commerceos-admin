@@ -1,4 +1,10 @@
-import { CalendarCheck, Lock, PackageCheck, CalendarX, LockOpen } from "lucide-react"
+import {
+  CalendarCheck,
+  Lock,
+  PackageCheck,
+  CalendarX,
+  LockOpen,
+} from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 interface SummaryMetric {

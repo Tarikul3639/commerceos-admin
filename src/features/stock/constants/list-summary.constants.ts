@@ -1,4 +1,11 @@
-import { Warehouse, Package, Boxes, Layers, PackageMinus, PackageX } from "lucide-react"
+import {
+  Warehouse,
+  Package,
+  Boxes,
+  Layers,
+  PackageMinus,
+  PackageX,
+} from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 interface SummaryMetric {

@@ -1,4 +1,12 @@
-import { Package, PackageCheck, FilePenLine, ClipboardList, Star, PackageMinus, PackageX } from "lucide-react"
+import {
+  Package,
+  PackageCheck,
+  FilePenLine,
+  ClipboardList,
+  Star,
+  PackageMinus,
+  PackageX,
+} from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 interface SummaryMetric {

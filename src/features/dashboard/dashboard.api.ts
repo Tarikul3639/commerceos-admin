@@ -33,7 +33,10 @@ export const dashboardApi = baseApi.injectEndpoints({
       providesTags: ["Dashboard"],
     }),
 
-    getStockSummary: builder.query<StockSummary, DashboardQuery | void>({
+    getDashboardStockSummary: builder.query<
+      StockSummary,
+      DashboardQuery | void
+    >({
       query: (params) => ({
         url: "/dashboard/stock-summary",
         params: params ?? undefined,
@@ -41,7 +44,10 @@ export const dashboardApi = baseApi.injectEndpoints({
       providesTags: ["Dashboard"],
     }),
 
-    getOrderSummary: builder.query<OrderSummary, DashboardQuery | void>({
+    getDashboardOrderSummary: builder.query<
+      OrderSummary,
+      DashboardQuery | void
+    >({
       query: (params) => ({
         url: "/dashboard/order-summary",
         params: params ?? undefined,
@@ -91,8 +97,8 @@ export const dashboardApi = baseApi.injectEndpoints({
 export const {
   useGetDashboardOverviewQuery,
   useGetSalesSummaryQuery,
-  useGetStockSummaryQuery,
-  useGetOrderSummaryQuery,
+  useGetDashboardStockSummaryQuery,
+  useGetDashboardOrderSummaryQuery,
   useGetCustomerSummaryQuery,
   useGetLowStockProductsQuery,
   useGetRecentActivitiesQuery,

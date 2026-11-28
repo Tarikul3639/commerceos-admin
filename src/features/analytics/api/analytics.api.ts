@@ -19,7 +19,6 @@ export const analyticsApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Analytics"],
     }),
-
     getSalesPurchaseChart: builder.query<
       SalesPurchaseChartData[],
       AnalyticsQuery | void
@@ -30,7 +29,6 @@ export const analyticsApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Analytics"],
     }),
-
     getTopProducts: builder.query<TopProduct[], AnalyticsQuery | void>({
       query: (params) => ({
         url: "/analytics/top-products",
@@ -38,7 +36,6 @@ export const analyticsApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Analytics"],
     }),
-
     getTopCustomers: builder.query<TopCustomer[], AnalyticsQuery | void>({
       query: (params) => ({
         url: "/analytics/top-customers",
@@ -46,7 +43,6 @@ export const analyticsApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Analytics"],
     }),
-
     getOrderSummary: builder.query<OrderSummary, AnalyticsQuery | void>({
       query: (params) => ({
         url: "/analytics/order-summary",
@@ -54,7 +50,6 @@ export const analyticsApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Analytics"],
     }),
-
     getPurchaseSummary: builder.query<PurchaseSummary, AnalyticsQuery | void>({
       query: (params) => ({
         url: "/analytics/purchase-summary",

@@ -1,4 +1,11 @@
-import { Bell, BellDot, BellRing, CircleCheck, TriangleAlert, CircleX } from "lucide-react"
+import {
+  Bell,
+  BellDot,
+  BellRing,
+  CircleCheck,
+  TriangleAlert,
+  CircleX,
+} from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 interface SummaryMetric {

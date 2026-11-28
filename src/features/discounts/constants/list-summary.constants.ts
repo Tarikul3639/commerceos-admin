@@ -1,4 +1,11 @@
-import { TicketPercent, BadgePercent, BadgeX, CalendarClock, CalendarX, Ban } from "lucide-react"
+import {
+  TicketPercent,
+  BadgePercent,
+  BadgeX,
+  CalendarClock,
+  CalendarX,
+  Ban,
+} from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 interface SummaryMetric {

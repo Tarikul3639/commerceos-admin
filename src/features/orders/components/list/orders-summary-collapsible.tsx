@@ -36,12 +36,7 @@ export function OrdersSummaryCollapsible({
           </p>
         </div>
         <CollapsibleTrigger asChild>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="shrink-0"
-          >
+          <Button type="button" variant="ghost" size="sm" className="shrink-0">
             View summary
             <ChevronDown className="size-4 transition-transform duration-200 [[data-state=open]_&]:rotate-180" />
           </Button>

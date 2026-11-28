@@ -1,4 +1,10 @@
-import { ShoppingBasket, Clock, PackageCheck, Ban, Banknote } from "lucide-react"
+import {
+  ShoppingBasket,
+  Clock,
+  PackageCheck,
+  Ban,
+  Banknote,
+} from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 interface SummaryMetric {

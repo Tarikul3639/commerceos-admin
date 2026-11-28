@@ -8,7 +8,10 @@ import type { PaginationState } from "@tanstack/react-table"
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
 import { ListSummary } from "@/components/shared/list-summary"
-import { periodSummaryMetrics, summaryMetrics } from "../../constants/list-summary.constants"
+import {
+  periodSummaryMetrics,
+  summaryMetrics,
+} from "../../constants/list-summary.constants"
 import {
   Select,
   SelectContent,
