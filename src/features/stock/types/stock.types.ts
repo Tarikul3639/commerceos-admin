@@ -4,6 +4,7 @@ export interface Stock {
   variantId: string | null
   quantity: number
   sku: string | null
+  variantOptions: { name: string; value: string }[]
   productName: string
   productImage: string | null
   updatedAt: string

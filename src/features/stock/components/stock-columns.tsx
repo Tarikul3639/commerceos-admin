@@ -36,20 +36,33 @@ export const columns = helper.columns([
     ),
   }),
   helper.accessor("sku", {
-    header: () => <div className="text-center">SKU / Type</div>,
-    cell: ({ row }) =>
-      row.original.sku ? (
-        <Link
-          href={`/dashboard/products/${row.original.productId}/update?tab=variants&sku=${encodeURIComponent(row.original.sku)}`}
-          className="text-center text-sm text-primary hover:underline"
-        >
-          {row.original.sku}
-        </Link>
-      ) : (
-        <div className="text-center text-sm text-muted-foreground">
-          Simple product
-        </div>
-      ),
+    header: () => <div className="text-center">SKU / Variant</div>,
+    cell: ({ row }) => (
+      <div className="flex flex-col items-center gap-1.5 text-center">
+        {row.original.sku ? (
+          <Link
+            href={`/dashboard/products/${row.original.productId}/update?tab=variants&sku=${encodeURIComponent(row.original.sku)}`}
+            className="text-sm text-primary hover:underline"
+          >
+            {row.original.sku}
+          </Link>
+        ) : (
+          <span className="text-sm text-muted-foreground">Simple product</span>
+        )}
+        {row.original.variantOptions.length > 0 && (
+          <div className="flex flex-wrap justify-center gap-1">
+            {row.original.variantOptions.map((option) => (
+              <span
+                key={option.name}
+                className="rounded-sm bg-muted px-2 py-0.5 text-xs text-muted-foreground"
+              >
+                {option.name}: {option.value}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+    ),
   }),
   helper.accessor("quantity", {
     header: (info) => (
