@@ -4,7 +4,7 @@ import { useMemo, useState } from "react"
 import { CreditCard, RotateCcw } from "lucide-react"
 import { toast } from "sonner"
 
-import { Badge } from "@/components/ui/badge"
+import { PaymentStatusBadge } from "@/components/shared/payment-status-badge"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -137,17 +137,7 @@ export function OrderPayments({
                           {payment.type} transaction
                         </p>
                       </div>
-                      <Badge
-                        variant={
-                          payment.status === "PAID"
-                            ? "default"
-                            : payment.status === "FAILED"
-                              ? "destructive"
-                              : "outline"
-                        }
-                      >
-                        {payment.status}
-                      </Badge>
+                      <PaymentStatusBadge status={payment.status} />
                     </div>
 
                     <div className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">

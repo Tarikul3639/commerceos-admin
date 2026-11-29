@@ -100,6 +100,7 @@ export const baseApi = createApi({
     "Cart",
     "Wishlist",
     "PaymentGateway",
+    "GatewayBalance",
     "Notification",
     "Email",
     "General",

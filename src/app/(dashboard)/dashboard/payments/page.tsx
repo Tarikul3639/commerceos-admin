@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { PaymentsContent } from "@/features/payments/components/payments-content"
+import { PaymentsContent } from "@/features/payments/components/list/payments-content"
 
 export const metadata: Metadata = {
   title: "Payments",

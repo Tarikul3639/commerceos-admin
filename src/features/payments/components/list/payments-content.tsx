@@ -8,7 +8,7 @@ import type { PaginationState } from "@tanstack/react-table"
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
 import { ListSummary } from "@/components/shared/list-summary"
-import { summaryMetrics } from "../constants/list-summary.constants"
+import { summaryMetrics } from "../../constants/list-summary.constants"
 import {
   Select,
   SelectContent,
@@ -20,12 +20,12 @@ import { Permission } from "@/config/permissions.config"
 import { UnauthorizedContent } from "@/features/permissions/components/unauthorized-content"
 import { usePermission } from "@/hooks/use-permission"
 
-import { useGetPaymentsQuery } from "../api/payments.api"
+import { useGetPaymentsQuery } from "../../api/payments.api"
 import type {
   PaymentMethod,
   PaymentStatus,
   PaymentType,
-} from "../types/payment.types"
+} from "../../types/payment.types"
 import { paymentColumns } from "./payments-columns"
 
 export function PaymentsContent() {

@@ -12,6 +12,7 @@ import {
 import { toast } from "sonner"
 
 import { Badge } from "@/components/ui/badge"
+import { PaymentStatusBadge } from "@/components/shared/payment-status-badge"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -293,17 +294,7 @@ export function OrderDocuments({
                               <p className="text-sm font-medium">
                                 {label} · {payment.method} / {payment.provider}
                               </p>
-                              <Badge
-                                variant={
-                                  payment.status === "PAID"
-                                    ? "default"
-                                    : payment.status === "FAILED"
-                                      ? "destructive"
-                                      : "secondary"
-                                }
-                              >
-                                {payment.status.toLowerCase()}
-                              </Badge>
+                              <PaymentStatusBadge status={payment.status} />
                               {document && (
                                 <Badge variant="outline">
                                   v{document.version}

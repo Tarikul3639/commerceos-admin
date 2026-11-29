@@ -231,10 +231,22 @@ export const navigation: NavigationGroup[] = [
       },
       {
         title: "Payments",
-        href: "/dashboard/payments",
         icon: CreditCard,
         permission: Permission.ORDER_READ,
         badgeKey: "payments",
+        children: [
+          {
+            title: "Transactions",
+            href: "/dashboard/payments",
+            permission: Permission.ORDER_READ,
+            badgeKey: "payments",
+          },
+          {
+            title: "Balance",
+            href: "/dashboard/payments/balances",
+            permission: Permission.SETTING_READ,
+          },
+        ],
       },
       {
         title: "Carts",

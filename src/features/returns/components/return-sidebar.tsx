@@ -1,5 +1,7 @@
 import { Check, Clock3, Package, UserRound } from "lucide-react"
 
+import { PaymentStatusBadge } from "@/components/shared/payment-status-badge"
+import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import type { OrderReturn } from "../types/return.types"
@@ -63,11 +65,15 @@ function OriginalOrderSummary({ data }: { data: OrderReturn }) {
       <CardContent className="space-y-3">
         <div className="flex justify-between gap-3 text-sm">
           <span className="text-muted-foreground">Order status</span>
-          <span className="font-medium">{order.status}</span>
+          <Badge
+            variant={order.status === "CANCELLED" ? "destructive" : "secondary"}
+          >
+            {order.status.replaceAll("_", " ")}
+          </Badge>
         </div>
         <div className="flex justify-between gap-3 text-sm">
           <span className="text-muted-foreground">Payment status</span>
-          <span className="font-medium">{order.paymentStatus}</span>
+          <PaymentStatusBadge status={order.paymentStatus} />
         </div>
         <Separator />
         <div className="space-y-2 text-sm">

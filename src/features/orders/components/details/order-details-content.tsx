@@ -6,6 +6,7 @@ import { ArrowLeft } from "lucide-react"
 
 import { PageContainer } from "@/components/layout/page-container"
 import { Badge } from "@/components/ui/badge"
+import { PaymentStatusBadge } from "@/components/shared/payment-status-badge"
 import { Button } from "@/components/ui/button"
 import { Permission } from "@/config/permissions.config"
 import { UnauthorizedContent } from "@/features/permissions/components/unauthorized-content"
@@ -46,17 +47,7 @@ function OrderHeader({ order }: { order: Order }) {
           >
             {statusLabels[order.status]}
           </Badge>
-          <Badge
-            variant={
-              order.paymentStatus === "PAID"
-                ? "default"
-                : order.paymentStatus === "FAILED"
-                  ? "destructive"
-                  : "outline"
-            }
-          >
-            Payment {order.paymentStatus.toLowerCase()}
-          </Badge>
+          <PaymentStatusBadge status={order.paymentStatus} />
         </div>
       </div>
       <div className="text-left sm:text-right">

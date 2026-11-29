@@ -6,6 +6,7 @@ import { Info } from "lucide-react"
 
 import type { DataTableFeatures } from "@/components/data-table"
 import { DataTableColumnHeader } from "@/components/data-table"
+import { PaymentStatusBadge } from "@/components/shared/payment-status-badge"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -16,21 +17,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 
-import { useGetPaymentQuery } from "../api/payments.api"
-import type { Payment, PaymentStatus } from "../types/payment.types"
+import { useGetPaymentQuery } from "../../api/payments.api"
+import type { Payment } from "../../types/payment.types"
 
 const helper = createColumnHelper<DataTableFeatures, Payment>()
-
-const statusVariant: Record<
-  PaymentStatus,
-  "default" | "secondary" | "destructive" | "outline"
-> = {
-  PENDING: "outline",
-  PAID: "default",
-  FAILED: "destructive",
-  REFUNDED: "secondary",
-  CANCELLED: "secondary",
-}
 
 const money = (value: string) =>
   `৳${Number(value).toLocaleString("en-BD", { maximumFractionDigits: 2 })}`
@@ -69,9 +59,7 @@ export const paymentColumns = helper.columns([
   }),
   helper.accessor("status", {
     header: "Status",
-    cell: ({ getValue }) => (
-      <Badge variant={statusVariant[getValue()]}>{getValue()}</Badge>
-    ),
+    cell: ({ getValue }) => <PaymentStatusBadge status={getValue()} />,
   }),
   helper.accessor("transactionId", {
     header: "Transaction reference",
@@ -152,13 +140,9 @@ function PaymentDetailsCell({ payment }: { payment: Payment }) {
                   <p className="text-xs text-muted-foreground">
                     Order payment status
                   </p>
-                  <Badge
-                    variant={
-                      statusVariant[data.order?.paymentStatus ?? data.status]
-                    }
-                  >
-                    {data.order?.paymentStatus ?? data.status}
-                  </Badge>
+                  <PaymentStatusBadge
+                    status={data.order?.paymentStatus ?? data.status}
+                  />
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">
@@ -170,9 +154,7 @@ function PaymentDetailsCell({ payment }: { payment: Payment }) {
                   <p className="text-xs text-muted-foreground">
                     Transaction status
                   </p>
-                  <Badge variant={statusVariant[data.status]}>
-                    {data.status}
-                  </Badge>
+                  <PaymentStatusBadge status={data.status} />
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">

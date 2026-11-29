@@ -3,6 +3,8 @@ import { createColumnHelper } from "@tanstack/react-table"
 import type { RecentOrder } from "../dashboard.types"
 import { type DataTableFeatures } from "@/components/data-table"
 import { AppImage } from "@/components/media"
+import { Badge } from "@/components/ui/badge"
+import { PaymentStatusBadge } from "@/components/shared/payment-status-badge"
 
 export const columnHelper = createColumnHelper<DataTableFeatures, RecentOrder>()
 
@@ -54,12 +56,17 @@ export const columns = columnHelper.columns([
       const order = info.row.original
 
       return (
-        <div className="min-w-0">
-          <p className="truncate font-medium">{order.status}</p>
-
-          <p className="truncate text-xs text-muted-foreground">
-            {order.paymentStatus || "N/A"}
-          </p>
+        <div className="flex min-w-0 flex-col items-start gap-1.5">
+          <Badge
+            variant={order.status === "CANCELLED" ? "destructive" : "secondary"}
+          >
+            {order.status.replaceAll("_", " ")}
+          </Badge>
+          {order.paymentStatus ? (
+            <PaymentStatusBadge status={order.paymentStatus} />
+          ) : (
+            <span className="text-xs text-muted-foreground">Payment N/A</span>
+          )}
         </div>
       )
     },

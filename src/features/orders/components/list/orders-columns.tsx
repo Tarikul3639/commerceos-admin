@@ -7,6 +7,7 @@ import { Info } from "lucide-react"
 import type { DataTableFeatures } from "@/components/data-table"
 import { DataTableColumnHeader } from "@/components/data-table"
 import { Badge } from "@/components/ui/badge"
+import { PaymentStatusBadge } from "@/components/shared/payment-status-badge"
 import { Button } from "@/components/ui/button"
 
 import type { Order, OrderStatus } from "../../types/order.types"
@@ -66,19 +67,7 @@ export const orderColumns = helper.columns([
   }),
   helper.accessor("paymentStatus", {
     header: "Payment",
-    cell: ({ getValue }) => (
-      <Badge
-        variant={
-          getValue() === "PAID"
-            ? "default"
-            : getValue() === "FAILED"
-              ? "destructive"
-              : "outline"
-        }
-      >
-        {getValue()}
-      </Badge>
-    ),
+    cell: ({ getValue }) => <PaymentStatusBadge status={getValue()} />,
   }),
   helper.accessor("status", {
     header: "Order status",

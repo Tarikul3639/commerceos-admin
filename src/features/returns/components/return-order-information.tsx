@@ -1,6 +1,6 @@
 import { MapPin } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
+import { PaymentStatusBadge } from "@/components/shared/payment-status-badge"
 import {
   Card,
   CardContent,
@@ -142,15 +142,7 @@ function PaymentTransactions({ data }: { data: OrderReturn }) {
                   <p className="text-sm font-medium">
                     {payment.type} · {payment.method} ({payment.provider})
                   </p>
-                  <Badge
-                    variant={
-                      payment.status === "PAID" || payment.status === "REFUNDED"
-                        ? "default"
-                        : "secondary"
-                    }
-                  >
-                    {payment.status}
-                  </Badge>
+                  <PaymentStatusBadge status={payment.status} />
                 </div>
                 <div className="grid gap-3 text-sm sm:grid-cols-2">
                   <div>

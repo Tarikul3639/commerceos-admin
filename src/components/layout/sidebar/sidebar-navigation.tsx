@@ -89,11 +89,20 @@ export function SidebarNavigation() {
 
                   const hasChildren = Boolean(visibleChildren?.length)
 
-                  const isChildActive =
-                    visibleChildren?.some(
-                      (child) => Boolean(child.href) && pathname === child.href
-                    ) ?? false
+                  // Prefer the most specific matching route so a parent route
+                  // (e.g. Transactions) does not stay active on nested pages.
+                  const activeChildHref = visibleChildren
+                    ?.filter(
+                      (child) =>
+                        Boolean(child.href) &&
+                        (pathname === child.href ||
+                          pathname.startsWith(`${child.href}/`))
+                    )
+                    .sort(
+                      (a, b) => (b.href?.length ?? 0) - (a.href?.length ?? 0)
+                    )[0]?.href
 
+                  const isChildActive = Boolean(activeChildHref)
                   const isActive = Boolean(item.href) && pathname === item.href
 
                   if (hasChildren) {
@@ -136,7 +145,8 @@ export function SidebarNavigation() {
                                   child.href ?? `${child.title}-${childIndex}`
 
                                 const isChildItemActive =
-                                  Boolean(child.href) && pathname === child.href
+                                  Boolean(child.href) &&
+                                  child.href === activeChildHref
 
                                 return (
                                   <SidebarMenuSubItem key={childKey}>
