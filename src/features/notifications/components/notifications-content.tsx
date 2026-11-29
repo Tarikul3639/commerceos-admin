@@ -1,15 +1,11 @@
 "use client"
 
-import { useGetNotificationsSummaryQuery } from "@/features/notifications/api/notifications.api"
-
 import { useState } from "react"
 import type { PaginationState } from "@tanstack/react-table"
 import { Bell, CheckCheck } from "lucide-react"
-
 import { DataTable } from "@/components/data-table"
 import { PageContainer } from "@/components/layout/page-container"
 import { ListSummary } from "@/components/shared/list-summary"
-import { summaryMetrics } from "../constants/list-summary.constants"
 import { Button } from "@/components/ui/button"
 import {
   Select,
@@ -21,24 +17,26 @@ import {
 import { Permission } from "@/config/permissions.config"
 import { UnauthorizedContent } from "@/features/permissions/components/unauthorized-content"
 import { usePermission } from "@/hooks/use-permission"
-
 import {
   useGetNotificationsQuery,
+  useGetNotificationsSummaryQuery,
   useMarkAllNotificationsReadMutation,
 } from "../api/notifications.api"
+import { summaryMetrics } from "../constants/list-summary.constants"
 import type { NotificationType } from "../types/notification.types"
 import { notificationColumns } from "./notifications-columns"
 
 export function NotificationsContent() {
+  const permission = usePermission()
+  const canRead = permission.has(Permission.NOTIFICATION_READ)
   const { data: summaryData, isLoading: summaryLoading } =
-    useGetNotificationsSummaryQuery()
+    useGetNotificationsSummaryQuery(undefined, { skip: !canRead })
   const [type, setType] = useState<NotificationType | "ALL">("ALL")
   const [readStatus, setReadStatus] = useState<"ALL" | "READ" | "UNREAD">("ALL")
   const [pagination, setPagination] = useState<PaginationState>({
     pageIndex: 0,
     pageSize: 10,
   })
-  const permission = usePermission()
 
   const query = useGetNotificationsQuery(
     {
@@ -52,7 +50,7 @@ export function NotificationsContent() {
             ? "true"
             : "false",
     },
-    { skip: !permission.has(Permission.NOTIFICATION_READ) }
+    { skip: !canRead }
   )
   const [markAllRead, { isLoading: isMarkingAll }] =
     useMarkAllNotificationsReadMutation()
@@ -62,7 +60,7 @@ export function NotificationsContent() {
 
   return (
     <PageContainer
-      access={permission.has(Permission.NOTIFICATION_READ)}
+      access={canRead}
       accessFallback={<UnauthorizedContent />}
       title="Notifications"
       breadcrumbs={[
@@ -72,7 +70,7 @@ export function NotificationsContent() {
       infoContent={
         <p className="text-sm text-muted-foreground">
           Review your workspace notifications, filter read status and manage
-          your inbox.
+          your inbox. This inbox is scoped to your signed-in staff account.
         </p>
       }
     >
@@ -87,7 +85,7 @@ export function NotificationsContent() {
         columns={notificationColumns}
         data={query.data?.data ?? []}
         isLoading={query.isLoading}
-        isFetching={query.isFetching}
+        isFetching={query.isFetching && !query.isLoading}
         onRefresh={() => void query.refetch()}
         isError={query.isError}
         error={query.error}

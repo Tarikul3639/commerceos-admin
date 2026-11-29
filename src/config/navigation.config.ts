@@ -340,8 +340,8 @@ export const navigation: NavigationGroup[] = [
             permission: Permission.SETTING_READ,
           },
           {
-            title: "Notifications",
-            href: "/dashboard/settings/notifications",
+            title: "Messaging",
+            href: "/dashboard/settings/messaging",
             permission: Permission.SETTING_READ,
           },
           {

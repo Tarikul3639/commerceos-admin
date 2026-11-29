@@ -1,7 +1,11 @@
 import type { PaginatedResponse } from "@/types/pagination"
 
 export type MessageChannel =
-  "SYSTEM" | "EMAIL" | "WHATSAPP" | "SMS" | "TELEGRAM"
+  | "SYSTEM"
+  | "EMAIL"
+  | "WHATSAPP"
+  | "SMS"
+  | "TELEGRAM"
 export type MessageStatus =
   | "PENDING"
   | "QUEUED"
@@ -54,6 +58,8 @@ export interface Message {
   updatedAt: string
   attempts?: MessageAttempt[]
   providerMessageId?: string | null
+  scheduledAt?: string | null
+  nextRetryAt?: string | null
   acceptedAt?: string | null
   readAt?: string | null
   triggeredBy?: { id: string; name: string; email: string } | null
@@ -63,6 +69,8 @@ export interface MessageQuery {
   page?: number
   limit?: number
   search?: string
+  recipient?: string
+  templateKey?: string
   channel?: MessageChannel
   status?: MessageStatus
   fromDate?: string

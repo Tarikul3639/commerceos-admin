@@ -8,7 +8,7 @@ import { DataTableColumnHeader } from "@/components/data-table"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import type { Message, MessageStatus } from "../types/message.types"
-import { MessageDetailsDialog } from "./message-details-dialog"
+import { MessageDetailsSheet } from "./message-details-sheet"
 
 const helper = createColumnHelper<DataTableFeatures, Message>()
 const statusVariant: Record<
@@ -52,15 +52,15 @@ export const messageColumns = helper.columns([
     cell: ({ getValue }) => <Badge variant="outline">{getValue()}</Badge>,
   }),
   helper.display({
-    id: "message",
-    header: "Message",
+    id: "template",
+    header: "Template / message",
     cell: ({ row }) => (
       <div className="min-w-0">
-        <p className="max-w-[260px] truncate font-medium">
-          {row.original.subject || row.original.templateKey || "Direct message"}
+        <p className="max-w-[240px] truncate font-medium">
+          {row.original.templateKey || "Direct message"}
         </p>
-        <p className="max-w-[260px] truncate text-xs text-muted-foreground">
-          {row.original.preview || "—"}
+        <p className="max-w-[240px] truncate text-xs text-muted-foreground">
+          {row.original.subject || row.original.preview || "—"}
         </p>
       </div>
     ),
@@ -71,9 +71,19 @@ export const messageColumns = helper.columns([
       <Badge variant={statusVariant[getValue()]}>{getValue()}</Badge>
     ),
   }),
+  helper.accessor("provider", {
+    header: "Provider",
+    cell: ({ getValue }) => (
+      <span className="text-sm text-muted-foreground">{getValue() || "—"}</span>
+    ),
+  }),
   helper.accessor("attemptCount", {
     header: "Attempts",
-    cell: ({ getValue }) => <span className="tabular-nums">{getValue()}</span>,
+    cell: ({ row }) => (
+      <span className="tabular-nums">
+        {row.original.attemptCount} / {row.original.maxAttempts}
+      </span>
+    ),
   }),
   helper.accessor("createdAt", {
     header: (info) => (
@@ -113,7 +123,7 @@ function MessageDetailsCell({ message }: { message: Message }) {
           <Info className="size-4" />
         </Button>
       </div>
-      <MessageDetailsDialog
+      <MessageDetailsSheet
         message={message}
         open={open}
         onOpenChange={setOpen}

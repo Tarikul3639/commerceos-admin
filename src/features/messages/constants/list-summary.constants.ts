@@ -12,15 +12,15 @@ interface SummaryMetric {
 export const summaryMetrics: SummaryMetric[] = [
   {
     key: "total",
-    label: "Total Messages",
+    label: "Total messages",
     description: "All channel delivery records.",
     icon: MessagesSquare,
     className: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
   },
   {
-    key: "delivered",
-    label: "Delivered",
-    description: "Confirmed as delivered by the provider.",
+    key: "accepted",
+    label: "Accepted / sent",
+    description: "Accepted by a provider or sent by the channel.",
     icon: MailCheck,
     className: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
   },
