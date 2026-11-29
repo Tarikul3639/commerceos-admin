@@ -12,7 +12,7 @@ interface DataTableToolbarProps<TData extends RowData> {
   /** TanStack Table instance. */
   table: ReactTable<DataTableFeatures, TData>
 
-  /** Table title displayed on the left side. */
+  /** Table title displayed above the controls. */
   title: string
 
   /** Optional table description. */
@@ -32,14 +32,14 @@ interface DataTableToolbarProps<TData extends RowData> {
   /** Custom toolbar filters. */
   filters?: ReactNode
 
-  /** Custom actions displayed after the fixed controls. */
+  /** Custom actions displayed in a wrapping action group. */
   actions?: ReactNode
 
   /** Additional classes for the toolbar container. */
   className?: string
 }
 
-/** Renders the reusable table toolbar. */
+/** Renders a responsive toolbar without forcing controls into one horizontal row. */
 export function DataTableToolbar<TData extends RowData>({
   table,
   title,
@@ -50,11 +50,12 @@ export function DataTableToolbar<TData extends RowData>({
   actions,
   className,
 }: DataTableToolbarProps<TData>) {
+  const hasControls = Boolean(filters || actions || search || columnVisibility)
+
   return (
     <div
       className={cn(
-        "flex flex-col gap-4 border-b bg-card p-4",
-        "sm:flex-row sm:items-center sm:justify-between",
+        "flex min-w-0 flex-col gap-3 border-b bg-card p-4",
         className
       )}
     >
@@ -67,27 +68,37 @@ export function DataTableToolbar<TData extends RowData>({
         )}
       </div>
 
-      {/* Table controls */}
-      {(filters || actions || search || columnVisibility) && (
-        <div className="flex flex-wrap items-center gap-2">
-          {/* Search */}
+      {/* Controls use the full available width and wrap independently. */}
+      {hasControls && (
+        <div className="flex w-full min-w-0 flex-col gap-2">
+          {/* Search stays easy to reach on narrow screens. */}
           {search && (
             <DataTableSearch
               value={search.value}
               onChange={search.onChange}
               placeholder={search.placeholder}
-              className={search.className}
+              className={cn("w-full sm:w-64", search.className)}
             />
           )}
 
-          {/* Filters */}
-          {filters}
+          <div className="flex w-full min-w-0 flex-wrap items-center gap-2">
+            {/* Filters can wrap across multiple rows instead of overflowing. */}
+            {filters && (
+              <div className="flex max-w-full min-w-0 flex-1 flex-wrap items-center gap-2 [&>*]:max-w-full">
+                {filters}
+              </div>
+            )}
 
-          {/* Column visibility */}
-          {columnVisibility && <DataTableColumnVisibility table={table} />}
-
-          {/* Custom actions */}
-          {actions}
+            {/* Utility controls and custom actions remain grouped at the end. */}
+            {(columnVisibility || actions) && (
+              <div className="flex max-w-full min-w-0 flex-wrap items-center gap-2 sm:ml-auto">
+                {columnVisibility && (
+                  <DataTableColumnVisibility table={table} />
+                )}
+                {actions}
+              </div>
+            )}
+          </div>
         </div>
       )}
     </div>

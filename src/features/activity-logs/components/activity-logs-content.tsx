@@ -77,7 +77,7 @@ export function ActivityLogsContent() {
       />
       <DataTable
         className="mt-0 w-full max-w-full min-w-0"
-        toolbarClassName="min-w-0 items-stretch sm:items-center"
+        toolbarClassName="min-w-0 items-stretch"
         title="Activity history"
         description="Review, search, and filter actions performed across your workspace."
         columns={activityLogColumns}
