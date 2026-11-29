@@ -13,10 +13,12 @@ import { usePermission } from "@/hooks/use-permission"
 import { useGetOrderReturnQuery } from "../api/returns.api"
 import { ReturnActions } from "./return-actions"
 import { ReturnDetailsHeader } from "./return-details-header"
+import { ReturnDocument } from "./return-document"
 import { ReturnItems } from "./return-items"
 import { ReturnOrderInformation } from "./return-order-information"
 import { ReturnSidebar } from "./return-sidebar"
 
+// Composes return review/actions with the printable return-slip workflow.
 export function ReturnDetailsContent() {
   const params = useParams<{ id: string }>()
   const permission = usePermission()
@@ -39,7 +41,7 @@ export function ReturnDetailsContent() {
         { label: data?.returnNo ?? "Details" },
       ]}
       pageHeaderAction={
-        <Button asChild variant="outline" size="sm">
+        <Button asChild variant="outline" size="sm" title="Back to returns">
           <Link href="/dashboard/returns">
             <ArrowLeft className="size-4" />
             Back to returns
@@ -64,6 +66,11 @@ export function ReturnDetailsContent() {
               <ReturnItems items={data.items} />
               <ReturnOrderInformation data={data} />
               <ReturnActions data={data} canUpdate={canUpdate} />
+              <ReturnDocument
+                orderId={data.order.id}
+                returnId={data.id}
+                canUpdate={canUpdate}
+              />
             </div>
             <ReturnSidebar data={data} />
           </div>

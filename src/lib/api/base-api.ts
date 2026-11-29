@@ -88,6 +88,7 @@ export const baseApi = createApi({
     "Purchase",
     "PurchaseReturn",
     "Order",
+    "Document",
     "OrderReturn",
     "Checkout",
     "Stock",

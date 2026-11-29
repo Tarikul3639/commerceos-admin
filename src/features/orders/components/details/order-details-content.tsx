@@ -20,6 +20,7 @@ import { OrderItems } from "./order-items"
 import { OrderPayments } from "./order-payments"
 import { OrderProgress } from "./order-progress"
 import { OrderSidebar } from "./order-sidebar"
+import { OrderDocuments } from "./order-documents"
 
 const statusLabels: Record<OrderStatus, string> = {
   PENDING: "Pending",
@@ -68,6 +69,7 @@ function OrderHeader({ order }: { order: Order }) {
   )
 }
 
+// Composes the operational order view, including fulfillment, payments and document management.
 export function OrderDetailsContent() {
   const params = useParams<{ id: string }>()
   const canRead = usePermission().has(Permission.ORDER_READ)
@@ -89,7 +91,13 @@ export function OrderDetailsContent() {
         { label: order?.orderNumber ?? "Details" },
       ]}
       pageHeaderAction={
-        <div className="flex items-center gap-2">
+        <div className="flex w-full flex-col-reverse gap-2 sm:w-auto sm:flex-row sm:items-center">
+          <Button asChild variant="outline" size="sm" title="Back to orders">
+            <Link href="/dashboard/orders">
+              <ArrowLeft className="size-4" />
+              Back to orders
+            </Link>
+          </Button>
           {order && (
             <OrderStatusActions
               orderId={order.id}
@@ -98,12 +106,6 @@ export function OrderDetailsContent() {
               paymentStatus={order.paymentStatus}
             />
           )}
-          <Button asChild variant="outline" size="sm">
-            <Link href="/dashboard/orders">
-              <ArrowLeft className="size-4" />
-              Back to orders
-            </Link>
-          </Button>
         </div>
       }
     >
@@ -128,6 +130,11 @@ export function OrderDetailsContent() {
             </section>
           )}
           <OrderProgress status={order.status} />
+          <OrderDocuments
+            orderId={order.id}
+            payments={order.payments}
+            canUpdate={canUpdate}
+          />
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
             <div className="min-w-0 space-y-6">
               <OrderItems items={order.items} />

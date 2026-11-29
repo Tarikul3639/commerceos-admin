@@ -24,6 +24,7 @@ function formatAmount(currency: string, amount: number) {
   })}`
 }
 
+// Displays order transactions and keeps refund/receipt actions beside their source payments.
 export function OrderPayments({
   payments,
   canUpdate = false,

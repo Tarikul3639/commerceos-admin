@@ -38,9 +38,9 @@ export interface OrderPayment {
   provider: string
   status: PaymentStatus
   type: string
+  originalPaymentId: string | null
   transactionId: string | null
   notes: string | null
-  originalPaymentId: string | null
   createdAt: string
 }
 

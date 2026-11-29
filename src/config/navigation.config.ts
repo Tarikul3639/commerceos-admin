@@ -12,6 +12,7 @@ import {
   Package,
   ShoppingCart,
   CreditCard,
+  FileText,
   Ruler,
   Store,
   Tags,
@@ -221,6 +222,12 @@ export const navigation: NavigationGroup[] = [
             permission: Permission.ORDER_READ,
           },
         ],
+      },
+      {
+        title: "Documents",
+        href: "/dashboard/documents",
+        icon: FileText,
+        permission: Permission.ORDER_READ,
       },
       {
         title: "Payments",
