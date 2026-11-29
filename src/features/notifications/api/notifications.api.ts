@@ -14,7 +14,7 @@ export const notificationsApi = baseApi.injectEndpoints({
       NotificationQueryParams | void
     >({
       query: (params) => ({
-        url: "/notifications",
+        url: "/messaging/notifications",
         method: "GET",
         ...(params && { params }),
       }),
@@ -30,11 +30,14 @@ export const notificationsApi = baseApi.injectEndpoints({
           : [{ type: "Notification" as const, id: "LIST" }],
     }),
     getNotification: builder.query<Notification, string>({
-      query: (id) => ({ url: `/notifications/${id}`, method: "GET" }),
+      query: (id) => ({ url: `/messaging/notifications/${id}`, method: "GET" }),
       providesTags: (_result, _error, id) => [{ type: "Notification", id }],
     }),
     markNotificationRead: builder.mutation<Notification, string>({
-      query: (id) => ({ url: `/notifications/${id}/read`, method: "PATCH" }),
+      query: (id) => ({
+        url: `/messaging/notifications/${id}/read`,
+        method: "PATCH",
+      }),
       invalidatesTags: (_result, _error, id) => [
         { type: "Notification", id },
         { type: "Notification", id: "LIST" },
@@ -44,11 +47,17 @@ export const notificationsApi = baseApi.injectEndpoints({
       MarkAllNotificationsReadResponse,
       void
     >({
-      query: () => ({ url: "/notifications/read-all", method: "PATCH" }),
+      query: () => ({
+        url: "/messaging/notifications/read-all",
+        method: "PATCH",
+      }),
       invalidatesTags: [{ type: "Notification", id: "LIST" }],
     }),
     deleteNotification: builder.mutation<void, string>({
-      query: (id) => ({ url: `/notifications/${id}`, method: "DELETE" }),
+      query: (id) => ({
+        url: `/messaging/notifications/${id}`,
+        method: "DELETE",
+      }),
       invalidatesTags: (_result, _error, id) => [
         { type: "Notification", id },
         { type: "Notification", id: "LIST" },
@@ -58,7 +67,7 @@ export const notificationsApi = baseApi.injectEndpoints({
       Record<string, number | string>,
       void
     >({
-      query: () => ({ url: "/notifications/summary", method: "GET" }),
+      query: () => ({ url: "/messaging/notifications/summary", method: "GET" }),
       providesTags: [
         { type: "NotificationSummary" as const },
         { type: "Notification" as const, id: "LIST" },

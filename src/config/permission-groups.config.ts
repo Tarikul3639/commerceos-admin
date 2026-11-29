@@ -1,7 +1,7 @@
 import { Permission } from "./permissions.config"
 
 export type PermissionAction =
-  "Read" | "Create" | "Update" | "Delete" | "Restore"
+  "Read" | "Create" | "Update" | "Delete" | "Restore" | "Retry"
 
 interface PermissionGroup {
   [groupName: string]: Partial<Record<PermissionAction, Permission>>
@@ -114,8 +114,9 @@ export const permissionGroups: PermissionGroup = {
     Read: Permission.ACTIVITY_LOG_READ,
   },
 
-  Emails: {
-    Read: Permission.EMAIL_READ,
+  Messages: {
+    Read: Permission.MESSAGES_READ,
+    Retry: Permission.MESSAGES_RETRY,
   },
 
   Notifications: {

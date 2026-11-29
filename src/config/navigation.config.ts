@@ -312,11 +312,11 @@ export const navigation: NavigationGroup[] = [
         badgeKey: "notifications",
       },
       {
-        title: "Emails",
-        href: "/dashboard/emails",
+        title: "Messages",
+        href: "/dashboard/messages",
         icon: Mail,
-        permission: Permission.EMAIL_READ,
-        badgeKey: "emails",
+        permission: Permission.MESSAGES_READ,
+        badgeKey: "messages",
       },
       {
         title: "Settings",

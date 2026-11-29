@@ -1,4 +1,4 @@
-import { Mail, MailCheck, MailClock, MailX } from "lucide-react"
+import { MailCheck, MailClock, MailX, MessagesSquare } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 interface SummaryMetric {
@@ -12,30 +12,30 @@ interface SummaryMetric {
 export const summaryMetrics: SummaryMetric[] = [
   {
     key: "total",
-    label: "Total Emails",
-    description: "All email messages tracked by the system.",
-    icon: Mail,
+    label: "Total Messages",
+    description: "All channel delivery records.",
+    icon: MessagesSquare,
     className: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
   },
   {
-    key: "sent",
-    label: "Sent",
-    description: "Successfully sent to the intended recipients.",
+    key: "delivered",
+    label: "Delivered",
+    description: "Confirmed as delivered by the provider.",
     icon: MailCheck,
-    className: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+    className: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
   },
   {
     key: "pending",
     label: "Pending",
-    description: "Awaiting the next step or required action.",
+    description: "Waiting to be processed or retried.",
     icon: MailClock,
     className: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
   },
   {
     key: "failed",
     label: "Failed",
-    description: "Could not be delivered or processed successfully.",
+    description: "Delivery failed and may need attention.",
     icon: MailX,
-    className: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400",
+    className: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
   },
 ]
