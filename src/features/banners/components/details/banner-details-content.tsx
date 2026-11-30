@@ -45,10 +45,8 @@ export function BannerDetailsContent({ bannerId }: BannerDetailsContentProps) {
   } = useGetBannerQuery(bannerId, { skip: !canRead })
   const [deleteBanner, { isLoading: isDeleting }] = useDeleteBannerMutation()
 
-  /** Deletes the banner after permission validation and returns to the list. */
   const handleDelete = async () => {
     if (!canDelete || !banner) return
-
     try {
       await deleteBanner(banner.id).unwrap()
       toast.success("Banner deleted successfully")
@@ -111,6 +109,9 @@ export function BannerDetailsContent({ bannerId }: BannerDetailsContentProps) {
               <Badge variant={banner.isActive ? "default" : "secondary"}>
                 {banner.isActive ? "Active" : "Inactive"}
               </Badge>
+              <Badge variant="outline">
+                {formatEnumLabel(banner.mediaType)}
+              </Badge>
               <Badge variant="outline">{formatEnumLabel(banner.type)}</Badge>
               <Badge variant="outline">
                 {formatEnumLabel(banner.position)}
@@ -120,17 +121,11 @@ export function BannerDetailsContent({ bannerId }: BannerDetailsContentProps) {
               Last updated {formatDate(banner.updatedAt)}
             </p>
           </div>
-
           <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,0.85fr)]">
             <div className="min-w-0 space-y-5">
-              <BannerPreview
-                title={banner.title}
-                imageUrl={banner.imageUrl}
-                mobileImageUrl={banner.mobileImageUrl}
-              />
+              <BannerPreview banner={banner} />
               <BannerInformationCard banner={banner} />
             </div>
-
             <div className="min-w-0 space-y-5">
               <BannerScheduleCard
                 startAt={banner.startAt}
@@ -141,7 +136,6 @@ export function BannerDetailsContent({ bannerId }: BannerDetailsContentProps) {
           </div>
         </div>
       )}
-
       {banner && canDelete && (
         <ConfirmDialog
           open={deleteOpen}
@@ -150,7 +144,7 @@ export function BannerDetailsContent({ bannerId }: BannerDetailsContentProps) {
           description={
             <>
               Delete <strong>{banner.title || "this banner"}</strong>? Its
-              desktop and mobile images will also be deleted.
+              uploaded media will also be deleted.
             </>
           }
           confirmLabel={isDeleting ? "Deleting..." : "Delete"}

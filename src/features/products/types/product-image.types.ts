@@ -1,14 +1,24 @@
+export type ProductMediaType = "IMAGE" | "VIDEO"
+
 export interface ProductImage {
   id: string
-  imageUrl: string
-  publicId: string
+  mediaType: ProductMediaType
+  imageUrl: string | null
+  publicId: string | null
+  videoUrl: string | null
+  videoPublicId: string | null
   sortOrder: number
   productId: string
   createdAt: string
   updatedAt: string
 }
 
-export type ProductImageRequest = Omit<
+export type ProductImageRequest = Pick<
   ProductImage,
-  "id" | "productId" | "createdAt" | "updatedAt"
+  | "mediaType"
+  | "imageUrl"
+  | "publicId"
+  | "videoUrl"
+  | "videoPublicId"
+  | "sortOrder"
 >

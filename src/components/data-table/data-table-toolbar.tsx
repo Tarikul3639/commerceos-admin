@@ -77,14 +77,14 @@ export function DataTableToolbar<TData extends RowData>({
               value={search.value}
               onChange={search.onChange}
               placeholder={search.placeholder}
-              className={cn("w-full sm:w-64", search.className)}
+              className={cn("w-full sm:w-120", search.className)}
             />
           )}
 
           <div className="flex w-full min-w-0 flex-wrap items-center gap-2">
             {/* Filters can wrap across multiple rows instead of overflowing. */}
             {filters && (
-              <div className="flex max-w-full min-w-0 flex-1 flex-wrap items-center gap-2 [&>*]:max-w-full">
+              <div className="flex max-w-full min-w-0 flex-1 flex-wrap items-center gap-2 *:max-w-full">
                 {filters}
               </div>
             )}

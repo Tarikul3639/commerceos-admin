@@ -1,5 +1,4 @@
 import { baseApi } from "@/lib/api/base-api"
-
 import type {
   ProductImage,
   ProductImageRequest,
@@ -24,7 +23,6 @@ export const productImageApi = baseApi.injectEndpoints({
       invalidatesTags: (_result, _error, { productId }) =>
         productTags(productId),
     }),
-
     getProductImages: builder.query<ProductImage[], string>({
       query: (productId) => ({
         url: `/admin/product-images/${productId}`,
@@ -32,14 +30,9 @@ export const productImageApi = baseApi.injectEndpoints({
       }),
       providesTags: (_result, _error, productId) => productTags(productId),
     }),
-
     updateProductImage: builder.mutation<
       ProductImage,
-      {
-        productId: string
-        imageId: string
-        data: Partial<ProductImageRequest>
-      }
+      { productId: string; imageId: string; data: Partial<ProductImageRequest> }
     >({
       query: ({ imageId, data }) => ({
         url: `/admin/product-images/${imageId}`,
@@ -49,7 +42,6 @@ export const productImageApi = baseApi.injectEndpoints({
       invalidatesTags: (_result, _error, { productId }) =>
         productTags(productId),
     }),
-
     deleteProductImage: builder.mutation<
       ProductImage,
       { productId: string; imageId: string }

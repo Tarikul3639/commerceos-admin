@@ -12,11 +12,7 @@ export interface MessagingTemplate {
   key: string
   channel: "SYSTEM" | "EMAIL" | "WHATSAPP" | "SMS" | "TELEGRAM"
   type:
-    | "TRANSACTIONAL"
-    | "AUTHENTICATION"
-    | "NOTIFICATION"
-    | "ALERT"
-    | "MARKETING"
+    "TRANSACTIONAL" | "AUTHENTICATION" | "NOTIFICATION" | "ALERT" | "MARKETING"
   status: "DRAFT" | "ACTIVE" | "ARCHIVED"
   enabled: boolean
   locale?: string

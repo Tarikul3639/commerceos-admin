@@ -34,10 +34,7 @@ export function useCloudinaryUpload() {
 
     try {
       const folder = options?.folder ?? "uploads"
-
-      // Get signature from backend
       const signature = await getCloudinarySignature(folder).unwrap()
-
       const formData = new FormData()
 
       formData.append("file", file)
@@ -46,54 +43,41 @@ export function useCloudinaryUpload() {
       formData.append("signature", signature.signature)
       formData.append("folder", signature.folder)
 
-      // Upload to Cloudinary
       const result = await new Promise<CloudinaryUploadResponse>(
         (resolve, reject) => {
           const xhr = new XMLHttpRequest()
 
+          // Cloudinary auto detects image versus video from the uploaded file.
           xhr.open(
             "POST",
             `https://api.cloudinary.com/v1_1/${signature.cloudName}/auto/upload`
           )
 
-          // Upload progress
           xhr.upload.onprogress = (event) => {
             if (event.lengthComputable) {
-              const percentage = Math.round((event.loaded / event.total) * 100)
-              setProgress(percentage)
+              setProgress(Math.round((event.loaded / event.total) * 100))
             }
           }
 
           xhr.onload = () => {
             if (xhr.status >= 200 && xhr.status < 300) {
               try {
-                const data = JSON.parse(xhr.responseText)
-
-                resolve(data)
+                resolve(JSON.parse(xhr.responseText))
               } catch {
                 reject(new Error("Invalid Cloudinary response"))
               }
-
               return
             }
-
             reject(new Error("Cloudinary upload failed"))
           }
 
-          xhr.onerror = () => {
-            reject(new Error("Network error during upload"))
-          }
-
-          xhr.onabort = () => {
-            reject(new Error("Upload cancelled"))
-          }
-
+          xhr.onerror = () => reject(new Error("Network error during upload"))
+          xhr.onabort = () => reject(new Error("Upload cancelled"))
           xhr.send(formData)
         }
       )
 
       setProgress(100)
-
       return result
     } catch (error) {
       const message = error instanceof Error ? error.message : "Upload failed"
@@ -104,10 +88,5 @@ export function useCloudinaryUpload() {
     }
   }
 
-  return {
-    upload,
-    isUploading,
-    progress,
-    error,
-  }
+  return { upload, isUploading, progress, error }
 }

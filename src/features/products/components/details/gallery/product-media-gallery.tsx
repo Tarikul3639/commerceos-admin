@@ -4,18 +4,18 @@ import { useEffect, useState } from "react"
 import type { CarouselApi } from "@/components/ui/carousel"
 
 import type { ProductImage } from "../../../types/product-image.types"
-import { ProductImageThumbnails } from "./product-image-thumbnails"
-import { ProductMainImageCarousel } from "./product-main-image-carousel"
+import { ProductMediaThumbnails } from "./product-media-thumbnails"
+import { ProductMainMediaCarousel } from "./product-main-media-carousel"
 
-interface ProductImageGalleryProps {
+interface ProductMediaGalleryProps {
   name: string
   images?: ProductImage[]
 }
 
-export function ProductImageGallery({
+export function ProductMediaGallery({
   name,
   images = [],
-}: ProductImageGalleryProps) {
+}: ProductMediaGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [mainApi, setMainApi] = useState<CarouselApi>()
   const [thumbnailApi, setThumbnailApi] = useState<CarouselApi>()
@@ -57,7 +57,7 @@ export function ProductImageGallery({
 
   return (
     <div className="w-full space-y-4">
-      <ProductMainImageCarousel
+      <ProductMainMediaCarousel
         name={name}
         images={images}
         activeIndex={activeIndex}
@@ -66,7 +66,7 @@ export function ProductImageGallery({
       />
 
       {images.length > 1 && (
-        <ProductImageThumbnails
+        <ProductMediaThumbnails
           name={name}
           images={images}
           activeIndex={activeIndex}

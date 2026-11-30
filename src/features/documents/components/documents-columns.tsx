@@ -125,7 +125,12 @@ export const documentColumns = helper.columns([
       const document = row.original
       return (
         <div className="flex items-center justify-end gap-1">
-          <Button asChild size="sm" variant="outline" title="Open order details">
+          <Button
+            asChild
+            size="sm"
+            variant="outline"
+            title="Open order details"
+          >
             <Link href={`/dashboard/orders/${document.order.id}`}>
               <ExternalLink className="size-4" />
               Order
@@ -133,7 +138,12 @@ export const documentColumns = helper.columns([
           </Button>
           {document.status === "GENERATED" && (
             <>
-              <Button asChild size="sm" variant="outline" title="Preview document">
+              <Button
+                asChild
+                size="sm"
+                variant="outline"
+                title="Preview document"
+              >
                 <a
                   href={documentActionUrl(document.id, "preview")}
                   target="_blank"
@@ -142,7 +152,12 @@ export const documentColumns = helper.columns([
                   Preview
                 </a>
               </Button>
-              <Button asChild size="icon-sm" variant="ghost" title="Download document">
+              <Button
+                asChild
+                size="icon-sm"
+                variant="ghost"
+                title="Download document"
+              >
                 <a href={documentActionUrl(document.id, "download")}>
                   <Download className="size-4" />
                 </a>

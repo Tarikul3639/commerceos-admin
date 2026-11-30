@@ -1,24 +1,24 @@
-"use client";
+"use client"
 
-import { Download, FileText, Loader2 } from "lucide-react";
-import { toast } from "sonner";
+import { Download, FileText, Loader2 } from "lucide-react"
+import { toast } from "sonner"
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/components/ui/card"
 import {
   useGenerateOrderDocumentMutation,
   useGetOrderDocumentsQuery,
-} from "@/features/documents/api/documents.api";
+} from "@/features/documents/api/documents.api"
 
 function documentUrl(documentId: string, action: "preview" | "download") {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "";
-  return `${baseUrl}/documents/${documentId}/${action}`;
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? ""
+  return `${baseUrl}/documents/${documentId}/${action}`
 }
 
 // Keeps return-slip generation beside the return record it describes.
@@ -27,17 +27,16 @@ export function ReturnDocument({
   returnId,
   canUpdate,
 }: {
-  orderId: string;
-  returnId: string;
-  canUpdate: boolean;
+  orderId: string
+  returnId: string
+  canUpdate: boolean
 }) {
-  const { data: documents = [], isLoading } =
-    useGetOrderDocumentsQuery(orderId);
+  const { data: documents = [], isLoading } = useGetOrderDocumentsQuery(orderId)
   const [generateDocument, { isLoading: isGenerating }] =
-    useGenerateOrderDocumentMutation();
+    useGenerateOrderDocumentMutation()
   const document = documents.find(
     (item) => item.type === "RETURN_SLIP" && item.status === "GENERATED"
-  );
+  )
 
   const generate = async () => {
     try {
@@ -45,12 +44,12 @@ export function ReturnDocument({
         orderId,
         orderReturnId: returnId,
         type: "RETURN_SLIP",
-      }).unwrap();
-      toast.success("Return slip generated successfully.");
+      }).unwrap()
+      toast.success("Return slip generated successfully.")
     } catch {
-      toast.error("Unable to generate the return slip.");
+      toast.error("Unable to generate the return slip.")
     }
-  };
+  }
 
   return (
     <Card>
@@ -117,7 +116,9 @@ export function ReturnDocument({
               variant={document ? "outline" : "default"}
               disabled={isGenerating}
               onClick={() => void generate()}
-              title={document ? "Regenerate return slip" : "Generate return slip"}
+              title={
+                document ? "Regenerate return slip" : "Generate return slip"
+              }
             >
               {isGenerating && <Loader2 className="size-4 animate-spin" />}
               {document ? "Regenerate" : "Generate"}
@@ -126,5 +127,5 @@ export function ReturnDocument({
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }

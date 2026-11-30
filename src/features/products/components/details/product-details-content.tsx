@@ -14,7 +14,7 @@ import { Badge } from "@/components/ui/badge"
 
 import { useGetProductDetailsQuery } from "../../api/product.api"
 import { GlobalBenefits } from "./global-benefits"
-import { ProductImageGallery } from "./gallery/product-image-gallery"
+import { ProductMediaGallery } from "./gallery/product-media-gallery"
 import { ProductSummary } from "./summary/product-summary"
 import { ProductDescription } from "./product-description"
 
@@ -93,7 +93,7 @@ export function ProductDetailsContent({
       <div className="grid min-w-0 gap-8 md:grid-cols-2">
         <div className="min-w-0 md:flex md:justify-center">
           <div className="w-full md:max-w-lg">
-            <ProductImageGallery name={product.name} images={product.images} />
+            <ProductMediaGallery name={product.name} images={product.images} />
           </div>
         </div>
 

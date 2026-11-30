@@ -9,6 +9,7 @@ import { getErrorMessage } from "@/lib/utils/error"
 import { usePermission } from "@/hooks/use-permission"
 import { useCreateBannerMutation } from "../../api/banners.api"
 import type { BannerFormValues } from "../../schemas/banner.schema"
+import { BannerMediaType } from "../../types/banners.types"
 import { BannerForm } from "../shared/banner-form"
 
 export function CreateBannerContent() {
@@ -20,13 +21,30 @@ export function CreateBannerContent() {
   const handleSubmit = async (values: BannerFormValues) => {
     if (!canCreate) return
 
+    const media =
+      values.mediaType === BannerMediaType.IMAGE
+        ? {
+            imageUrl: values.imageUrl,
+            imagePublicId: values.imagePublicId,
+            mobileImageUrl: values.mobileImageUrl || null,
+            mobileImagePublicId: values.mobileImagePublicId || null,
+            videoUrl: null,
+            videoPublicId: null,
+          }
+        : {
+            imageUrl: null,
+            imagePublicId: null,
+            mobileImageUrl: null,
+            mobileImagePublicId: null,
+            videoUrl: values.videoUrl,
+            videoPublicId: values.videoPublicId || null,
+          }
+
     try {
       const banner = await createBanner({
         title: values.title || undefined,
-        imageUrl: values.imageUrl,
-        imagePublicId: values.imagePublicId,
-        mobileImageUrl: values.mobileImageUrl || null,
-        mobileImagePublicId: values.mobileImagePublicId || null,
+        mediaType: values.mediaType,
+        ...media,
         type: values.type,
         position: values.position,
         link: values.link.trim() || undefined,

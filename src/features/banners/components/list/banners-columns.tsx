@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { createColumnHelper } from "@tanstack/react-table"
-import { Info, MoreHorizontal, SquarePen, Trash2 } from "lucide-react"
+import { Info, MoreHorizontal, SquarePen, Trash2, Video } from "lucide-react"
 import { toast } from "sonner"
 import type { DataTableFeatures } from "@/components/data-table"
 import { ConfirmDialog } from "@/components/dialogs/confirm-dialog"
@@ -22,20 +22,29 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useDeleteBannerMutation } from "../../api/banners.api"
-import { getBannerPositionLabel, type Banner } from "../../types/banners.types"
+import {
+  BannerMediaType,
+  getBannerPositionLabel,
+  type Banner,
+} from "../../types/banners.types"
 
 const helper = createColumnHelper<DataTableFeatures, Banner>()
 
 export const columns = helper.columns([
-  helper.accessor("imageUrl", {
-    header: "Image",
-    cell: ({ row }) => (
-      <AppImage
-        name={row.original.title ?? "Banner"}
-        image={row.original.imageUrl}
-        className="h-12 w-20 rounded-md after:inset-0 after:rounded-md"
-      />
-    ),
+  helper.accessor("mediaType", {
+    header: "Media",
+    cell: ({ row }) =>
+      row.original.mediaType === BannerMediaType.VIDEO ? (
+        <div className="flex h-12 w-20 items-center justify-center rounded-md bg-muted text-muted-foreground">
+          <Video className="size-5" />
+        </div>
+      ) : (
+        <AppImage
+          name={row.original.title ?? "Banner"}
+          image={row.original.imageUrl}
+          className="h-12 w-20 rounded-md after:inset-0 after:rounded-md"
+        />
+      ),
   }),
   helper.accessor("title", {
     header: "Title",
@@ -160,7 +169,7 @@ function BannerActions({ banner }: { banner: Banner }) {
           description={
             <>
               Delete <strong>{banner.title || "this banner"}</strong>? Its
-              Cloudinary images will also be deleted.
+              Uploaded banner media will also be deleted.
             </>
           }
           confirmLabel={isDeleting ? "Deleting..." : "Delete"}

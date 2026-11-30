@@ -25,11 +25,49 @@ import type { MessageChannel, MessageStatus } from "../types/message.types"
 import { messageColumns } from "./messages-columns"
 
 const channelStatuses: Record<MessageChannel, MessageStatus[]> = {
-  EMAIL: ["PENDING", "QUEUED", "PROCESSING", "SENT", "DELIVERED", "RETRYING", "FAILED", "CANCELLED"],
-  WHATSAPP: ["PENDING", "QUEUED", "PROCESSING", "ACCEPTED", "SENT", "DELIVERED", "READ", "RETRYING", "FAILED", "CANCELLED"],
+  EMAIL: [
+    "PENDING",
+    "QUEUED",
+    "PROCESSING",
+    "SENT",
+    "DELIVERED",
+    "RETRYING",
+    "FAILED",
+    "CANCELLED",
+  ],
+  WHATSAPP: [
+    "PENDING",
+    "QUEUED",
+    "PROCESSING",
+    "ACCEPTED",
+    "SENT",
+    "DELIVERED",
+    "READ",
+    "RETRYING",
+    "FAILED",
+    "CANCELLED",
+  ],
   SYSTEM: ["ACCEPTED", "READ"],
-  SMS: ["PENDING", "QUEUED", "PROCESSING", "SENT", "DELIVERED", "RETRYING", "FAILED", "CANCELLED"],
-  TELEGRAM: ["PENDING", "QUEUED", "PROCESSING", "SENT", "DELIVERED", "RETRYING", "FAILED", "CANCELLED"],
+  SMS: [
+    "PENDING",
+    "QUEUED",
+    "PROCESSING",
+    "SENT",
+    "DELIVERED",
+    "RETRYING",
+    "FAILED",
+    "CANCELLED",
+  ],
+  TELEGRAM: [
+    "PENDING",
+    "QUEUED",
+    "PROCESSING",
+    "SENT",
+    "DELIVERED",
+    "RETRYING",
+    "FAILED",
+    "CANCELLED",
+  ],
 }
 
 const statusLabels: Record<MessageStatus, string> = {
@@ -157,7 +195,10 @@ export function MessagesContent() {
                 resetPage()
               }}
             >
-              <SelectTrigger className="w-full sm:w-[145px]" aria-label="Filter by channel">
+              <SelectTrigger
+                className="w-full sm:w-[145px]"
+                aria-label="Filter by channel"
+              >
                 <SelectValue placeholder="Channel" />
               </SelectTrigger>
               <SelectContent>
@@ -176,13 +217,18 @@ export function MessagesContent() {
                 resetPage()
               }}
             >
-              <SelectTrigger className="w-full sm:w-[145px]" aria-label="Filter by status">
+              <SelectTrigger
+                className="w-full sm:w-[145px]"
+                aria-label="Filter by status"
+              >
                 <SelectValue placeholder="Status" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="ALL">All statuses</SelectItem>
                 {availableStatuses.map((item) => (
-                  <SelectItem key={item} value={item}>{statusLabels[item]}</SelectItem>
+                  <SelectItem key={item} value={item}>
+                    {statusLabels[item]}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>

@@ -1,11 +1,7 @@
 import type { PaginatedResponse } from "@/types/pagination"
 
 export type MessageChannel =
-  | "SYSTEM"
-  | "EMAIL"
-  | "WHATSAPP"
-  | "SMS"
-  | "TELEGRAM"
+  "SYSTEM" | "EMAIL" | "WHATSAPP" | "SMS" | "TELEGRAM"
 export type MessageStatus =
   | "PENDING"
   | "QUEUED"

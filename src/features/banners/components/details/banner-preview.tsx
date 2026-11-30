@@ -11,62 +11,89 @@ import {
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 
+import { BannerMediaType, type Banner } from "../../types/banners.types"
+
 interface BannerPreviewProps {
-  title: string | null
-  imageUrl: string
-  mobileImageUrl: string | null
+  banner: Pick<
+    Banner,
+    "title" | "mediaType" | "imageUrl" | "mobileImageUrl" | "videoUrl"
+  >
 }
 
-/** Shows the desktop and mobile creative independently for quick review. */
-export function BannerPreview({
-  title,
-  imageUrl,
-  mobileImageUrl,
-}: BannerPreviewProps) {
+/** Shows the configured image or video creative in the banner details view. */
+export function BannerPreview({ banner }: BannerPreviewProps) {
+  const { title, mediaType, imageUrl, mobileImageUrl, videoUrl } = banner
+
   return (
     <Card className="gap-0 overflow-hidden py-0">
       <div className="border-b px-5 py-4">
         <h2 className="text-sm font-semibold">Banner preview</h2>
         <p className="text-xs text-muted-foreground">
-          Responsive creative used by desktop and phone visitors.
+          Media currently served to storefront visitors.
         </p>
       </div>
-
-      <div className="grid gap-5 p-4 sm:p-5">
-        <PreviewItem
-          label="Desktop image"
-          imageUrl={imageUrl}
-          title={title}
-          icon={<Monitor className="size-4" />}
-          aspectClass="aspect-16/11 sm:aspect-2/1 lg:aspect-32/9"
-        />
-        <PreviewItem
-          label="Mobile image"
-          imageUrl={mobileImageUrl || imageUrl}
-          title={title}
-          icon={<Smartphone className="size-4" />}
-          aspectClass="aspect-16/11"
-          fallback={!mobileImageUrl}
-        />
-      </div>
+      {mediaType === BannerMediaType.VIDEO ? (
+        <div className="p-4 sm:p-5">
+          {videoUrl ? (
+            <VideoPreview url={videoUrl} />
+          ) : (
+            <EmptyPreview label="No video configured" />
+          )}
+        </div>
+      ) : (
+        <div className="grid gap-5 p-4 sm:p-5">
+          <ImagePreview
+            label="Desktop image"
+            url={imageUrl}
+            title={title}
+            icon={<Monitor className="size-4" />}
+          />
+          <ImagePreview
+            label="Mobile image"
+            url={mobileImageUrl || imageUrl}
+            title={title}
+            icon={<Smartphone className="size-4" />}
+            fallback={!mobileImageUrl}
+          />
+        </div>
+      )}
     </Card>
   )
 }
 
-/** Renders one responsive image preview and its original-image link. */
-function PreviewItem({
+function VideoPreview({ url }: { url: string }) {
+  const embedUrl = getYouTubeEmbedUrl(url)
+  return embedUrl ? (
+    <div className="aspect-video overflow-hidden bg-black">
+      <iframe
+        src={embedUrl}
+        title="Banner YouTube preview"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+        className="size-full"
+      />
+    </div>
+  ) : (
+    <video
+      src={url}
+      controls
+      playsInline
+      className="aspect-video w-full bg-black"
+    />
+  )
+}
+
+function ImagePreview({
   label,
-  imageUrl,
+  url,
   title,
   icon,
-  aspectClass,
   fallback = false,
 }: {
   label: string
-  imageUrl: string
+  url: string | null
   title: string | null
   icon: React.ReactNode
-  aspectClass: string
   fallback?: boolean
 }) {
   return (
@@ -80,16 +107,13 @@ function PreviewItem({
           </span>
         )}
       </div>
-      {imageUrl ? (
-        <div
-          className={`relative overflow-hidden rounded-lg border bg-muted ${aspectClass}`}
-        >
+      {url ? (
+        <div className="relative aspect-video overflow-hidden rounded-lg border bg-muted">
           <Image
-            src={imageUrl}
+            src={url}
             alt={`${title || "Banner"} ${label.toLowerCase()} preview`}
             fill
             unoptimized
-            priority
             className="object-cover"
           />
           <Button
@@ -99,19 +123,43 @@ function PreviewItem({
             className="absolute right-2 bottom-2 size-8"
             aria-label={`Open ${label.toLowerCase()}`}
           >
-            <a href={imageUrl} target="_blank" rel="noreferrer">
+            <a href={url} target="_blank" rel="noreferrer">
               <ExternalLink className="size-4" />
             </a>
           </Button>
         </div>
       ) : (
-        <div
-          className={`flex items-center justify-center rounded-lg border border-dashed bg-muted/30 text-sm text-muted-foreground ${aspectClass}`}
-        >
-          <ImageIcon className="mr-2 size-5" />
-          No image uploaded
-        </div>
+        <EmptyPreview label="No image uploaded" />
       )}
     </div>
   )
+}
+
+function EmptyPreview({ label }: { label: string }) {
+  return (
+    <div className="flex aspect-video items-center justify-center rounded-lg border border-dashed bg-muted/30 text-sm text-muted-foreground">
+      <ImageIcon className="mr-2 size-5" />
+      {label}
+    </div>
+  )
+}
+
+function getYouTubeEmbedUrl(url: string): string | null {
+  try {
+    const parsed = new URL(url)
+    let id: string | null = null
+    if (parsed.hostname === "youtu.be") id = parsed.pathname.slice(1)
+    else if (
+      ["youtube.com", "www.youtube.com", "m.youtube.com"].includes(
+        parsed.hostname
+      )
+    ) {
+      if (parsed.pathname === "/watch") id = parsed.searchParams.get("v")
+      else if (/^\/(embed|shorts|live)\//.test(parsed.pathname))
+        id = parsed.pathname.split("/")[2]
+    }
+    return id ? `https://www.youtube-nocookie.com/embed/${id}` : null
+  } catch {
+    return null
+  }
 }

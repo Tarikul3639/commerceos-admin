@@ -1,5 +1,10 @@
 import type { PaginatedResponse } from "@/types/pagination"
 
+export enum BannerMediaType {
+  IMAGE = "IMAGE",
+  VIDEO = "VIDEO",
+}
+
 export enum BannerType {
   PROMOTION = "PROMOTION",
   OFFER = "OFFER",
@@ -53,10 +58,13 @@ export type BannerActor = {
 export type Banner = {
   id: string
   title: string | null
-  imageUrl: string
-  imagePublicId: string
+  mediaType: BannerMediaType
+  imageUrl: string | null
+  imagePublicId: string | null
   mobileImageUrl: string | null
   mobileImagePublicId: string | null
+  videoUrl: string | null
+  videoPublicId: string | null
   type: BannerType
   position: BannerPosition
   link: string | null
@@ -77,10 +85,13 @@ export type BannersResponse = PaginatedResponse<Banner>
 
 export type CreateBanner = {
   title?: string
-  imageUrl: string
-  imagePublicId: string
+  mediaType: BannerMediaType
+  imageUrl?: string | null
+  imagePublicId?: string | null
   mobileImageUrl?: string | null
   mobileImagePublicId?: string | null
+  videoUrl?: string | null
+  videoPublicId?: string | null
   type: BannerType
   position: BannerPosition
   link?: string
@@ -93,10 +104,13 @@ export type CreateBanner = {
 
 export type UpdateBanner = {
   title?: string | null
-  imageUrl?: string
-  imagePublicId?: string
+  mediaType?: BannerMediaType
+  imageUrl?: string | null
+  imagePublicId?: string | null
   mobileImageUrl?: string | null
   mobileImagePublicId?: string | null
+  videoUrl?: string | null
+  videoPublicId?: string | null
   type?: BannerType
   position?: BannerPosition
   link?: string | null

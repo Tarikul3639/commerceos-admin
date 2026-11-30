@@ -29,21 +29,15 @@ export function DocumentsContent() {
     return () => clearTimeout(timeout)
   }, [search])
 
-  const {
-    data,
-    isLoading,
-    isFetching,
-    isError,
-    error,
-    refetch,
-  } = useGetDocumentsQuery(
-    {
-      page: pagination.pageIndex + 1,
-      limit: pagination.pageSize,
-      search: debouncedSearch || undefined,
-    },
-    { skip: !canRead }
-  )
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetDocumentsQuery(
+      {
+        page: pagination.pageIndex + 1,
+        limit: pagination.pageSize,
+        search: debouncedSearch || undefined,
+      },
+      { skip: !canRead }
+    )
 
   return (
     <PageContainer

@@ -14,7 +14,11 @@ import {
 } from "@/components/ui/card"
 import { FieldError, FieldGroup } from "@/components/ui/field"
 
-import { BannerPosition, BannerType } from "../../types/banners.types"
+import {
+  BannerMediaType,
+  BannerPosition,
+  BannerType,
+} from "../../types/banners.types"
 import {
   bannerSchema,
   type BannerFormValues,
@@ -35,7 +39,6 @@ interface BannerFormProps {
   isLoading?: boolean
 }
 
-/** Convert API timestamps into values accepted by datetime-local inputs. */
 function toDateTimeInput(value: string | null | undefined) {
   if (!value) return ""
   const date = new Date(value)
@@ -44,7 +47,28 @@ function toDateTimeInput(value: string | null | undefined) {
     .slice(0, 16)
 }
 
-/** Shared create/update form for desktop and optional mobile banner media. */
+function getDefaultValues(banner?: Banner): BannerFormValues {
+  return {
+    title: banner?.title ?? "",
+    mediaType: banner?.mediaType ?? BannerMediaType.IMAGE,
+    imageUrl: banner?.imageUrl ?? "",
+    imagePublicId: banner?.imagePublicId ?? "",
+    mobileImageUrl: banner?.mobileImageUrl ?? "",
+    mobileImagePublicId: banner?.mobileImagePublicId ?? "",
+    videoUrl: banner?.videoUrl ?? "",
+    videoPublicId: banner?.videoPublicId ?? "",
+    type: banner?.type ?? BannerType.PROMOTION,
+    position: banner?.position ?? BannerPosition.HOME_TOP,
+    link: banner?.link ?? "",
+    openInNewTab: banner?.openInNewTab ?? false,
+    sortOrder: String(banner?.sortOrder ?? 0),
+    isActive: banner?.isActive ?? true,
+    startAt: toDateTimeInput(banner?.startAt),
+    endAt: toDateTimeInput(banner?.endAt),
+  }
+}
+
+/** Shared create/update form for image and video banner media. */
 export function BannerForm({
   banner,
   onSubmit,
@@ -55,42 +79,18 @@ export function BannerForm({
   const [isMediaUploading, setIsMediaUploading] = useState(false)
   const form = useForm<BannerFormValues>({
     resolver: zodResolver(bannerSchema),
-    defaultValues: {
-      title: banner?.title ?? "",
-      imageUrl: banner?.imageUrl ?? "",
-      imagePublicId: banner?.imagePublicId ?? "",
-      mobileImageUrl: banner?.mobileImageUrl ?? "",
-      mobileImagePublicId: banner?.mobileImagePublicId ?? "",
-      type: banner?.type ?? BannerType.PROMOTION,
-      position: banner?.position ?? BannerPosition.HOME_TOP,
-      link: banner?.link ?? "",
-      openInNewTab: banner?.openInNewTab ?? false,
-      sortOrder: String(banner?.sortOrder ?? 0),
-      isActive: banner?.isActive ?? true,
-      startAt: toDateTimeInput(banner?.startAt),
-      endAt: toDateTimeInput(banner?.endAt),
-    },
+    defaultValues: getDefaultValues(banner),
   })
 
   const { isDirty } = form.formState
-  const desktopImageUrl = useWatch({ control: form.control, name: "imageUrl" })
+  const mediaType = useWatch({ control: form.control, name: "mediaType" })
+  const imageUrl = useWatch({ control: form.control, name: "imageUrl" })
+  const videoUrl = useWatch({ control: form.control, name: "videoUrl" })
+  const mediaReady =
+    mediaType === BannerMediaType.IMAGE ? Boolean(imageUrl) : Boolean(videoUrl)
 
   useEffect(() => {
-    form.reset({
-      title: banner?.title ?? "",
-      imageUrl: banner?.imageUrl ?? "",
-      imagePublicId: banner?.imagePublicId ?? "",
-      mobileImageUrl: banner?.mobileImageUrl ?? "",
-      mobileImagePublicId: banner?.mobileImagePublicId ?? "",
-      type: banner?.type ?? BannerType.PROMOTION,
-      position: banner?.position ?? BannerPosition.HOME_TOP,
-      link: banner?.link ?? "",
-      openInNewTab: banner?.openInNewTab ?? false,
-      sortOrder: String(banner?.sortOrder ?? 0),
-      isActive: banner?.isActive ?? true,
-      startAt: toDateTimeInput(banner?.startAt),
-      endAt: toDateTimeInput(banner?.endAt),
-    })
+    form.reset(getDefaultValues(banner))
   }, [banner, form])
 
   return (
@@ -100,10 +100,9 @@ export function BannerForm({
     >
       <Card>
         <CardHeader>
-          <CardTitle>Banner Images</CardTitle>
+          <CardTitle>Banner Media</CardTitle>
           <CardDescription>
-            Upload one desktop image and an optional phone image. The storefront
-            switches images by screen size.
+            Choose an image, a YouTube video link, or upload a video file.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -111,11 +110,12 @@ export function BannerForm({
             form={form}
             onUploadingChange={setIsMediaUploading}
           />
-          {form.formState.errors.imageUrl?.message && (
-            <FieldError className="mt-3">
-              {form.formState.errors.imageUrl.message}
-            </FieldError>
-          )}
+          {mediaType === BannerMediaType.IMAGE &&
+            form.formState.errors.imageUrl?.message && (
+              <FieldError className="mt-3">
+                {form.formState.errors.imageUrl.message}
+              </FieldError>
+            )}
         </CardContent>
       </Card>
 
@@ -151,7 +151,7 @@ export function BannerForm({
           disabled={
             isLoading ||
             isMediaUploading ||
-            !desktopImageUrl ||
+            !mediaReady ||
             (Boolean(banner) && !isDirty)
           }
         >

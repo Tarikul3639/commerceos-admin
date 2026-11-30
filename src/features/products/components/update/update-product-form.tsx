@@ -14,7 +14,7 @@ import type { useGetProductDetailsQuery } from "../../api/product.api"
 import { ProductBasicInfo } from "../form/product-basic-info"
 import { ProductDiscountForm } from "../form/product-discount-form"
 import type { ProductDiscountValues } from "../form/product-discount-form"
-import { ProductImages } from "../form/product-images"
+import { ProductMediaManager } from "../form/product-media-manager"
 import { ProductOptions } from "../form/product-options"
 import { ProductVariants } from "../form/product-variants"
 import { getErrorMessage } from "@/lib/utils/error"
@@ -132,7 +132,7 @@ export function UpdateProductForm({
         </TabsTrigger>
         <TabsTrigger value="images">
           <ImageIcon />
-          Images
+          Media
         </TabsTrigger>
         <TabsTrigger value="options">
           <SlidersHorizontal />
@@ -183,7 +183,7 @@ export function UpdateProductForm({
       </TabsContent>
 
       <TabsContent value="images" className="mt-0">
-        <ProductImages productId={product.id} />
+        <ProductMediaManager productId={product.id} />
       </TabsContent>
 
       <TabsContent value="options" className="mt-0">

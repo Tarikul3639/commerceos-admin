@@ -150,7 +150,9 @@ export function MessagingTemplatesSection({
                   className="grid gap-3 py-4 lg:grid-cols-[minmax(0,1fr)_repeat(5,88px)] lg:items-center"
                 >
                   <div className="min-w-0">
-                    <p className="break-all text-sm font-medium">{group.name}</p>
+                    <p className="text-sm font-medium break-all">
+                      {group.name}
+                    </p>
                     <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                       {group.description}
                     </p>

@@ -14,6 +14,7 @@ import {
   useUpdateBannerMutation,
 } from "../../api/banners.api"
 import type { BannerFormValues } from "../../schemas/banner.schema"
+import { BannerMediaType } from "../../types/banners.types"
 import { BannerForm } from "../shared/banner-form"
 
 export function UpdateBannerContent() {
@@ -34,15 +35,32 @@ export function UpdateBannerContent() {
   const handleSubmit = async (values: BannerFormValues) => {
     if (!canUpdate || !banner) return
 
+    const media =
+      values.mediaType === BannerMediaType.IMAGE
+        ? {
+            imageUrl: values.imageUrl,
+            imagePublicId: values.imagePublicId,
+            mobileImageUrl: values.mobileImageUrl || null,
+            mobileImagePublicId: values.mobileImagePublicId || null,
+            videoUrl: null,
+            videoPublicId: null,
+          }
+        : {
+            imageUrl: null,
+            imagePublicId: null,
+            mobileImageUrl: null,
+            mobileImagePublicId: null,
+            videoUrl: values.videoUrl,
+            videoPublicId: values.videoPublicId || null,
+          }
+
     try {
       await updateBanner({
         id: banner.id,
         data: {
           title: values.title || null,
-          imageUrl: values.imageUrl,
-          imagePublicId: values.imagePublicId,
-          mobileImageUrl: values.mobileImageUrl || null,
-          mobileImagePublicId: values.mobileImagePublicId || null,
+          mediaType: values.mediaType,
+          ...media,
           type: values.type,
           position: values.position,
           link: values.link.trim() || null,
