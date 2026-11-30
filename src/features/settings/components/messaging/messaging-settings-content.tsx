@@ -54,18 +54,29 @@ export function MessagingSettingsContent() {
     refetch: refetchRoutes,
   } = useGetMessagingEventRoutesQuery(undefined, { skip: !canRead })
 
-  const [updateSettings, { isLoading: savingChannel }] = useUpdateMessagingSettingsMutation()
-  const [updateRoute, { isLoading: savingRoute }] = useUpdateMessagingEventRouteMutation()
-  async function toggleChannel(key: keyof MessagingChannelSettings, enabled: boolean) {
+  const [updateSettings, { isLoading: savingChannel }] =
+    useUpdateMessagingSettingsMutation()
+  const [updateRoute, { isLoading: savingRoute }] =
+    useUpdateMessagingEventRouteMutation()
+  async function toggleChannel(
+    key: keyof MessagingChannelSettings,
+    enabled: boolean
+  ) {
     try {
       await updateSettings({ [key]: enabled }).unwrap()
       toast.success("Messaging channel setting saved")
     } catch (error) {
-      toast.error(getErrorMessage(error) || "Unable to update messaging channel")
+      toast.error(
+        getErrorMessage(error) || "Unable to update messaging channel"
+      )
     }
   }
 
-  async function toggleRoute(eventKey: string, channel: CustomerDeliveryChannel, enabled: boolean) {
+  async function toggleRoute(
+    eventKey: string,
+    channel: CustomerDeliveryChannel,
+    enabled: boolean
+  ) {
     const route = routes.find((item) => item.eventKey === eventKey)
     if (!route) return
     const channels = enabled
@@ -75,7 +86,9 @@ export function MessagingSettingsContent() {
       await updateRoute({ eventKey, channels }).unwrap()
       toast.success("Notification routing saved")
     } catch (error) {
-      toast.error(getErrorMessage(error) || "Unable to update notification routing")
+      toast.error(
+        getErrorMessage(error) || "Unable to update notification routing"
+      )
     }
   }
 
@@ -121,15 +134,25 @@ export function MessagingSettingsContent() {
           error={routesError}
           isSaving={savingRoute}
           canUpdate={canUpdate}
-          globallyEnabled={settings ? { email: settings.email, whatsapp: settings.whatsapp } : undefined}
-          onToggle={(eventKey, channel, enabled) => void toggleRoute(eventKey, channel, enabled)}
+          globallyEnabled={
+            settings
+              ? { email: settings.email, whatsapp: settings.whatsapp }
+              : undefined
+          }
+          onToggle={(eventKey, channel, enabled) =>
+            void toggleRoute(eventKey, channel, enabled)
+          }
           onRetry={() => void refetchRoutes()}
         />
 
         <Alert>
           <AlertTitle>Provider credentials and channel availability</AlertTitle>
           <AlertDescription className="text-xs leading-relaxed">
-            SMTP and Meta WhatsApp credentials remain environment-managed secrets. SMS and Telegram providers are not implemented, and customer in-app inbox delivery is not supported yet. Only channels with an active event template and configured provider mapping can be selected.
+            SMTP and Meta WhatsApp credentials remain environment-managed
+            secrets. SMS and Telegram providers are not implemented, and
+            customer in-app inbox delivery is not supported yet. Only channels
+            with an active event template and configured provider mapping can be
+            selected.
           </AlertDescription>
         </Alert>
       </div>

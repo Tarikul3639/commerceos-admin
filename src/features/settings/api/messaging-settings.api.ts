@@ -12,7 +12,10 @@ export const messagingSettingsApi = baseApi.injectEndpoints({
       query: () => "/messaging/settings",
       providesTags: ["MessagingSettings"],
     }),
-    updateMessagingSettings: builder.mutation<MessagingChannelSettings, UpdateMessagingChannelSettings>({
+    updateMessagingSettings: builder.mutation<
+      MessagingChannelSettings,
+      UpdateMessagingChannelSettings
+    >({
       query: (body) => ({ url: "/messaging/settings", method: "PATCH", body }),
       invalidatesTags: ["MessagingSettings"],
     }),
@@ -20,7 +23,10 @@ export const messagingSettingsApi = baseApi.injectEndpoints({
       query: () => "/messaging/settings/events",
       providesTags: ["MessagingSettings"],
     }),
-    updateMessagingEventRoute: builder.mutation<MessagingEventRoute, UpdateMessagingEventRoute>({
+    updateMessagingEventRoute: builder.mutation<
+      MessagingEventRoute,
+      UpdateMessagingEventRoute
+    >({
       query: ({ eventKey, channels }) => ({
         url: "/messaging/settings/events/" + encodeURIComponent(eventKey),
         method: "PATCH",
