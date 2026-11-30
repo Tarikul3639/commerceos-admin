@@ -171,9 +171,16 @@ export function MessageDetailsSheet({
                     </div>
                   )}
                   {data.lastError && (
-                    <div className="flex gap-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm">
-                      <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
-                      <span>{data.lastError}</span>
+                    <div className="space-y-1 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm">
+                      <div className="flex items-center gap-2 font-medium">
+                        <AlertCircle className="size-4 shrink-0 text-destructive" />
+                        {data.status === "CANCELLED"
+                          ? "Why wasn't this message sent?"
+                          : "Latest delivery error"}
+                      </div>
+                      <p className="pl-6 text-muted-foreground">
+                        {data.lastError}
+                      </p>
                     </div>
                   )}
                 </section>

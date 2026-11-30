@@ -120,7 +120,15 @@ export function MessagingEventRoutes({
                       >
                         <Icon className="size-3.5 text-muted-foreground" />
                         <span>{isEmail ? "Email" : "WhatsApp"}</span>
-                        {!isEmail && !providerReady ? (
+                        {!globallyAvailable ? (
+                          <Badge
+                            variant="secondary"
+                            className="text-[10px]"
+                            title="This channel is disabled in Delivery Channels settings."
+                          >
+                            Disabled globally
+                          </Badge>
+                        ) : !providerReady ? (
                           <Badge
                             variant="secondary"
                             className="text-[10px]"

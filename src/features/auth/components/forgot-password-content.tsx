@@ -44,7 +44,8 @@ export function ForgotPasswordContent() {
         "Password reset link sent! Please check your email for further instructions."
       )
     } catch (error) {
-      // Handle error (e.g., show error message)
+      const message = getErrorMessage(error)
+      toast.error(message)
       console.error("Forgot password request failed:", error)
     }
   }
