@@ -20,6 +20,7 @@ import {
   Users,
   Settings2,
   Clock,
+  Bot,
 } from "lucide-react"
 
 import { Permission } from "@/config/permissions.config"
@@ -32,7 +33,6 @@ export interface NavigationItem {
   badgeKey?: string
   children?: NavigationItem[]
 }
-
 export interface NavigationGroup {
   title: string
   items: NavigationItem[]
@@ -342,6 +342,12 @@ export const navigation: NavigationGroup[] = [
           {
             title: "Messaging",
             href: "/dashboard/settings/messaging",
+            permission: Permission.SETTING_READ,
+          },
+          {
+            title: "AI",
+            href: "/dashboard/settings/ai",
+            icon: Bot,
             permission: Permission.SETTING_READ,
           },
           {
