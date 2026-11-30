@@ -1,6 +1,5 @@
 import { baseApi } from "@/lib/api/base-api"
 import type {
-  StockReservation,
   StockReservationQuery,
   StockReservationsResponse,
 } from "../types/stock-reservation.types"
