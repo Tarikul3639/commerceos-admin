@@ -1,8 +1,9 @@
 import { baseApi } from "@/lib/api/base-api"
 import type {
   MessagingChannelSettings,
-  MessagingTemplate,
+  MessagingEventRoute,
   UpdateMessagingChannelSettings,
+  UpdateMessagingEventRoute,
 } from "../types/messaging-settings.types"
 
 export const messagingSettingsApi = baseApi.injectEndpoints({
@@ -11,31 +12,21 @@ export const messagingSettingsApi = baseApi.injectEndpoints({
       query: () => "/messaging/settings",
       providesTags: ["MessagingSettings"],
     }),
-    updateMessagingSettings: builder.mutation<
-      MessagingChannelSettings,
-      UpdateMessagingChannelSettings
-    >({
-      query: (body) => ({
-        url: "/messaging/settings",
-        method: "PATCH",
-        body,
-      }),
+    updateMessagingSettings: builder.mutation<MessagingChannelSettings, UpdateMessagingChannelSettings>({
+      query: (body) => ({ url: "/messaging/settings", method: "PATCH", body }),
       invalidatesTags: ["MessagingSettings"],
     }),
-    getMessagingTemplates: builder.query<MessagingTemplate[], void>({
-      query: () => "/messaging/templates",
-      providesTags: ["MessagingTemplates"],
+    getMessagingEventRoutes: builder.query<MessagingEventRoute[], void>({
+      query: () => "/messaging/settings/events",
+      providesTags: ["MessagingSettings"],
     }),
-    updateMessagingTemplate: builder.mutation<
-      MessagingTemplate,
-      { key: string; enabled: boolean }
-    >({
-      query: ({ key, enabled }) => ({
-        url: `/messaging/templates/${encodeURIComponent(key)}`,
+    updateMessagingEventRoute: builder.mutation<MessagingEventRoute, UpdateMessagingEventRoute>({
+      query: ({ eventKey, channels }) => ({
+        url: "/messaging/settings/events/" + encodeURIComponent(eventKey),
         method: "PATCH",
-        body: { enabled },
+        body: { channels },
       }),
-      invalidatesTags: ["MessagingTemplates"],
+      invalidatesTags: ["MessagingSettings"],
     }),
   }),
 })
@@ -43,6 +34,6 @@ export const messagingSettingsApi = baseApi.injectEndpoints({
 export const {
   useGetMessagingSettingsQuery,
   useUpdateMessagingSettingsMutation,
-  useGetMessagingTemplatesQuery,
-  useUpdateMessagingTemplateMutation,
+  useGetMessagingEventRoutesQuery,
+  useUpdateMessagingEventRouteMutation,
 } = messagingSettingsApi

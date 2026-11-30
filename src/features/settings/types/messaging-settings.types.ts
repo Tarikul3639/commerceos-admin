@@ -7,17 +7,20 @@ export interface MessagingChannelSettings {
 }
 
 export type UpdateMessagingChannelSettings = Partial<MessagingChannelSettings>
+export type CustomerDeliveryChannel = "EMAIL" | "WHATSAPP"
 
-export interface MessagingTemplate {
-  key: string
-  channel: "SYSTEM" | "EMAIL" | "WHATSAPP" | "SMS" | "TELEGRAM"
-  type:
-    "TRANSACTIONAL" | "AUTHENTICATION" | "NOTIFICATION" | "ALERT" | "MARKETING"
-  status: "DRAFT" | "ACTIVE" | "ARCHIVED"
-  enabled: boolean
-  locale?: string
-  subject?: string
-  requiredVariables: string[]
-  description?: string
-  version?: number
+export interface MessagingEventRoute {
+  eventKey: string
+  label: string
+  description: string
+  availableChannels: CustomerDeliveryChannel[]
+  enabledChannels: CustomerDeliveryChannel[]
+  channelReadiness?: Partial<
+    Record<CustomerDeliveryChannel, { ready: boolean; reason?: string }>
+  >
+}
+
+export interface UpdateMessagingEventRoute {
+  eventKey: string
+  channels: CustomerDeliveryChannel[]
 }

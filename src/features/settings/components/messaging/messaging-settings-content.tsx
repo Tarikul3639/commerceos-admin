@@ -14,14 +14,17 @@ import { getErrorMessage } from "@/lib/utils/error"
 
 import {
   useGetMessagingSettingsQuery,
-  useGetMessagingTemplatesQuery,
+  useGetMessagingEventRoutesQuery,
   useUpdateMessagingSettingsMutation,
-  useUpdateMessagingTemplateMutation,
+  useUpdateMessagingEventRouteMutation,
 } from "../../api/messaging-settings.api"
-import type { MessagingChannelSettings } from "../../types/messaging-settings.types"
+import type {
+  CustomerDeliveryChannel,
+  MessagingChannelSettings,
+} from "../../types/messaging-settings.types"
 
 import { MessagingDeliveryChannels } from "./messaging-delivery-channels"
-import { MessagingTemplatesSection } from "./messaging-templates-section"
+import { MessagingEventRoutes } from "./messaging-event-routes"
 
 const breadcrumbs = [
   { label: "Dashboard", href: "/dashboard" },
@@ -29,6 +32,7 @@ const breadcrumbs = [
   { label: "Messaging" },
 ]
 
+/** Composes global delivery controls and per-event notification routes. */
 export function MessagingSettingsContent() {
   const permission = usePermission()
   const canRead = permission.has(Permission.SETTING_READ)
@@ -43,42 +47,39 @@ export function MessagingSettingsContent() {
   } = useGetMessagingSettingsQuery(undefined, { skip: !canRead })
 
   const {
-    data: templates = [],
-    isLoading: templatesLoading,
-    isFetching: templatesFetching,
-    error: templatesError,
-    refetch: refetchTemplates,
-  } = useGetMessagingTemplatesQuery(undefined, { skip: !canRead })
+    data: routes = [],
+    isLoading: routesLoading,
+    isFetching: routesFetching,
+    error: routesError,
+    refetch: refetchRoutes,
+  } = useGetMessagingEventRoutesQuery(undefined, { skip: !canRead })
 
-  const [updateSettings, { isLoading: savingChannel }] =
-    useUpdateMessagingSettingsMutation()
-  const [updateTemplate, { isLoading: savingTemplate }] =
-    useUpdateMessagingTemplateMutation()
-
-  async function toggleChannel(
-    key: keyof MessagingChannelSettings,
-    enabled: boolean
-  ) {
+  const [updateSettings, { isLoading: savingChannel }] = useUpdateMessagingSettingsMutation()
+  const [updateRoute, { isLoading: savingRoute }] = useUpdateMessagingEventRouteMutation()
+  async function toggleChannel(key: keyof MessagingChannelSettings, enabled: boolean) {
     try {
       await updateSettings({ [key]: enabled }).unwrap()
       toast.success("Messaging channel setting saved")
     } catch (error) {
-      toast.error(
-        getErrorMessage(error) || "Unable to update messaging channel"
-      )
+      toast.error(getErrorMessage(error) || "Unable to update messaging channel")
     }
   }
 
-  async function toggleTemplate(key: string, enabled: boolean) {
+  async function toggleRoute(eventKey: string, channel: CustomerDeliveryChannel, enabled: boolean) {
+    const route = routes.find((item) => item.eventKey === eventKey)
+    if (!route) return
+    const channels = enabled
+      ? [...route.enabledChannels, channel]
+      : route.enabledChannels.filter((item) => item !== channel)
     try {
-      await updateTemplate({ key, enabled }).unwrap()
-      toast.success("Template setting saved")
+      await updateRoute({ eventKey, channels }).unwrap()
+      toast.success("Notification routing saved")
     } catch (error) {
-      toast.error(getErrorMessage(error) || "Unable to update template")
+      toast.error(getErrorMessage(error) || "Unable to update notification routing")
     }
   }
 
-  const isFetching = settingsFetching || templatesFetching
+  const isFetching = settingsFetching || routesFetching
 
   return (
     <PageContainer
@@ -92,7 +93,7 @@ export function MessagingSettingsContent() {
           size="sm"
           onClick={() => {
             void refetchSettings()
-            void refetchTemplates()
+            void refetchRoutes()
           }}
           disabled={isFetching}
         >
@@ -113,24 +114,22 @@ export function MessagingSettingsContent() {
           onRetry={() => void refetchSettings()}
         />
 
-        <MessagingTemplatesSection
-          templates={templates}
-          isLoading={templatesLoading}
-          isFetching={templatesFetching}
-          error={templatesError}
-          isSaving={savingTemplate}
+        <MessagingEventRoutes
+          routes={routes}
+          isLoading={routesLoading}
+          isFetching={routesFetching}
+          error={routesError}
+          isSaving={savingRoute}
           canUpdate={canUpdate}
-          onToggle={(key, enabled) => void toggleTemplate(key, enabled)}
-          onRetry={() => void refetchTemplates()}
+          globallyEnabled={settings ? { email: settings.email, whatsapp: settings.whatsapp } : undefined}
+          onToggle={(eventKey, channel, enabled) => void toggleRoute(eventKey, channel, enabled)}
+          onRetry={() => void refetchRoutes()}
         />
 
         <Alert>
-          <AlertTitle>Provider credentials</AlertTitle>
+          <AlertTitle>Provider credentials and channel availability</AlertTitle>
           <AlertDescription className="text-xs leading-relaxed">
-            SMTP and Meta WhatsApp credentials remain environment-managed
-            secrets. They are not stored or displayed in Messaging Settings. SMS
-            and Telegram switches are available for channel control, but
-            delivery remains unavailable until their providers are implemented.
+            SMTP and Meta WhatsApp credentials remain environment-managed secrets. SMS and Telegram providers are not implemented, and customer in-app inbox delivery is not supported yet. Only channels with an active event template and configured provider mapping can be selected.
           </AlertDescription>
         </Alert>
       </div>
