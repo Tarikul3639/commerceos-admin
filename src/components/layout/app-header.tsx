@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { Bell, CheckCheck, Moon, Search, Sun } from "lucide-react"
+import { Bell, Bot, CheckCheck, Moon, Search, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 
 import { GlobalSearch } from "@/features/search/components/search/global-search"
@@ -40,7 +40,11 @@ function formatNotificationDate(value: string) {
   }).format(date)
 }
 
-export function AppHeader() {
+interface AppHeaderProps {
+  onToggleAssistant: () => void
+}
+
+export function AppHeader({ onToggleAssistant }: AppHeaderProps) {
   const { theme, setTheme } = useTheme()
   const router = useRouter()
   const permission = usePermission()
@@ -107,7 +111,7 @@ export function AppHeader() {
         <Separator orientation="vertical" className="mr-2" />
         <AppBreadcrumb />
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
@@ -283,6 +287,22 @@ export function AppHeader() {
               </PopoverContent>
             </Popover>
           )}
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="text-muted-foreground"
+                onClick={onToggleAssistant}
+                aria-label="Toggle AI Assistant"
+              >
+                <Bot className="size-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>AI Assistant</p>
+            </TooltipContent>
+          </Tooltip>
         </div>
       </div>
     </header>

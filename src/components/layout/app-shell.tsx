@@ -1,26 +1,38 @@
 "use client"
 
+import { useState } from "react"
 import { SidebarProvider } from "@/components/ui/sidebar"
 import { TooltipProvider } from "@/components/ui/tooltip"
 
 import { AppSidebar } from "./sidebar/app-sidebar"
 import { AppHeader } from "./app-header"
 
+import { Assistant } from "@/features/ai-assistant/components/assistant"
 interface AppShellProps {
   children: React.ReactNode
 }
 
 export function AppShell({ children }: AppShellProps) {
+  const [assistantOpen, setAssistantOpen] = useState(false)
+
   return (
     <TooltipProvider>
-      <SidebarProvider>
+      <SidebarProvider className="h-svh min-h-0 overflow-hidden">
         <AppSidebar />
 
-        <div className="flex min-h-svh min-w-0 flex-1 flex-col">
-          <AppHeader />
+        <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+          <AppHeader
+            onToggleAssistant={() => setAssistantOpen((open) => !open)}
+          />
 
-          <main className="min-w-0 flex-1 p-2 sm:p-3 md:p-4">{children}</main>
+          <main className="min-h-0 min-w-0 flex-1 overflow-y-auto p-2 sm:p-3 md:p-4">
+            {children}
+          </main>
         </div>
+        <Assistant
+          open={assistantOpen}
+          onClose={() => setAssistantOpen(false)}
+        />
       </SidebarProvider>
     </TooltipProvider>
   )
