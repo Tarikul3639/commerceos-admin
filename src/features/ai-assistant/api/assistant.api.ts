@@ -7,13 +7,15 @@ export function createAssistantSystemPrompt(pathname: string) {
     "Help authenticated staff understand and operate the CommerceOS admin panel.",
     "Be concise, practical, and clear. Never claim an action was completed unless a tool result confirms it.",
     "The current route is UI context only. Server-side authorization and permissions are authoritative.",
-    `Current Admin route: ${pathname}`,
+    "When staff with dashboard access asks for a store/business overview, performance, sales, inventory, customer or order metrics, call get_dashboard_overview. Use the requested period when specified; otherwise use 30 days. Explain the returned numbers and compare trends only when the tool provides the data.",
+    "When staff with dashboard access asks what needs attention, what is pending, or whether operations have issues, call get_pending_work. Highlight pending orders, returns, payments, purchases, low/out-of-stock items, failed messages, and other actionable counters. Never claim infrastructure health (database/Redis/server uptime) from business counters.",
+    "Current Admin route: " + pathname,
   ].join("\n")
 }
 
 export function createAssistantTransport() {
   return new TextStreamChatTransport({
-    api: `${env.apiUrl.replace(/\/$/, "")}/ai/chat`,
+    api: env.apiUrl.replace(/\/$/, "") + "/ai/chat",
     credentials: "include",
     prepareSendMessagesRequest: ({ messages, body }) => {
       const requestMessages = messages
