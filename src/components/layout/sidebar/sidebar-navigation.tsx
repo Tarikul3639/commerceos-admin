@@ -103,12 +103,17 @@ export function SidebarNavigation() {
                     )[0]?.href
 
                   const isChildActive = Boolean(activeChildHref)
-                  const isActive = Boolean(item.href) && pathname === item.href
+                  const isActive =
+                    Boolean(item.href) &&
+                    (pathname === item.href ||
+                      (item.href !== "/dashboard" &&
+                        pathname.startsWith(`${item.href}/`)))
+                  const isParentActive = isActive || isChildActive
 
                   if (hasChildren) {
                     return (
                       <Collapsible
-                        key={itemKey}
+                        key={`${itemKey}-${isParentActive}`}
                         asChild
                         defaultOpen={isChildActive || isActive}
                         className="group/collapsible"
@@ -116,15 +121,14 @@ export function SidebarNavigation() {
                         <SidebarMenuItem>
                           <CollapsibleTrigger asChild>
                             <SidebarMenuButton
-                              isActive={isActive}
+                              isActive={isParentActive}
                               tooltip={item.title}
                               className="px-3 py-4.5"
                             >
                               {Icon && (
                                 <Icon
                                   className={cn(
-                                    (isActive || isChildActive) &&
-                                      "text-primary",
+                                    isParentActive && "text-primary",
                                     "size-4.5!"
                                   )}
                                 />
@@ -160,7 +164,7 @@ export function SidebarNavigation() {
                                             <ChildIcon
                                               className={cn(
                                                 isChildItemActive &&
-                                                  "text-primary",
+                                                "text-primary",
                                                 "size-4"
                                               )}
                                             />

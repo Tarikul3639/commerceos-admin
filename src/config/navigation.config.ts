@@ -3,24 +3,21 @@ import type { LucideIcon } from "lucide-react"
 import {
   Bell,
   Boxes,
+  Bot,
   ChartNoAxesCombined,
   ClipboardList,
+  CreditCard,
   Heart,
   LayoutDashboard,
   Mail,
   Megaphone,
   Package,
+  Settings2,
   ShoppingCart,
-  CreditCard,
-  FileText,
-  Ruler,
   Store,
   Tags,
   UserCog,
   Users,
-  Settings2,
-  Clock,
-  Bot,
 } from "lucide-react"
 
 import { Permission } from "@/config/permissions.config"
@@ -33,6 +30,7 @@ export interface NavigationItem {
   badgeKey?: string
   children?: NavigationItem[]
 }
+
 export interface NavigationGroup {
   title: string
   items: NavigationItem[]
@@ -53,145 +51,18 @@ export const navigation: NavigationGroup[] = [
         href: "/dashboard/analytics",
         icon: ChartNoAxesCombined,
         permission: Permission.ANALYTICS_READ,
-      },
-      {
-        title: "Product Performance",
-        href: "/dashboard/analytics/products",
-        icon: Package,
-        permission: Permission.ANALYTICS_READ,
-      },
-    ],
-  },
-  {
-    title: "Management",
-    items: [
-      {
-        title: "Users",
-        href: "/dashboard/users",
-        icon: Users,
-        permission: Permission.USER_READ,
-        badgeKey: "users",
-      },
-      {
-        title: "Employees",
-        href: "/dashboard/employees",
-        icon: UserCog,
-        permission: Permission.USER_READ,
-        badgeKey: "employees",
-      },
-      {
-        title: "Permissions",
-        href: "/dashboard/permissions",
-        icon: UserCog,
-        permission: Permission.PERMISSION_READ,
-        badgeKey: "permissions",
-      },
-      {
-        title: "Customers",
-        href: "/dashboard/customers",
-        icon: Users,
-        permission: Permission.CUSTOMER_READ,
-        badgeKey: "customers",
-      },
-    ],
-  },
-  {
-    title: "Catalog",
-    items: [
-      {
-        title: "Products",
-        icon: Package,
-        permission: Permission.PRODUCT_READ,
-        badgeKey: "products",
         children: [
           {
-            title: "List",
-            href: "/dashboard/products",
-            permission: Permission.PRODUCT_READ,
+            title: "Overview",
+            href: "/dashboard/analytics",
+            permission: Permission.ANALYTICS_READ,
           },
           {
-            title: "Create",
-            href: "/dashboard/products/create",
-            permission: Permission.PRODUCT_CREATE,
+            title: "Product Performance",
+            href: "/dashboard/analytics/products",
+            permission: Permission.ANALYTICS_READ,
           },
         ],
-      },
-      {
-        title: "Categories",
-        href: "/dashboard/categories",
-        icon: Boxes,
-        permission: Permission.CATEGORY_READ,
-        badgeKey: "categories",
-      },
-      {
-        title: "Brands",
-        href: "/dashboard/brands",
-        icon: Tags,
-        permission: Permission.BRAND_READ,
-        badgeKey: "brands",
-      },
-      {
-        title: "Size Guides",
-        href: "/dashboard/size-guides",
-        icon: Ruler,
-        permission: Permission.PRODUCT_READ,
-        badgeKey: "sizeGuides",
-      },
-    ],
-  },
-  {
-    title: "Inventory",
-    items: [
-      {
-        title: "Stock",
-        href: "/dashboard/stock",
-        icon: Boxes,
-        permission: Permission.STOCK_READ,
-        badgeKey: "stock",
-      },
-      {
-        title: "Stock Reservations",
-        href: "/dashboard/stock-reservations",
-        icon: Clock,
-        permission: Permission.STOCK_READ,
-        badgeKey: "stockReservations",
-      },
-    ],
-  },
-  {
-    title: "Purchasing",
-    items: [
-      {
-        title: "Purchases",
-        icon: ClipboardList,
-        permission: Permission.PURCHASE_READ,
-        badgeKey: "purchases",
-        children: [
-          {
-            title: "Create Purchase",
-            href: "/dashboard/purchases/create",
-            permission: Permission.PURCHASE_CREATE,
-          },
-          {
-            title: "All Purchases",
-            href: "/dashboard/purchases",
-            permission: Permission.PURCHASE_READ,
-            badgeKey: "purchases",
-          },
-          {
-            title: "Returns",
-            href: "/dashboard/purchase-returns",
-            permission: Permission.PURCHASE_READ,
-            badgeKey: "purchaseReturns",
-          },
-        ],
-      },
-      {
-        title: "Suppliers",
-        href: "/dashboard/suppliers",
-        icon: Store,
-        permission: Permission.SUPPLIER_READ,
-        badgeKey: "suppliers",
       },
     ],
   },
@@ -221,13 +92,12 @@ export const navigation: NavigationGroup[] = [
             href: "/dashboard/checkouts",
             permission: Permission.ORDER_READ,
           },
+          {
+            title: "Documents",
+            href: "/dashboard/documents",
+            permission: Permission.ORDER_READ,
+          },
         ],
-      },
-      {
-        title: "Documents",
-        href: "/dashboard/documents",
-        icon: FileText,
-        permission: Permission.ORDER_READ,
       },
       {
         title: "Payments",
@@ -242,11 +112,122 @@ export const navigation: NavigationGroup[] = [
             badgeKey: "payments",
           },
           {
-            title: "Balance",
+            title: "Gateway Balances",
             href: "/dashboard/payments/balances",
             permission: Permission.SETTING_READ,
           },
         ],
+      },
+    ],
+  },
+  {
+    title: "Catalog",
+    items: [
+      {
+        title: "Products",
+        icon: Package,
+        permission: Permission.PRODUCT_READ,
+        badgeKey: "products",
+        children: [
+          {
+            title: "All Products",
+            href: "/dashboard/products",
+            permission: Permission.PRODUCT_READ,
+            badgeKey: "products",
+          },
+          {
+            title: "Create Product",
+            href: "/dashboard/products/create",
+            permission: Permission.PRODUCT_CREATE,
+          },
+          {
+            title: "Categories",
+            href: "/dashboard/categories",
+            permission: Permission.CATEGORY_READ,
+            badgeKey: "categories",
+          },
+          {
+            title: "Brands",
+            href: "/dashboard/brands",
+            permission: Permission.BRAND_READ,
+            badgeKey: "brands",
+          },
+          {
+            title: "Size Guides",
+            href: "/dashboard/size-guides",
+            permission: Permission.PRODUCT_READ,
+            badgeKey: "sizeGuides",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    title: "Inventory & Purchasing",
+    items: [
+      {
+        title: "Inventory",
+        icon: Boxes,
+        permission: Permission.STOCK_READ,
+        badgeKey: "stock",
+        children: [
+          {
+            title: "Stock",
+            href: "/dashboard/stock",
+            permission: Permission.STOCK_READ,
+            badgeKey: "stock",
+          },
+          {
+            title: "Stock Reservations",
+            href: "/dashboard/stock-reservations",
+            permission: Permission.STOCK_READ,
+            badgeKey: "stockReservations",
+          },
+        ],
+      },
+      {
+        title: "Purchases",
+        icon: ClipboardList,
+        permission: Permission.PURCHASE_READ,
+        badgeKey: "purchases",
+        children: [
+          {
+            title: "All Purchases",
+            href: "/dashboard/purchases",
+            permission: Permission.PURCHASE_READ,
+            badgeKey: "purchases",
+          },
+          {
+            title: "Create Purchase",
+            href: "/dashboard/purchases/create",
+            permission: Permission.PURCHASE_CREATE,
+          },
+          {
+            title: "Purchase Returns",
+            href: "/dashboard/purchase-returns",
+            permission: Permission.PURCHASE_READ,
+            badgeKey: "purchaseReturns",
+          },
+        ],
+      },
+      {
+        title: "Suppliers",
+        href: "/dashboard/suppliers",
+        icon: Store,
+        permission: Permission.SUPPLIER_READ,
+        badgeKey: "suppliers",
+      },
+    ],
+  },
+  {
+    title: "Customers",
+    items: [
+      {
+        title: "Customer Directory",
+        href: "/dashboard/customers",
+        icon: Users,
+        permission: Permission.CUSTOMER_READ,
+        badgeKey: "customers",
       },
       {
         title: "Carts",
@@ -265,8 +246,15 @@ export const navigation: NavigationGroup[] = [
     ],
   },
   {
-    title: "Features",
+    title: "Marketing & Content",
     items: [
+      {
+        title: "Discounts",
+        href: "/dashboard/discounts",
+        icon: Tags,
+        permission: Permission.DISCOUNT_READ,
+        badgeKey: "discounts",
+      },
       {
         title: "Banners",
         href: "/dashboard/banners",
@@ -275,7 +263,7 @@ export const navigation: NavigationGroup[] = [
         badgeKey: "banners",
       },
       {
-        title: "Announcement",
+        title: "Announcements",
         href: "/dashboard/features/announcement",
         icon: Megaphone,
         permission: Permission.SETTING_READ,
@@ -283,14 +271,47 @@ export const navigation: NavigationGroup[] = [
     ],
   },
   {
-    title: "Marketing",
+    title: "Communication",
     items: [
       {
-        title: "Discounts",
-        href: "/dashboard/discounts",
-        icon: Tags,
-        permission: Permission.DISCOUNT_READ,
-        badgeKey: "discounts",
+        title: "Messages",
+        href: "/dashboard/messages",
+        icon: Mail,
+        permission: Permission.MESSAGES_READ,
+        badgeKey: "messages",
+      },
+      {
+        title: "Notifications",
+        href: "/dashboard/notifications",
+        icon: Bell,
+        permission: Permission.NOTIFICATION_READ,
+        badgeKey: "notifications",
+      },
+    ],
+  },
+  {
+    title: "People & Access",
+    items: [
+      {
+        title: "Users",
+        href: "/dashboard/users",
+        icon: Users,
+        permission: Permission.USER_READ,
+        badgeKey: "users",
+      },
+      {
+        title: "Employees",
+        href: "/dashboard/employees",
+        icon: UserCog,
+        permission: Permission.USER_READ,
+        badgeKey: "employees",
+      },
+      {
+        title: "Permissions",
+        href: "/dashboard/permissions",
+        icon: UserCog,
+        permission: Permission.PERMISSION_READ,
+        badgeKey: "permissions",
       },
     ],
   },
@@ -303,20 +324,6 @@ export const navigation: NavigationGroup[] = [
         icon: ClipboardList,
         permission: Permission.ACTIVITY_LOG_READ,
         badgeKey: "activityLogs",
-      },
-      {
-        title: "Notifications",
-        href: "/dashboard/notifications",
-        icon: Bell,
-        permission: Permission.NOTIFICATION_READ,
-        badgeKey: "notifications",
-      },
-      {
-        title: "Messages",
-        href: "/dashboard/messages",
-        icon: Mail,
-        permission: Permission.MESSAGES_READ,
-        badgeKey: "messages",
       },
       {
         title: "Settings",
