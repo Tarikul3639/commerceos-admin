@@ -29,6 +29,7 @@ interface AssistantConversationProps {
   messages: UIMessage[]
   isBusy: boolean
   hasError: boolean
+  errorMessage: string | null
   onSend: (text: string) => void
 }
 
@@ -36,6 +37,7 @@ export function AssistantConversation({
   messages,
   isBusy,
   hasError,
+  errorMessage,
   onSend,
 }: AssistantConversationProps) {
   const { data: currentUser } = useGetCurrentUserQuery()
@@ -115,8 +117,7 @@ export function AssistantConversation({
                 <MessageContent>
                   <Alert variant="destructive" className="text-xs!">
                     <AlertDescription>
-                      Something went wrong. Please try sending your message
-                      again.
+                      {errorMessage ?? "The assistant couldn't complete your request. Please try again."}
                     </AlertDescription>
                   </Alert>
                 </MessageContent>

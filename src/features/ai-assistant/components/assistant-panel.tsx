@@ -10,6 +10,7 @@ interface AssistantPanelProps {
   messages: UIMessage[]
   status: ChatStatus
   hasError: boolean
+  errorMessage: string | null
   onSend: (text: string) => void
   onStop: () => void
   isFullscreen: boolean
@@ -21,6 +22,7 @@ export function AssistantPanel({
   messages,
   status,
   hasError,
+  errorMessage,
   onSend,
   onStop,
   isFullscreen,
@@ -44,6 +46,7 @@ export function AssistantPanel({
           messages={messages}
           isBusy={isBusy}
           hasError={hasError}
+          errorMessage={errorMessage}
           onSend={onSend}
         />
       </main>
