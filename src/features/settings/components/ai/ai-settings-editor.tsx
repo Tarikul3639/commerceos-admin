@@ -3,11 +3,10 @@
 import { useState } from "react"
 import { toast } from "sonner"
 
+import { UnsavedChangesBar } from "@/components/shared/unsaved-changes-bar"
 import { getErrorMessage } from "@/lib/utils/error"
 
-import {
-  useUpdateAISettingsMutation,
-} from "../../api/ai-settings.api"
+import { useUpdateAISettingsMutation } from "../../api/ai-settings.api"
 import type {
   AIProviderId,
   AISettings,
@@ -16,7 +15,6 @@ import type {
 import { AICredentialsStatus } from "./ai-credentials-status"
 import { AIModelSettings } from "./ai-model-settings"
 import { AIProviderSelection } from "./ai-provider-selection"
-import { AISettingsActions } from "./ai-settings-actions"
 
 interface AISettingsEditorProps {
   settings: AISettings
@@ -45,6 +43,16 @@ export function AISettingsEditor({
     form.anthropicModel !== settings.anthropicModel ||
     form.metaModel !== settings.metaModel
 
+  function resetForm() {
+    setForm({
+      activeProvider: settings.activeProvider,
+      openaiModel: settings.openaiModel,
+      googleModel: settings.googleModel,
+      anthropicModel: settings.anthropicModel,
+      metaModel: settings.metaModel,
+    })
+  }
+
   function updateProvider(activeProvider: AIProviderId) {
     setForm((current) => ({ ...current, activeProvider }))
   }
@@ -60,6 +68,16 @@ export function AISettingsEditor({
   }
 
   async function onSave() {
+    if (
+      !form.openaiModel.trim() ||
+      !form.googleModel.trim() ||
+      !form.anthropicModel.trim() ||
+      !form.metaModel.trim()
+    ) {
+      toast.error("All provider model IDs are required")
+      return
+    }
+
     try {
       await saveSettings(form).unwrap()
       toast.success("AI settings saved")
@@ -69,31 +87,37 @@ export function AISettingsEditor({
   }
 
   return (
-    <div className="space-y-5">
-      <AIProviderSelection
-        value={form.activeProvider}
-        disabled={!canUpdate || isSaving}
-        onChange={updateProvider}
-      />
-      <AIModelSettings
-        value={form}
-        disabled={!canUpdate || isSaving}
-        onChange={updateModel}
-      />
-      <AICredentialsStatus configured={settings.activeProviderConfigured} />
-      {canUpdate && isDirty && (
-        <AISettingsActions
-          isSaving={isSaving}
-          disabled={
-            isFetching ||
-            !form.openaiModel.trim() ||
-            !form.googleModel.trim() ||
-            !form.anthropicModel.trim() ||
-            !form.metaModel.trim()
-          }
+    <>
+      <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="min-w-0 space-y-5">
+          <AIProviderSelection
+            value={form.activeProvider}
+            disabled={!canUpdate || isSaving}
+            onChange={updateProvider}
+          />
+          <AIModelSettings
+            value={form}
+            disabled={!canUpdate || isSaving}
+            onChange={updateModel}
+          />
+        </div>
+
+        <aside className="min-w-0 space-y-4">
+          <AICredentialsStatus configured={settings.activeProviderConfigured} />
+        </aside>
+      </div>
+
+      {canUpdate && (
+        <UnsavedChangesBar
+          open={isDirty}
+          isSaving={isSaving || isFetching}
+          message="You have unsaved AI settings."
+          saveLabel="Save changes"
+          discardLabel="Discard"
           onSave={() => void onSave()}
+          onDiscard={resetForm}
         />
       )}
-    </div>
+    </>
   )
 }

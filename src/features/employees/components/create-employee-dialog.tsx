@@ -29,7 +29,7 @@ import {
   type UserFormValues,
 } from "@/features/users/schemas/user.schema"
 
-const employeeSchema = userSchema.extend({
+const employeeSchema = userSchema.safeExtend({
   role: z.enum([Role.MANAGER, Role.EMPLOYEE]),
 })
 

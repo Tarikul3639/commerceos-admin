@@ -27,7 +27,7 @@ export function AIProviderCard({
       disabled={disabled}
       onClick={() => onSelect(provider.id)}
       className={cn(
-        "group relative flex min-h-40 flex-col items-start gap-4 rounded-lg border bg-card p-4 text-left transition-colors",
+        "group relative flex min-h-36 flex-col items-start gap-3 rounded-lg border bg-card p-4 text-left transition-colors",
         "hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
         "disabled:cursor-not-allowed disabled:opacity-60",
         selected ? "border-primary bg-primary/[0.035]" : "border-border"

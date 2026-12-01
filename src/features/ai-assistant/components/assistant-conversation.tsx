@@ -46,7 +46,7 @@ export function AssistantConversation({
         <MessageScrollerViewport>
           <MessageScrollerContent className="gap-5 p-3">
             {messages.length === 0 ? (
-              <div className="flex min-h-full flex-col items-center justify-center px-3 py-8 text-center">
+              <div className="flex min-h-full flex-1 flex-col items-center justify-center px-3 py-8 text-center">
                 <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                   <Bot className="size-6" />
                 </div>

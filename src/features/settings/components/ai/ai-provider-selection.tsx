@@ -20,12 +20,11 @@ export function AIProviderSelection({
       <CardHeader>
         <CardTitle className="text-base">Default AI provider</CardTitle>
         <CardDescription>
-          Choose which provider handles AI requests across CommerceOS. Your
-          selection is saved as the system default.
+          Select the provider that handles AI requests across CommerceOS.
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
           {aiProviderOptions.map((provider) => (
             <AIProviderCard
               key={provider.id}
@@ -37,8 +36,8 @@ export function AIProviderSelection({
           ))}
         </div>
         <p className="mt-3 text-xs text-muted-foreground">
-          Only the selected provider is used for new AI requests. You can
-          switch providers at any time.
+          Only the selected provider is used for new AI requests. You can switch
+          providers at any time.
         </p>
       </CardContent>
     </Card>

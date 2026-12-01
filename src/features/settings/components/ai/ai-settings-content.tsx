@@ -13,6 +13,7 @@ import { usePermission } from "@/hooks/use-permission"
 import { cn } from "@/lib/utils"
 
 import { useGetAISettingsQuery } from "../../api/ai-settings.api"
+import { AIAccessSettings } from "./ai-access-settings"
 import { AISettingsEditor } from "./ai-settings-editor"
 
 const breadcrumbs = [
@@ -49,13 +50,14 @@ export function AISettingsContent() {
         </Button>
       }
     >
-      <div className="mx-auto w-full space-y-6 pb-8">
-        <div className="space-y-1">
-          <h2 className="text-sm font-semibold tracking-tight">
-            AI provider configuration
+      <div className="mx-auto w-full space-y-8 pb-8">
+        <div className="space-y-1 border-b pb-4">
+          <h2 className="text-base font-semibold tracking-tight">
+            Provider configuration
           </h2>
-          <p className="text-sm text-muted-foreground">
-            Choose which AI provider and model the backend uses for AI requests.
+          <p className="max-w-2xl text-sm text-muted-foreground">
+            Choose the AI service used by CommerceOS and configure the model IDs
+            available for each provider.
           </p>
         </div>
         {error ? (
@@ -91,6 +93,7 @@ export function AISettingsContent() {
             isFetching={isFetching}
           />
         )}
+        <AIAccessSettings canRead={canRead} canUpdate={canUpdate} />
       </div>
     </PageContainer>
   )

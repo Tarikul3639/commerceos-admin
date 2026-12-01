@@ -100,6 +100,7 @@ export const baseApi = createApi({
     "MessagingTemplates",
     "SecuritySettings",
     "AISettings",
+    "AIAccessPolicies",
     "Announcement",
     "OrderSummary",
     "ProductSummary",

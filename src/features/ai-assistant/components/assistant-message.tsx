@@ -28,7 +28,7 @@ export function AssistantMessage({
   return (
     <Message align={isUser ? "end" : "start"}>
       <MessageAvatar className="min-h-8 min-w-8">
-        <Avatar size="sm" className="after:hidden">
+        <Avatar className="after:hidden">
           {isUser && userAvatar && (
             <AvatarImage src={userAvatar} alt="Your profile" />
           )}
