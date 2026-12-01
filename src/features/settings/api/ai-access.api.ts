@@ -6,6 +6,9 @@ import type {
 
 export const aiAccessApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
+    getMyAIAccess: builder.query<{ enabled: boolean }, void>({
+      query: () => "/ai/access",
+    }),
     getAIAccessPolicies: builder.query<AIAccessPolicy[], void>({
       query: () => "/settings/ai/access",
       providesTags: ["AIAccessPolicies"],
@@ -24,5 +27,8 @@ export const aiAccessApi = baseApi.injectEndpoints({
   }),
 })
 
-export const { useGetAIAccessPoliciesQuery, useUpdateAIAccessPolicyMutation } =
-  aiAccessApi
+export const {
+  useGetMyAIAccessQuery,
+  useGetAIAccessPoliciesQuery,
+  useUpdateAIAccessPolicyMutation,
+} = aiAccessApi

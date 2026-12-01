@@ -42,9 +42,10 @@ function formatNotificationDate(value: string) {
 
 interface AppHeaderProps {
   onToggleAssistant: () => void
+  showAssistant: boolean
 }
 
-export function AppHeader({ onToggleAssistant }: AppHeaderProps) {
+export function AppHeader({ onToggleAssistant, showAssistant }: AppHeaderProps) {
   const { theme, setTheme } = useTheme()
   const router = useRouter()
   const permission = usePermission()
@@ -287,22 +288,24 @@ export function AppHeader({ onToggleAssistant }: AppHeaderProps) {
               </PopoverContent>
             </Popover>
           )}
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                className="text-muted-foreground"
-                onClick={onToggleAssistant}
-                aria-label="Toggle AI Assistant"
-              >
-                <Bot className="size-4" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>AI Assistant</p>
-            </TooltipContent>
-          </Tooltip>
+          {showAssistant && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  className="text-muted-foreground"
+                  onClick={onToggleAssistant}
+                  aria-label="Toggle AI Assistant"
+                >
+                  <Bot className="size-4" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>AI Assistant</p>
+              </TooltipContent>
+            </Tooltip>
+          )}
         </div>
       </div>
     </header>
