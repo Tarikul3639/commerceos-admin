@@ -52,12 +52,14 @@ export function AssistantComposer({
           maxLength={20_000}
           disabled={isBusy}
           aria-label="Message the AI assistant"
-          className="field-sizing-fixed max-h-32 min-h-20 overflow-y-auto px-3 py-2.5 text-sm"
+          className="field-sizing-content max-h-45! min-h-12! overflow-y-auto px-3 py-2.5 text-sm"
         />
+
         <InputGroupAddon align="block-end" className="justify-between">
           <span className="text-[11px] text-muted-foreground">
             Enter to send · Shift + Enter for a new line
           </span>
+
           {isBusy ? (
             <InputGroupButton
               type="button"
@@ -81,6 +83,7 @@ export function AssistantComposer({
           )}
         </InputGroupAddon>
       </InputGroup>
+
       <p className="text-center text-[10px] text-muted-foreground">
         AI responses can be inaccurate. Review important information.
       </p>

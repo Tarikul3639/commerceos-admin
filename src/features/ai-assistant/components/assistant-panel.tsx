@@ -12,6 +12,8 @@ interface AssistantPanelProps {
   hasError: boolean
   onSend: (text: string) => void
   onStop: () => void
+  isFullscreen: boolean
+  onToggleFullscreen: () => void
   onClose: () => void
 }
 
@@ -21,6 +23,8 @@ export function AssistantPanel({
   hasError,
   onSend,
   onStop,
+  isFullscreen,
+  onToggleFullscreen,
   onClose,
 }: AssistantPanelProps) {
   const isBusy = status === "submitted" || status === "streaming"
@@ -28,7 +32,11 @@ export function AssistantPanel({
   return (
     <div className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-background">
       <header className="sticky top-0 z-20 shrink-0 border-b bg-background">
-        <AssistantHeader onClose={onClose} />
+        <AssistantHeader
+          isFullscreen={isFullscreen}
+          onToggleFullscreen={onToggleFullscreen}
+          onClose={onClose}
+        />
       </header>
 
       <main className="flex min-h-0 flex-1 flex-col overflow-hidden">

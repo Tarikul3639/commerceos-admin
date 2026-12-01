@@ -14,6 +14,15 @@ interface AppShellProps {
 
 export function AppShell({ children }: AppShellProps) {
   const [assistantOpen, setAssistantOpen] = useState(false)
+  const [assistantFullscreen, setAssistantFullscreen] = useState(false)
+
+  const handleToggleAssistant = () => {
+    setAssistantOpen((open) => {
+      if (open) return false
+      setAssistantFullscreen(false)
+      return true
+    })
+  }
 
   return (
     <TooltipProvider>
@@ -21,9 +30,7 @@ export function AppShell({ children }: AppShellProps) {
         <AppSidebar />
 
         <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-          <AppHeader
-            onToggleAssistant={() => setAssistantOpen((open) => !open)}
-          />
+          <AppHeader onToggleAssistant={handleToggleAssistant} />
 
           <main className="min-h-0 min-w-0 flex-1 overflow-y-auto p-2 sm:p-3 md:p-4">
             {children}
@@ -31,6 +38,10 @@ export function AppShell({ children }: AppShellProps) {
         </div>
         <Assistant
           open={assistantOpen}
+          isFullscreen={assistantFullscreen}
+          onToggleFullscreen={() =>
+            setAssistantFullscreen((fullscreen) => !fullscreen)
+          }
           onClose={() => setAssistantOpen(false)}
         />
       </SidebarProvider>
