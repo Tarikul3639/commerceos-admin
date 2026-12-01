@@ -2,7 +2,6 @@
 
 import Link from "next/link"
 import { siteConfig } from "@/config/site"
-import { useEffect } from "react"
 import { ArrowLeft, CheckCircle2, Loader2, Mail, XCircle } from "lucide-react"
 import { useSearchParams, useRouter } from "next/navigation"
 
@@ -20,19 +19,20 @@ export function VerifyEmailContent() {
   const [verifyEmail, { isLoading, isError, error, isSuccess }] =
     useVerifyEmailMutation()
 
-  useEffect(() => {
-    const token = searchParams.get("token")
+  const token = searchParams.get("token")
+  const hasToken = Boolean(token)
 
-    if (!token) {
+  const handleVerifyEmail = async () => {
+    if (!token || isLoading || isSuccess) {
       return
     }
 
-    verifyEmail({ token })
-      .unwrap()
-      .catch(() => {})
-  }, [searchParams, verifyEmail])
-
-  const hasToken = Boolean(searchParams.get("token"))
+    try {
+      await verifyEmail({ token }).unwrap()
+    } catch {
+      // The mutation state renders the verification error.
+    }
+  }
 
   return (
     <main className="min-h-svh bg-background">
@@ -80,6 +80,10 @@ export function VerifyEmailContent() {
 
                 {isError && <XCircle className="size-7 text-destructive" />}
 
+                {hasToken && !isLoading && !isSuccess && !isError && (
+                  <Mail className="size-7 text-primary" />
+                )}
+
                 {!hasToken && !isLoading && !isSuccess && !isError && (
                   <XCircle className="size-7 text-destructive" />
                 )}
@@ -94,6 +98,28 @@ export function VerifyEmailContent() {
                   <p className="mt-3 text-sm leading-6 text-muted-foreground">
                     Please wait while we verify your email address.
                   </p>
+                </>
+              )}
+
+              {hasToken && !isLoading && !isSuccess && !isError && (
+                <>
+                  <h2 className="text-3xl font-bold tracking-tight">
+                    Verify your email
+                  </h2>
+
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                    Click the button below to confirm your email address and
+                    activate your account.
+                  </p>
+
+                  <Button
+                    type="button"
+                    className="mt-8 w-full"
+                    onClick={handleVerifyEmail}
+                    disabled={isLoading}
+                  >
+                    Verify email
+                  </Button>
                 </>
               )}
 

@@ -1,0 +1,14 @@
+/* Compact Markdown rendering for the Admin AI Assistant. */
+.assistant-markdown {
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.assistant-markdown pre {
+  max-width: 100%;
+  white-space: pre;
+}
+
+.assistant-markdown table {
+  min-width: 100%;
+}

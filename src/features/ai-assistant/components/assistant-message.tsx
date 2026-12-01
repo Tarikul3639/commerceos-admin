@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/message"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
 
+import { MarkdownRenderer } from "./markdown-renderer"
+
 interface AssistantMessageProps {
   message: UIMessage
   userAvatar?: string | null
@@ -49,9 +51,7 @@ export function AssistantMessage({
           <BubbleContent className="py-1">
             {message.parts.map((part, index) =>
               part.type === "text" ? (
-                <span key={index} className="whitespace-pre-wrap">
-                  {part.text}
-                </span>
+                <MarkdownRenderer key={index} content={part.text} />
               ) : null
             )}
           </BubbleContent>

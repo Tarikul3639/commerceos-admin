@@ -26,6 +26,25 @@ export const userSchema = z.object({
   publicId: z.string().optional().or(z.literal("")),
 
   role: z.nativeEnum(Role),
+}).superRefine((values, context) => {
+  const hasAvatar = Boolean(values.avatar)
+  const hasPublicId = Boolean(values.publicId)
+
+  if (hasAvatar && !hasPublicId) {
+    context.addIssue({
+      code: "custom",
+      path: ["publicId"],
+      message: "Cloudinary public ID is required when an avatar is provided",
+    })
+  }
+
+  if (!hasAvatar && hasPublicId) {
+    context.addIssue({
+      code: "custom",
+      path: ["avatar"],
+      message: "Avatar URL is required when a Cloudinary public ID is provided",
+    })
+  }
 })
 
 export type UserFormValues = z.infer<typeof userSchema>

@@ -67,6 +67,7 @@ export function CreateUserDialog() {
         ...values,
         phone: values.phone || undefined,
         avatar: values.avatar || undefined,
+        publicId: values.avatar ? values.publicId : undefined,
       }).unwrap()
 
       toast.success("User created successfully")

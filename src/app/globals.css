@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 @import "../styles/components.css";
 @import "../styles/rich-text.css";
+@import "../styles/ai-assistant.css";
 @import "../styles/responsive/sm-640px.css";
 
 @custom-variant dark (&:is(.dark *));
@@ -274,6 +275,13 @@
   100% {
     transform: translateX(400%);
   }
+}
+
+/* Keep dashboard scrolling inside the content panel, not the document. */
+html:has(.dashboard-app-shell),
+html:has(.dashboard-app-shell) body {
+  height: 100%;
+  overflow: hidden;
 }
 
 /* Global Scrollbar */

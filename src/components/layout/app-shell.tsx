@@ -26,13 +26,13 @@ export function AppShell({ children }: AppShellProps) {
 
   return (
     <TooltipProvider>
-      <SidebarProvider className="h-svh min-h-0 overflow-hidden">
+      <SidebarProvider className="dashboard-app-shell h-dvh min-h-0 overflow-hidden">
         <AppSidebar />
 
         <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
           <AppHeader onToggleAssistant={handleToggleAssistant} />
 
-          <main className="min-h-0 min-w-0 flex-1 overflow-y-auto p-2 sm:p-3 md:p-4">
+          <main className="min-h-0 min-w-0 flex-1 overscroll-contain overflow-y-auto p-2 sm:p-3 md:p-4">
             {children}
           </main>
         </div>
