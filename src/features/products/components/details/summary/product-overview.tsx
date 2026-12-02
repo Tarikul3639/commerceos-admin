@@ -25,8 +25,12 @@ export function ProductOverview({ product }: ProductOverviewProps) {
           Out of Stock
         </span>
       ) : (
-        <span className="text-xs font-medium text-muted-foreground uppercase">
-          No variant inventory
+        <span
+          className={`text-xs font-medium uppercase ${
+            product.stock > 0 ? "text-green-500" : "text-destructive"
+          }`}
+        >
+          {product.stock > 0 ? `In Stock: ${product.stock}` : "Out of Stock"}
         </span>
       )}
 

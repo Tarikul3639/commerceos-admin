@@ -73,6 +73,10 @@ export function UpdateProductForm({
     }
   }
 
+  const hasVariants = product.variants.some(
+    (variant: { deletedAt: string | null }) => !variant.deletedAt
+  )
+
   const handleProductUpdate = async (values: ProductFormValues) => {
     await saveProductChanges(
       {
@@ -82,7 +86,7 @@ export function UpdateProductForm({
         categoryId: values.categoryId ?? undefined,
         purchasePrice: Number(values.purchasePrice),
         sellingPrice: Number(values.sellingPrice),
-        stock: Number(values.stock ?? 0),
+        ...(!hasVariants && { stock: Number(values.stock ?? 0) }),
         brandId: values.brandId || undefined,
         sizeGuideId: values.sizeGuideId || undefined,
         status: values.status,
@@ -154,10 +158,7 @@ export function UpdateProductForm({
           isLoadingSizeGuides={isLoadingSizeGuides}
           onSubmit={handleProductUpdate}
           isSubmitting={isUpdating}
-          hasVariants={product.variants.some(
-            (variant: { isActive: boolean; deletedAt: string | null }) =>
-              variant.isActive && !variant.deletedAt
-          )}
+          hasVariants={hasVariants}
           defaultValues={{
             name: product.name,
             subDescription: product.subDescription ?? "",

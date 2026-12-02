@@ -29,6 +29,33 @@ export const paymentsApi = baseApi.injectEndpoints({
       query: (id) => ({ url: `/payments/${id}`, method: "GET" }),
       providesTags: (_result, _error, id) => [{ type: "Payment", id }],
     }),
+    updatePaymentStatus: builder.mutation<
+      Omit<Payment, "order">,
+      {
+        id: string
+        data: {
+          status: "PAID" | "FAILED" | "CANCELLED"
+          notes?: string
+          transactionId?: string
+        }
+      }
+    >({
+      query: ({ id, data }) => ({
+        url: `/payments/${id}/status`,
+        method: "PATCH",
+        body: data,
+      }),
+      invalidatesTags: (_result, _error, { id }) => [
+        { type: "Payment", id },
+        { type: "Payment", id: "LIST" },
+        { type: "Order", id: "LIST" },
+        "Order",
+        "PaymentSummary",
+        "OrderSummary",
+        "Dashboard",
+        "Analytics",
+      ],
+    }),
     createRefund: builder.mutation<
       Payment,
       {
@@ -59,5 +86,6 @@ export const {
   useGetPaymentsQuery,
   useGetPaymentQuery,
   useGetPaymentsSummaryQuery,
+  useUpdatePaymentStatusMutation,
   useCreateRefundMutation,
 } = paymentsApi

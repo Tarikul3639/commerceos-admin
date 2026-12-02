@@ -58,6 +58,7 @@ interface Props {
   orderNumber: string
   currentStatus: OrderStatus
   paymentStatus: string
+  isCashOnDelivery?: boolean
   compact?: boolean
 }
 
@@ -66,6 +67,7 @@ export function OrderStatusActions({
   orderNumber,
   currentStatus,
   paymentStatus,
+  isCashOnDelivery = false,
   compact = false,
 }: Props) {
   const [statusOpen, setStatusOpen] = useState(false)
@@ -79,9 +81,13 @@ export function OrderStatusActions({
     useUpdateOrderStatusMutation()
   const [cancelOrder, { isLoading: isCancelling }] = useCancelOrderMutation()
 
+  const canFulfill = paymentStatus === "PAID" || isCashOnDelivery
   const nextStatus = NEXT_STATUS[currentStatus]
   const manualStatusOptions = STATUS_OPTIONS.filter(
-    ({ value }) => value !== currentStatus && value !== nextStatus
+    ({ value }) =>
+      value !== currentStatus &&
+      value !== nextStatus &&
+      (canFulfill || value === "PENDING")
   )
   const canCancel =
     paymentStatus !== "PAID" &&
@@ -174,16 +180,22 @@ export function OrderStatusActions({
             <>
               <DropdownMenuSeparator />
               <DropdownMenuLabel>Next step</DropdownMenuLabel>
-              {STATUS_OPTIONS.filter(({ value }) => value === nextStatus).map(
-                ({ value, label, icon: Icon }) => (
-                  <DropdownMenuItem
-                    key={value}
-                    onSelect={() => selectStatus(value)}
-                  >
-                    <Icon className="size-4 text-primary" />
-                    Move to {label}
-                  </DropdownMenuItem>
+              {canFulfill ? (
+                STATUS_OPTIONS.filter(({ value }) => value === nextStatus).map(
+                  ({ value, label, icon: Icon }) => (
+                    <DropdownMenuItem
+                      key={value}
+                      onSelect={() => selectStatus(value)}
+                    >
+                      <Icon className="size-4 text-primary" />
+                      Move to {label}
+                    </DropdownMenuItem>
+                  )
                 )
+              ) : (
+                <DropdownMenuItem disabled>
+                  Confirm payment before fulfillment
+                </DropdownMenuItem>
               )}
             </>
           )}

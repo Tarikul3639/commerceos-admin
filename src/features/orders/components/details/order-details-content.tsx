@@ -95,6 +95,13 @@ export function OrderDetailsContent() {
               orderNumber={order.orderNumber}
               currentStatus={order.status}
               paymentStatus={order.paymentStatus}
+              isCashOnDelivery={order.payments.some(
+                (payment) =>
+                  payment.type === "PAYMENT" &&
+                  payment.provider === "MANUAL" &&
+                  payment.method === "CASH" &&
+                  payment.status === "PENDING"
+              )}
             />
           )}
         </div>

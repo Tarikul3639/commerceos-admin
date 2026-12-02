@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { CreditCard, RotateCcw } from "lucide-react"
+import { Banknote, CreditCard, RotateCcw } from "lucide-react"
 import { toast } from "sonner"
 
 import { PaymentStatusBadge } from "@/components/shared/payment-status-badge"
@@ -13,9 +13,22 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { useCreateRefundMutation } from "@/features/payments/api/payments.api"
+import {
+  useCreateRefundMutation,
+  useUpdatePaymentStatusMutation,
+} from "@/features/payments/api/payments.api"
 import type { OrderPayment } from "../../types/order.types"
 import { OrderRefundDialog } from "./order-refund-dialog"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 
 function formatAmount(currency: string, amount: number) {
   return `${currency} ${amount.toLocaleString("en-BD", {
@@ -36,7 +49,11 @@ export function OrderPayments({
     null
   )
   const [cancellationReason, setCancellationReason] = useState("")
+  const [cashPaymentToConfirm, setCashPaymentToConfirm] =
+    useState<OrderPayment | null>(null)
   const [createRefund, { isLoading }] = useCreateRefundMutation()
+  const [updatePaymentStatus, { isLoading: isConfirmingPayment }] =
+    useUpdatePaymentStatusMutation()
 
   const refundableAmounts = useMemo(() => {
     const amounts = new Map<string, number>()
@@ -55,6 +72,29 @@ export function OrderPayments({
     if (isLoading) return
     setSelectedPayment(null)
     setCancellationReason("")
+  }
+
+  const confirmCashPayment = async () => {
+    if (!cashPaymentToConfirm || !canUpdate) return
+
+    try {
+      await updatePaymentStatus({
+        id: cashPaymentToConfirm.id,
+        data: { status: "PAID" },
+      }).unwrap()
+      toast.success("Cash payment confirmed and order payment marked as paid.")
+      setCashPaymentToConfirm(null)
+    } catch (error) {
+      const responseMessage = (
+        error as { data?: { message?: string | string[] } }
+      )?.data?.message
+      const message = Array.isArray(responseMessage)
+        ? responseMessage.join(" ")
+        : responseMessage
+      toast.error(
+        message || "Unable to confirm cash payment. Please try again."
+      )
+    }
   }
 
   const confirmRefund = async () => {
@@ -115,6 +155,12 @@ export function OrderPayments({
                 const remaining =
                   Number(payment.amount) -
                   (refundableAmounts.get(payment.id) ?? 0)
+                const canConfirmCashPayment =
+                  canUpdate &&
+                  payment.type === "PAYMENT" &&
+                  payment.status === "PENDING" &&
+                  payment.provider === "MANUAL" &&
+                  payment.method === "CASH"
                 const canRefund =
                   canUpdate &&
                   payment.type === "PAYMENT" &&
@@ -163,22 +209,33 @@ export function OrderPayments({
                       </p>
                     )}
 
-                    {canRefund && (
-                      <div className="flex justify-end border-t border-dashed pt-3">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => {
-                            setCancellationReason("")
-                            setSelectedPayment(payment)
-                          }}
-                        >
-                          <RotateCcw className="size-3.5" />
-                          Issue refund
-                          <span className="text-muted-foreground">
-                            · {formatAmount(payment.currency, remaining)}
-                          </span>
-                        </Button>
+                    {(canRefund || canConfirmCashPayment) && (
+                      <div className="flex flex-wrap justify-end gap-2 border-t border-dashed pt-3">
+                        {canConfirmCashPayment && (
+                          <Button
+                            size="sm"
+                            onClick={() => setCashPaymentToConfirm(payment)}
+                          >
+                            <Banknote className="size-3.5" />
+                            Confirm cash received
+                          </Button>
+                        )}
+                        {canRefund && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => {
+                              setCancellationReason("")
+                              setSelectedPayment(payment)
+                            }}
+                          >
+                            <RotateCcw className="size-3.5" />
+                            Issue refund
+                            <span className="text-muted-foreground">
+                              · {formatAmount(payment.currency, remaining)}
+                            </span>
+                          </Button>
+                        )}
                       </div>
                     )}
                   </div>
@@ -192,6 +249,45 @@ export function OrderPayments({
           )}
         </CardContent>
       </Card>
+
+      <AlertDialog
+        open={Boolean(cashPaymentToConfirm)}
+        onOpenChange={(open) => {
+          if (!open && !isConfirmingPayment) setCashPaymentToConfirm(null)
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Confirm cash received?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Confirm only after the customer has actually paid the cash amount
+              of{" "}
+              {cashPaymentToConfirm
+                ? formatAmount(
+                    cashPaymentToConfirm.currency,
+                    Number(cashPaymentToConfirm.amount)
+                  )
+                : ""}
+              . This will mark the payment and the order as paid and notify the
+              customer.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isConfirmingPayment}>
+              Not yet
+            </AlertDialogCancel>
+            <AlertDialogAction
+              disabled={isConfirmingPayment}
+              onClick={(event) => {
+                event.preventDefault()
+                void confirmCashPayment()
+              }}
+            >
+              {isConfirmingPayment ? "Confirming..." : "Yes, cash received"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <OrderRefundDialog
         payment={selectedPayment}

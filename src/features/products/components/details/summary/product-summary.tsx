@@ -41,6 +41,12 @@ export function ProductSummary({ product }: { product: ProductDetails }) {
   const hasVariants = product.variants.length > 0
 
   const handleAddToCart = () => {
+    if (!hasVariants) {
+      if (product.stock <= 0) return
+      console.log("Adding simple product:", product.id)
+      return
+    }
+
     if (
       !selectedVariant ||
       !selectedVariant.isActive ||
@@ -65,15 +71,18 @@ export function ProductSummary({ product }: { product: ProductDetails }) {
         onSelect={setSelectedVariant}
         sizeGuide={product.sizeGuide}
       />
-      <ProductQuantitySelector stock={selectedVariant?.stock} />
+      <ProductQuantitySelector
+        stock={hasVariants ? selectedVariant?.stock : product.stock}
+      />
       <Separator />
       <ProductActions
         disabled={
-          hasVariants &&
-          (!selectedVariant ||
-            !selectedVariant.isActive ||
-            !!selectedVariant.deletedAt ||
-            selectedVariant.stock <= 0)
+          hasVariants
+            ? !selectedVariant ||
+              !selectedVariant.isActive ||
+              !!selectedVariant.deletedAt ||
+              selectedVariant.stock <= 0
+            : product.stock <= 0
         }
         onAddToCart={handleAddToCart}
         onBuyNow={() => {}}
