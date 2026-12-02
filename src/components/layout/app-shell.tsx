@@ -31,10 +31,10 @@ export function AppShell({ children }: AppShellProps) {
   // Fail closed while the backend's persisted role policy is unknown.
   const canUseAssistant = Boolean(
     user &&
-      !isAuthLoading &&
-      !isLoadingAIAccess &&
-      !hasAIAccessError &&
-      aiAccess?.enabled
+    !isAuthLoading &&
+    !isLoadingAIAccess &&
+    !hasAIAccessError &&
+    aiAccess?.enabled
   )
 
   const handleToggleAssistant = () => {
@@ -58,7 +58,7 @@ export function AppShell({ children }: AppShellProps) {
             showAssistant={canUseAssistant}
           />
 
-          <main className="min-h-0 min-w-0 flex-1 overscroll-contain overflow-y-auto p-2 sm:p-3 md:p-4">
+          <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain p-2 sm:p-3 md:p-4">
             {children}
           </main>
         </div>

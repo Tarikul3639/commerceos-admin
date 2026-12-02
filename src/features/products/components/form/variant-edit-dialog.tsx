@@ -241,8 +241,8 @@ export function VariantEditDialog({
             <div className="min-w-0 space-y-0.5">
               <p className="text-sm font-medium">Need to update stock?</p>
               <p className="text-xs text-muted-foreground">
-                Open inventory to adjust this variant&apos;s quantity and record the
-                reason.
+                Open inventory to adjust this variant&apos;s quantity and record
+                the reason.
               </p>
             </div>
             <Button

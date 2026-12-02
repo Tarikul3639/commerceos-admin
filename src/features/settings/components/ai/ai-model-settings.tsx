@@ -1,4 +1,10 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
@@ -8,7 +14,13 @@ import { aiProviderOptions } from "./ai-provider-options"
 interface AIModelSettingsProps {
   value: UpdateAISettingsRequest
   disabled: boolean
-  onChange: (key: keyof Pick<UpdateAISettingsRequest, "openaiModel" | "googleModel" | "anthropicModel" | "metaModel">, model: string) => void
+  onChange: (
+    key: keyof Pick<
+      UpdateAISettingsRequest,
+      "openaiModel" | "googleModel" | "anthropicModel" | "metaModel"
+    >,
+    model: string
+  ) => void
 }
 
 const modelFields = {
@@ -28,8 +40,8 @@ export function AIModelSettings({
       <CardHeader>
         <CardTitle className="text-base">Provider models</CardTitle>
         <CardDescription>
-          Configure the model ID for each provider. The active provider&apos;s model
-          is used at runtime.
+          Configure the model ID for each provider. The active provider&apos;s
+          model is used at runtime.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-5 md:grid-cols-2">

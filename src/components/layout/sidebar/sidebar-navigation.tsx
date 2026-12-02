@@ -164,7 +164,7 @@ export function SidebarNavigation() {
                                             <ChildIcon
                                               className={cn(
                                                 isChildItemActive &&
-                                                "text-primary",
+                                                  "text-primary",
                                                 "size-4"
                                               )}
                                             />

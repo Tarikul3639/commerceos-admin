@@ -44,8 +44,8 @@ export function AICredentialsStatus({ configured }: AICredentialsStatusProps) {
         <p className="text-xs leading-relaxed text-muted-foreground">
           API keys are never stored in the database or sent to this dashboard.
           Manage secrets in the backend environment or secret manager:
-          OPENAI_API_KEY, GOOGLE_GENERATIVE_AI_API_KEY,
-          ANTHROPIC_API_KEY, or MODEL_API_KEY.
+          OPENAI_API_KEY, GOOGLE_GENERATIVE_AI_API_KEY, ANTHROPIC_API_KEY, or
+          MODEL_API_KEY.
         </p>
         <p className="border-t pt-3 text-xs leading-relaxed text-muted-foreground">
           This checks whether a credential is present; it does not verify a live

@@ -23,7 +23,11 @@ export function AISettingsActions({
             Save to apply the selected provider and model configuration.
           </p>
         </div>
-        <Button className="w-full" onClick={onSave} disabled={disabled || isSaving}>
+        <Button
+          className="w-full"
+          onClick={onSave}
+          disabled={disabled || isSaving}
+        >
           <Save className="size-4" />
           {isSaving ? "Saving..." : "Save AI settings"}
         </Button>

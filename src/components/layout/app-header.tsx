@@ -45,7 +45,10 @@ interface AppHeaderProps {
   showAssistant: boolean
 }
 
-export function AppHeader({ onToggleAssistant, showAssistant }: AppHeaderProps) {
+export function AppHeader({
+  onToggleAssistant,
+  showAssistant,
+}: AppHeaderProps) {
   const { theme, setTheme } = useTheme()
   const router = useRouter()
   const permission = usePermission()

@@ -16,7 +16,8 @@ export function Assistant({
   onToggleFullscreen,
   onClose,
 }: AssistantProps) {
-  const { messages, status, hasError, errorMessage, send, stop } = useAssistantChat()
+  const { messages, status, hasError, errorMessage, send, stop } =
+    useAssistantChat()
 
   if (!open) return null
 

@@ -117,7 +117,8 @@ export function AssistantConversation({
                 <MessageContent>
                   <Alert variant="destructive" className="text-xs!">
                     <AlertDescription>
-                      {errorMessage ?? "The assistant couldn't complete your request. Please try again."}
+                      {errorMessage ??
+                        "The assistant couldn't complete your request. Please try again."}
                     </AlertDescription>
                   </Alert>
                 </MessageContent>

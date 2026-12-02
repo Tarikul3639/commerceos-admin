@@ -13,28 +13,34 @@ const components: Components = {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="font-medium text-primary underline underline-offset-4 break-all"
+      className="font-medium break-all text-primary underline underline-offset-4"
     >
       {children}
     </a>
   ),
   p: ({ children, ...props }) => (
-    <p {...props} className="mb-2 last:mb-0 leading-6">
+    <p {...props} className="mb-2 leading-6 last:mb-0">
       {children}
     </p>
   ),
   h1: ({ children, ...props }) => (
-    <h1 {...props} className="mb-2 mt-3 text-lg font-semibold leading-tight first:mt-0">
+    <h1
+      {...props}
+      className="mt-3 mb-2 text-lg leading-tight font-semibold first:mt-0"
+    >
       {children}
     </h1>
   ),
   h2: ({ children, ...props }) => (
-    <h2 {...props} className="mb-2 mt-3 text-base font-semibold leading-tight first:mt-0">
+    <h2
+      {...props}
+      className="mt-3 mb-2 text-base leading-tight font-semibold first:mt-0"
+    >
       {children}
     </h2>
   ),
   h3: ({ children, ...props }) => (
-    <h3 {...props} className="mb-1.5 mt-2 text-sm font-semibold first:mt-0">
+    <h3 {...props} className="mt-2 mb-1.5 text-sm font-semibold first:mt-0">
       {children}
     </h3>
   ),
@@ -48,7 +54,11 @@ const components: Components = {
       {children}
     </ol>
   ),
-  li: ({ children, ...props }) => <li {...props} className="ps-0.5">{children}</li>,
+  li: ({ children, ...props }) => (
+    <li {...props} className="ps-0.5">
+      {children}
+    </li>
+  ),
   blockquote: ({ children, ...props }) => (
     <blockquote
       {...props}
@@ -65,7 +75,10 @@ const components: Components = {
     </div>
   ),
   th: ({ children, ...props }) => (
-    <th {...props} className="border-b bg-muted px-3 py-2 text-left font-semibold">
+    <th
+      {...props}
+      className="border-b bg-muted px-3 py-2 text-left font-semibold"
+    >
       {children}
     </th>
   ),
