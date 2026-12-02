@@ -18,7 +18,9 @@ const PUBLIC_AUTH_ENDPOINTS = [
   "/auth/user/change-password",
 ]
 const baseQuery = fetchBaseQuery({
-  baseUrl: process.env.NEXT_PUBLIC_API_URL,
+  // Keep browser API requests same-origin so auth cookies are stored
+  // against the Admin domain. next.config.ts proxies this path to the API.
+  baseUrl: "/api/v1",
   credentials: "include",
 })
 

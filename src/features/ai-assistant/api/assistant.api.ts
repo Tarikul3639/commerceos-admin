@@ -1,6 +1,4 @@
 import { TextStreamChatTransport } from "ai"
-import { env } from "@/config/env"
-
 export function createAssistantSystemPrompt(pathname: string) {
   return [
     "You are the CommerceOS administrative AI assistant.",
@@ -15,7 +13,7 @@ export function createAssistantSystemPrompt(pathname: string) {
 
 export function createAssistantTransport() {
   return new TextStreamChatTransport({
-    api: env.apiUrl.replace(/\/$/, "") + "/ai/chat",
+    api: "/api/v1/ai/chat",
     credentials: "include",
     prepareSendMessagesRequest: ({ messages, body }) => {
       const requestMessages = messages
