@@ -1,21 +1,55 @@
-# Next.js template
+# CommerceOS Admin
 
-This is a Next.js template with shadcn/ui.
+Staff-facing operations dashboard for managing the CommerceOS store.
 
-## Adding components
+![Admin dashboard](../docs/screenshots/admin/dashboard.png)
 
-To add components to your app, run the following command:
+## Stack
+
+Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Redux Toolkit / RTK Query · React Hook Form · Zod · TanStack Table · Recharts · shadcn/ui
+
+## Main features
+
+- **Overview:** dashboard, analytics and product performance
+- **Sales:** orders, returns, abandoned checkouts, documents and payment transactions
+- **Catalog:** products, variants, categories, brands and size guides
+- **Inventory & purchasing:** stock, stock reservations, purchases, purchase returns and suppliers
+- **Customers:** customer directory, carts and wishlists
+- **Marketing:** discounts, banners and announcements
+- **Communication:** messages, notifications and email delivery logs
+- **People & access:** users, employees, roles and permissions
+- **System:** activity logs, general/payment/shipping/messaging/AI/security settings
+
+## Architecture
+
+- Route entrypoints: `src/app/(dashboard)/dashboard/`
+- Feature modules: `src/features/*`
+- Shared UI and layout: `src/components/`
+- Navigation and access rules: `src/config/`
+- API/cache: RTK Query in `src/lib/api/`
+- Auth/UI state: Redux store and providers
+
+The dashboard consumes the NestJS API. UI permission checks improve navigation and UX; backend guards and permissions remain the security boundary.
+
+## Development
 
 ```bash
-npx shadcn@latest add button
+pnpm install
+pnpm dev
+pnpm lint
+pnpm typecheck
+pnpm build
 ```
 
-This will place the ui components in the `components` directory.
+Default local URL: http://localhost:4000
 
-## Using components
+## Screenshots
 
-To use the components in your app, import them as follows:
+- [Dashboard](../docs/screenshots/admin/dashboard.png)
+- [Orders](../docs/screenshots/admin/orders.png)
+- [Products](../docs/screenshots/admin/products.png)
+- [Order details](../docs/screenshots/admin/order-details.png)
+- [AI settings](../docs/screenshots/admin/settings-ai.png)
+- [Messaging settings](../docs/screenshots/admin/settings-messaging.png)
 
-```tsx
-import { Button } from "@/components/ui/button";
-```
+See [project documentation](../docs/README.md) for architecture, workflows and known implementation constraints.
