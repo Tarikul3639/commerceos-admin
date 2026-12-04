@@ -2,7 +2,7 @@
 
 Staff-facing operations dashboard for managing the CommerceOS store.
 
-![Admin dashboard](../docs/screenshots/admin/dashboard.png)
+![Admin dashboard](https://raw.githubusercontent.com/Tarikul3639/commerceos-docs/main/screenshots/admin/dashboard.png)
 
 ## Stack
 
@@ -45,11 +45,11 @@ Default local URL: http://localhost:4000
 
 ## Screenshots
 
-- [Dashboard](../docs/screenshots/admin/dashboard.png)
-- [Orders](../docs/screenshots/admin/orders.png)
-- [Products](../docs/screenshots/admin/products.png)
-- [Order details](../docs/screenshots/admin/order-details.png)
-- [AI settings](../docs/screenshots/admin/settings-ai.png)
-- [Messaging settings](../docs/screenshots/admin/settings-messaging.png)
+- [Dashboard](https://raw.githubusercontent.com/Tarikul3639/commerceos-docs/main/screenshots/admin/dashboard.png)
+- [Orders](https://raw.githubusercontent.com/Tarikul3639/commerceos-docs/main/screenshots/admin/orders.png)
+- [Products](https://raw.githubusercontent.com/Tarikul3639/commerceos-docs/main/screenshots/admin/products.png)
+- [Order details](https://raw.githubusercontent.com/Tarikul3639/commerceos-docs/main/screenshots/admin/order-details.png)
+- [AI settings](https://raw.githubusercontent.com/Tarikul3639/commerceos-docs/main/screenshots/admin/settings-ai.png)
+- [Messaging settings](https://raw.githubusercontent.com/Tarikul3639/commerceos-docs/main/screenshots/admin/settings-messaging.png)
 
-See [project documentation](../docs/README.md) for architecture, workflows and known implementation constraints.
+See [project documentation](https://github.com/Tarikul3639/commerceos-docs#readme) for architecture, workflows and known implementation constraints.
